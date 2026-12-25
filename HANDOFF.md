@@ -1,5 +1,16 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 25/12/2026 · Hoàn tất số hóa Workbook Band 4–5 (tiếp quản Codex) · `v3.30.2` · `ielts-v209` · cục bộ
+
+- **Mục tiêu:** Tiếp quản phần Codex bỏ dở do hết quota — chuyển Workbook Band 4–5 từ trang ảnh quét sang tài liệu điện tử có tra từ từng chữ, hình minh họa cắt riêng, lời thoại & đáp án dạng văn bản.
+- **Tệp hoàn thiện / tạo mới:**
+  - `js/wb45-text7.js` (mới): 18 trang Unit 7–9 (trang 42–59, 11 hình minh họa; Unit 7–8 biên tập trực tiếp, Unit 9 trích xuất bằng Windows OCR cục bộ trên ảnh quét).
+  - `tools/crop-workbook45-figures.mjs` (mới) + `assets/workbook45/figures/` (26 ảnh WebP, 2.349 KB): cắt toàn bộ hình/biểu đồ từ trang quét bằng Chrome headless, khớp `tools/build-protected.mjs` (bỏ ảnh trang nguyên khi build).
+  - `js/wb45-practice.js`: sửa lỗi tạo `<select>` cho câu hỏi chọn nhiều đáp án (`~`, ví dụ `A~C` ở trang 27, 31, 32, 38, 39) và sửa khôi phục giá trị đã lưu từ `values`.
+  - `tests/b45-workbook.mjs`: bổ sung kiểm tra đủ 60 trang `lessons`, tọa độ & tệp ảnh `figures/`, khớp nhóm đáp án.
+- **Đã kiểm:** `npm run build:prod` (131 tệp, 2.445 KB), `npm run test:all` (29/29 đạt), `node tests/band45.mjs` trên Chrome 390×844 (10/10 đạt, 60/60 trang Workbook lưu nháp/chấm điểm/0 tràn ngang, 0 lỗi console).
+- **Rủi ro / tồn đọng:** `.viepilot/{TRACKER.md,HANDOFF.json}` vẫn ở mốc `v3.29.0 / ielts-v204` (chưa đồng bộ lên `v3.30.2 / ielts-v209`); câu mâu thuẫn trang 31 từ đợt trước; chưa commit/đẩy `main` (chờ xác nhận người học).
+
 ## 25/12/2026 · Ngữ pháp và lộ trình · cục bộ
 
 - `js/grammar.js` khóa câu khi đang lưu EXP, tránh nhận hai lần và tránh vẽ lại câu cũ khi đổi màn hình.

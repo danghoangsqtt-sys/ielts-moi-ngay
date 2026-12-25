@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.30.2 (`ielts-v209`) · 2026-12-25
+
+- 📘 **Workbook Band 4–5 điện tử hoàn chỉnh (`js/b45-workbook.js`, `js/wb45-practice.js`, `js/wb45-text1/4/7/10.js`, `js/wb45-reference.js`):**
+  - Chuyển toàn bộ **10 Unit / 60 trang bài tập** từ ảnh quét sang văn bản điện tử tương tác (chạm tra từ từng chữ, chỉnh cỡ chữ A−/A+, làm bài trực tiếp dưới từng câu hỏi, tự động lưu nháp & chấm điểm 1.204 ô tự chấm + 101 ô đối chiếu).
+  - Tích hợp **Lời thoại (22 track)** và **Đáp án (10 Unit)** dạng văn bản (`js/wb45-reference.js`), đồng bộ cùng trình phát Track 01–23.
+  - Cắt riêng **26 hình minh họa / biểu đồ / sơ đồ** vào `assets/workbook45/figures/` (`tools/crop-workbook45-figures.mjs`); bản build production bỏ qua ảnh trang nguyên để giảm dung lượng gói phát hành.
+  - Vá lỗi dựng `<select>` cho câu hỏi chọn nhiều đáp án (`~`, trang 27, 31, 32, 38, 39) và mở rộng kiểm thử `tests/b45-workbook.mjs`, `tests/band45.mjs` (60/60 trang đạt trên Chrome 390×844). `ielts-v209`.
+
 ## 3.30.2 · 2026-12-24
 
 - 🎁 **Noel lan sang các màn hub:** nút chính đỏ có tuyết phủ và khung trang trí giờ có ở Hôm nay, Trò chơi, Luyện tập, Kho bài, Cài đặt (thẻ có sọc kẹo; ô game, thẻ kho bài, thẻ đấu trường có viền trên đỏ/xanh thông xen kẽ như hộp quà). Ôn tập, bên trong bài học, `zen` và lớp phủ giữ nguyên. Thanh bên máy tính đổi biểu tượng thành 🎄. `ielts-v207`.

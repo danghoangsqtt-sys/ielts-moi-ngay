@@ -3858,15 +3858,23 @@ body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(eve
 @media (min-width:1240px){body.xmas .tabs::before{content:"🎄 IELTS Mỗi Ngày"}}
 .wb-practice fieldset { min-width:0; margin:16px 0; padding:12px; border:1px solid #8996a866; border-radius:14px }
 .wb-practice legend { font-weight:700; padding:0 6px }
-.wb-practice fieldset > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:12px }
-.wb-practice label { display:grid; align-content:start; gap:5px; min-width:0; overflow-wrap:anywhere }
-.wb-practice .wb-open { grid-column:1/-1 }
+.wb-practice label { font-weight:650; font-size:.92em; color:var(--muted) }
+.wb-question { display:grid; gap:6px; padding:14px 0; border-top:1px solid #8996a844 }
+.wb-question > div { min-width:0 }
+.wb-question p { margin:0 0 .35em }
 .wb-practice :is(input,textarea,select) { box-sizing:border-box; width:100%; min-width:0; min-height:44px; padding:9px; font:inherit; border:1px solid #8996a8; border-radius:9px }
 .wb-practice [aria-invalid=true] { border:2px solid #c75138 }
 .wb-practice [role=status] { font-weight:600; line-height:1.6 }
-.wb-practice { min-width:0 }
-.wb-practice [hidden] { display:none }
-@media (min-width: 1024px) {
-  .wb-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(300px, 2fr); gap:16px }
-  .wb-sheet { position:sticky; top:90px; align-self:start }
-}
+.wb-practice, .wb-reference { min-width:0; margin-inline:auto; max-width:72ch; font-size:var(--wb-size,18px); line-height:1.72; overflow-wrap:anywhere }
+.wb-en, .wb-reference { white-space:pre-line; user-select:text; -webkit-user-select:text }
+.wb-reading h4 { font-size:1.22em; margin:1em 0 .5em; line-height:1.3 }
+.wb-reading p { margin:.7em 0 }
+.wb-practice figure { margin:12px auto; max-width:640px }
+.wb-practice figure img { width:100%; display:block; border-radius:10px }
+.wb-practice figcaption { font-size:.85em; text-align:center }
+.wb-practice input.wb-gap, .wb-practice select.wb-gap { display:inline-block; width:min(100%,14ch); padding:4px 8px; margin:3px; vertical-align:middle }
+.wb-practice [hidden], #b45Workbook [hidden], .wb-practice[hidden] { display:none }
+.wb-practice fieldset { min-inline-size:0 }
+.wb-question textarea { resize:vertical; min-height:8em }
+.wb-reference { padding:1em 0 }
+#b45Workbook select { max-width:100% }

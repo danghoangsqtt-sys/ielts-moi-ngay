@@ -2,6 +2,13 @@ import first from './wb45-u1.js';
 import second from './wb45-u4.js';
 import third from './wb45-u7.js';
 import last from './wb45-u10.js';
+import { wrapEnglish, wrapSmart } from './b45-lookup.js';
+import text1 from './wb45-text1.js';
+import text4 from './wb45-text4.js';
+import text7 from './wb45-text7.js';
+import text10 from './wb45-text10.js';
+
+export const lessons = { ...text1, ...text4, ...text7, ...text10 };
 
 export const exercises = { ...first, ...second, ...third, ...last };
 const normalize = s => s.normalize('NFC').trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
@@ -26,6 +33,22 @@ function element(tag, parent, text = '') {
   return el;
 }
 
+function english(parent, value, tag = 'p') {
+  const node = element(tag, parent);
+  node.className = 'wb-en';
+  node.lang = 'en';
+  node.innerHTML = wrapEnglish(value);
+  return node;
+}
+
+function reading(parent, text) {
+  const article = element('article', parent);
+  article.className = 'wb-reading';
+  const lines = text.split(/\n+/).filter(Boolean);
+  for (const [i, line] of lines.entries())
+    english(article, line, !i && line.length < 90 ? 'h4' : 'p');
+}
+
 export function mountPractice(root, page, keyPages) {
   root.replaceChildren();
   const groups = exercises[page];
@@ -34,8 +57,6 @@ export function mountPractice(root, page, keyPages) {
   const warning = element('div', root);
   warning.setAttribute('role', 'alert');
   const storageError = () => { warning.textContent = 'Không lưu được trên máy. Sao chép câu trả lời trước khi rời trang.'; };
-  element('h3', root, 'Phiếu trả lời · Trang ' + page);
-  element('p', root, 'Mỗi ô 1 điểm. Bỏ qua hoa thường và khoảng trắng thừa. Giữ đúng chính tả, dấu câu và dạng từ. Câu tự đối chiếu không tính điểm.').className = 'small muted';
   const summary = element('div', root);
   summary.setAttribute('role', 'status');
   let checked = false;
@@ -47,9 +68,23 @@ export function mountPractice(root, page, keyPages) {
       : 'Đã điền ' + done + '/' + auto.length) + ' · Trống ' + (auto.length-done) +
       ' · Tự đối chiếu ' + (fields.length-auto.length);
   }
-  for (const [index,[title, answers, note, labels]] of groups.entries()) {
+  for (const [position, part] of lessons[page].entries()) {
+    if (typeof part === 'string') { reading(root, part); continue; }
+    if (part.passage) { reading(root, part.passage.join('\n')); continue; }
+    if (part.figure) {
+      const fig = element('figure', root);
+      const image = element('img', fig);
+      image.src = './assets/workbook45/figures/' + page + '-' + position + '.webp';
+      image.alt = part.alt;
+      image.loading = 'lazy';
+      english(fig, part.alt, 'figcaption');
+      continue;
+    }
+    const [index, prompts, instruction] = part;
+    const [title, answers, note, labels] = groups[index];
     const block = element('fieldset', root);
     element('legend', block, title);
+    if (instruction) english(block, instruction);
     if (note) element('p', block, note).className = 'small';
     const grid = element('div', block);
     const keys = answers.split('|');
@@ -65,21 +100,49 @@ export function mountPractice(root, page, keyPages) {
     if (keys.every(k => k === 'for' || k === 'since')) choices = ['for','since'];
     if (answers.includes('~')) element('p', block, 'Ô nhiều ý cần đủ các ý, cách nhau bằng dấu phẩy. Thứ tự tùy ý.').className = 'small';
     keys.forEach((key, i) => {
-      const label = element('label', grid);
+      const label = element('div', grid);
+      label.className = 'wb-question';
       const manual = key === '?';
-      if (manual) label.className = 'wb-open';
-      element('span', label, 'Câu ' + (names?.[i] ?? i+1) + (manual ? ' · Tự đối chiếu' : ''));
-      const input = element(manual ? 'textarea' : choices ? 'select' : 'input', label);
-      if (choices) input.append(new Option('Chọn…',''), ...choices.map(v => new Option(v,v)));
+      const prompt = prompts[i];
+      const text = prompt?.q ?? prompt ?? '';
+      const caption = element('label', label);
+      const name = names?.[i] ?? String(i+1);
+      caption.innerHTML = 'Câu ' + wrapSmart(name) + (manual ? ' · Tự đối chiếu' : '');
+      const options = prompt?.options;
+      const values = options && !key.includes('~') ? options.map((_,j) => String.fromCharCode(65+j)) : choices;
+      const input = document.createElement(manual ? 'textarea' : values ? 'select' : 'input');
+      input.id = 'wb-' + page + '-' + index + '-' + i;
+      caption.htmlFor = input.id;
+      if (values) input.append(new Option('Chọn…',''), ...values.map(v => new Option(v,v)));
+      const line = element('div', label);
+      line.id = input.id + '-text';
+      input.setAttribute('aria-describedby', line.id);
+      if (text.includes('___') && text.split('___').length === 2 && !manual && !options) {
+        const [before,after] = text.split('___');
+        english(line, before, 'span');
+        input.className = 'wb-gap';
+        line.append(input);
+        english(line, after, 'span');
+      } else {
+        if (text) english(line, text);
+        if (options) options.forEach(option => english(line, option));
+        label.append(input);
+      }
       if (manual) input.rows = 4;
       if (key.includes('~')) input.placeholder = 'Cách nhau bằng dấu phẩy';
       input.autocomplete = 'off';
       input.spellcheck = false;
       const feedback = element('small', label);
+      if (manual) {
+        const counter = element('small', label);
+        const count = () => { counter.textContent = (input.value.match(/\S+/g) || []).length + ' từ'; };
+        input.addEventListener('input', count);
+        queueMicrotask(count);
+      }
       const id = prefix + index + '.' + i;
       try {
         const saved = localStorage.getItem(id) ?? '';
-        input.value = choices?.find(v => normalize(v) === normalize(saved)) ?? saved;
+        input.value = values?.find(v => normalize(v) === normalize(saved)) ?? saved;
       } catch { storageError(); }
       fields.push({ input, key, feedback });
       input.oninput = () => {
@@ -92,7 +155,8 @@ export function mountPractice(root, page, keyPages) {
       };
     });
   }
-  const button = element('button', root, 'Chấm bài trang ' + page);
+  element('p', root, 'Mỗi ô 1 điểm. Giữ đúng chính tả, dấu câu và dạng từ. Câu tự đối chiếu không tính điểm.').className = 'small muted';
+  const button = element('button', root, 'Chấm bài');
   button.className = 'btn primary';
   const result = element('p', root);
   result.setAttribute('role', 'status');
@@ -107,8 +171,9 @@ export function mountPractice(root, page, keyPages) {
       const state = gradeAnswer(key, input.value);
       input.setAttribute('aria-invalid', String(state === 'wrong' || state === 'blank'));
       const expected = key.replaceAll('~', ', ').replaceAll('/', ' hoặc ');
-      feedback.textContent = state === 'manual' ? 'Tự đối chiếu với sách' :
-        state === 'correct' ? '✓ Đúng' : (state === 'blank' ? 'Bỏ trống' : 'Sai') + ' · Đáp án: ' + expected;
+      feedback.textContent = state === 'manual' ? 'Mở Đáp án để tự đối chiếu' :
+        state === 'correct' ? '✓ Đúng' : (state === 'blank' ? 'Bỏ trống' : 'Sai') + ' · Đáp án: ';
+      if (state === 'wrong' || state === 'blank') english(feedback, expected, 'span');
     }
     progress();
     review.hidden = !root.querySelector('[aria-invalid=true]');

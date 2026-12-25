@@ -1,8 +1,31 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { exercises, gradeAnswer } from '../js/wb45-practice.js';
+import { exercises, lessons, gradeAnswer } from '../js/wb45-practice.js';
 
 assert.deepEqual(Object.keys(exercises).map(Number), Array.from({length:60},(_,i)=>i+6));
+// Bản điện tử: mỗi trang có nội dung, mỗi nhóm đáp án xuất hiện đúng một lần, số câu khớp số ô.
+assert.deepEqual(Object.keys(lessons).map(Number), Array.from({length:60},(_,i)=>i+6));
+let figures = 0;
+for (const [page, parts] of Object.entries(lessons)) {
+  const used = [];
+  parts.forEach((part, pos) => {
+    if (part?.figure) {
+      figures++;
+      const [x,y,w,h] = part.figure;
+      assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 1650 && y+h <= 2126, 'figure ' + page + '-' + pos);
+      assert.ok(part.alt, 'alt ' + page + '-' + pos);
+      assert.ok(readFileSync(new URL(`../assets/workbook45/figures/${page}-${pos}.webp`, import.meta.url)).length > 500, 'figure file ' + page + '-' + pos);
+    }
+    if (!Array.isArray(part)) return;
+    const [index, prompts] = part;
+    const group = exercises[page][index];
+    assert.ok(group, page + ' nhóm ' + index);
+    assert.ok(prompts.length === 0 || prompts.length === group[1].split('|').length, page + ' ' + group[0]);
+    used.push(index);
+  });
+  assert.deepEqual(used.sort((a,b)=>a-b), exercises[page].map((_,i)=>i), 'trang ' + page);
+}
+console.log('Workbook · 60 trang điện tử · ' + figures + ' hình');
 let auto = 0, manual = 0;
 for (const [page, groups] of Object.entries(exercises)) {
   assert.ok(groups.length);

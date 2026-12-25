@@ -1,4 +1,6 @@
-import { mountPractice } from './wb45-practice.js';
+import { mountPractice, exercises } from './wb45-practice.js';
+import { wrapEnglish } from './b45-lookup.js';
+import { scriptsByTrack, keysByUnit } from './wb45-reference.js';
 // Printed page numbers. Adjacent units share some script and key pages.
 const scripts = [[66,67],[67,68],[68],[68,69],[70],[70,71],[71,72],[72,73],[73],[74]];
 const keys = [[75],[75,76],[76,77],[77,78],[78,79],[79,80],[80],[80,81],[82],[82,83]];
@@ -23,18 +25,20 @@ export function mountWorkbook(root, num) {
   const groups = workbookPages(num);
   const list = tracks[num-1];
   root.innerHTML = `
-    <h3>Workbook · Unit ${num}</h3>
+    <div class="row"><h3 class="grow">Workbook · Unit ${num}</h3>
+    <button class="btn" data-size="-1" aria-label="Giảm cỡ chữ">A−</button>
+    <button class="btn" data-size="1" aria-label="Tăng cỡ chữ">A+</button></div>
+    <p class="muted small">Chạm vào từ tiếng Anh để tra nghĩa. Làm bài trực tiếp dưới từng câu hỏi.</p>
     <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">
-      ${starts[num-1].map((p,i) => `<button class="btn" data-page="${p}">${skills[i]} · ${p}</button>`).join('')}
+      ${starts[num-1].map((p,i) => `<button class="btn" data-page="${p}" data-skill="${skills[i]}">${skills[i]}</button>`).join('')}
     </div>
     <div class="row" style="flex-wrap:wrap;gap:8px">
       <select aria-label="Phần Workbook" style="font:inherit;padding:8px">
         <option>Bài tập</option><option>Lời thoại</option><option>Đáp án</option>
       </select>
       <button class="btn" data-prev aria-label="Trang trước">←</button>
-      <select aria-label="Trang sách" style="font:inherit;padding:8px"></select>
+      <select aria-label="Phần học" style="font:inherit;padding:8px;min-width:0;flex:1"></select>
       <button class="btn" data-next aria-label="Trang sau">→</button>
-      <button class="btn" data-zoom>Phóng to</button>
     </div>
     <details style="margin:12px 0">
       <summary>Listening · Track ${list[0]}–${list.at(-1)}</summary>
@@ -45,18 +49,24 @@ export function mountWorkbook(root, num) {
       <audio controls preload="none" style="width:100%"></audio>
       <div role="alert"></div>
     </details>
-    <div class="wb-layout">
-    <div class="wb-sheet" style="overflow:auto;max-height:70vh" tabindex="0" aria-label="Nội dung trang sách">
-      <img style="display:block;width:100%;max-width:none">
-    </div>
+    <article class="wb-reference" hidden></article>
     <div class="wb-practice"></div>
-    </div>
     <label style="display:block;margin-top:12px"><strong></strong>
       <textarea rows="5" style="width:100%;box-sizing:border-box;font:inherit" placeholder="Ghi số câu và câu trả lời…"></textarea>
     </label>
     <small role="status"></small>`;
   const [section, page] = root.querySelectorAll('select');
-  const img = root.querySelector('img');
+  const reference = root.querySelector('.wb-reference');
+  const practice = root.querySelector('.wb-practice');
+  const recording = root.querySelector('details select');
+  let size = 18;
+  try { size = Math.max(16, Math.min(28, Number(localStorage.getItem('b45.font')) || 18)); } catch {}
+  root.style.setProperty('--wb-size', size + 'px');
+  root.querySelectorAll('[data-size]').forEach(btn => btn.onclick = () => {
+    size = Math.max(16, Math.min(28, size + 2 * Number(btn.dataset.size)));
+    root.style.setProperty('--wb-size', size + 'px');
+    try { localStorage.setItem('b45.font', String(size)); } catch {}
+  });
   const draft = root.querySelector('textarea');
   const status = root.querySelector('small');
   const prev = root.querySelector('[data-prev]');
@@ -67,13 +77,22 @@ export function mountWorkbook(root, num) {
     const p = Number(page.value);
     prev.disabled = page.selectedIndex === 0;
     next.disabled = page.selectedIndex === page.length - 1;
-    img.parentElement.scrollTop = img.parentElement.scrollLeft = 0;
-    img.alt = section.value + ' · Unit ' + num + ' · trang ' + p;
-    img.onerror = () => { img.alt = 'Không tải được trang ' + p + '. Kiểm tra kết nối và mở lại trang.'; };
-    img.src = './assets/workbook45/' + p + '.webp';
-    if (section.selectedIndex !== 0) return;
+    reference.hidden = section.selectedIndex === 0;
+    practice.hidden = !reference.hidden;
+    page.hidden = prev.hidden = next.hidden = section.selectedIndex === 2;
+    if (section.selectedIndex === 1) {
+      const id = page.value;
+      if (recording.value !== id) { recording.value = id; recording.onchange(); }
+      root.querySelector('details').open = true;
+      reference.innerHTML = wrapEnglish(scriptsByTrack[id]);
+      return;
+    }
+    if (section.selectedIndex === 2) {
+      reference.innerHTML = wrapEnglish(keysByUnit[num]);
+      return;
+    }
     task = p;
-    mountPractice(root.querySelector('.wb-practice'), task, groups[2]);
+    mountPractice(practice, task, groups[2]);
     root.querySelector('strong').textContent = 'Ghi chú · trang ' + task;
     draft.value = '';
     try {
@@ -88,34 +107,43 @@ export function mountWorkbook(root, num) {
     } catch { status.textContent = 'Không lưu được. Hãy sao chép bài trước khi đổi trang.'; }
   };
   section.onchange = () => {
-    page.replaceChildren(...groups[section.selectedIndex].map(p => new Option('Trang ' + p, p)));
-    if (!section.selectedIndex) page.value = String(task);
+    if (section.selectedIndex === 1) {
+      page.replaceChildren(...list.map(id => new Option('Track ' + id, id)));
+      page.value = list.includes(recording.value) ? recording.value : list[0];
+    } else if (!section.selectedIndex) {
+      page.replaceChildren(...groups[0].map(p => {
+        const names = [...new Set(exercises[p].map(([name]) => name.split(' · ')[0]))];
+        return new Option(names.join(' / ') + ' · tr. ' + p, p);
+      }));
+      page.value = String(task);
+    }
     show();
   };
   page.onchange = show;
   root.querySelectorAll('[data-page]').forEach(button => {
     button.onclick = () => {
       task = Number(button.dataset.page);
-      if (task === starts[num-1][1]) root.querySelector('details').open = true;
+      if (button.dataset.skill === 'Listening') root.querySelector('details').open = true;
       section.selectedIndex = 0;
       section.onchange();
+      const target = [...practice.querySelectorAll('legend')].find(el => el.textContent.toLowerCase().includes(button.dataset.skill.toLowerCase()));
+      if (target && button.dataset.skill !== 'Reading' && button.dataset.skill !== 'Listening')
+        target.scrollIntoView({ block:'center' });
     };
   });
   prev.onclick = () => { page.selectedIndex--; show(); };
   next.onclick = () => { page.selectedIndex++; show(); };
-  root.querySelector('[data-zoom]').onclick = e => {
-    const zoom = img.style.width === '100%';
-    img.style.width = zoom ? 'max(150%, 1050px)' : '100%';
-    e.currentTarget.textContent = zoom ? 'Thu nhỏ' : 'Phóng to';
-  };
   const audio = root.querySelector('audio');
-  const recording = root.querySelector('details select');
   const error = root.querySelector('[role="alert"]');
   audio.onerror = () => { error.textContent = 'Không tải được bản ghi. Kiểm tra kết nối và thử lại.'; };
   recording.onchange = () => {
     audio.pause();
     error.textContent = '';
     audio.src = './assets/audio/band45/workbook/' + recording.value + '.mp3';
+    if (section.selectedIndex === 1) {
+      if (recording.value === '01') { section.selectedIndex = 0; section.onchange(); }
+      else { page.value = recording.value; show(); }
+    }
   };
   recording.onchange();
   section.onchange();

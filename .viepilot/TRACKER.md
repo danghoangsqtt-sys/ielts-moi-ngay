@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Cẩm nang 12 Dạng bài & Viết từng bước chuyên sâu Task 1–2 · v3.29.x
-- **Current Phase**: Phase 44 (`v3.29.0` · `ielts-v204` · đã đẩy `main`)
-- **Current Task**: Hoàn tất & đã đẩy `main` Phase 44 (`v3.29.0` / `ielts-v204`: Cẩm nang tổng hợp 12 dạng bài 7 T1 + 5 T2 kèm bài mẫu 7.0+ có phân tích, mở rộng `build.json` lên 22 đề đủ 12 dạng, hướng dẫn viết từng câu + từ nối + thành lập câu + từ vựng + soi lỗi từng đoạn ngay trong `write-build.js`). Tồn đọng tùy chọn: Phase 41E, 25B, 25C, 26C.
-- **Last Activity**: 2026-12-24 · Phase 44 (`v3.29.0` · `ielts-v204` · đã đẩy `main`)
-- **Main**: `v3.29.0` (`ielts-v204`, đã đẩy `origin/main` ngày 24/12/2026).
+- **Milestone**: Noel & Workbook Band 4–5 điện tử hoàn chỉnh · v3.30.2
+- **Current Phase**: Phase 45 (`v3.30.2` · `ielts-v209` · đang đẩy `main`)
+- **Current Task**: Hoàn tất số hóa toàn bộ 10 Unit / 60 trang Workbook Band 4–5 (`wb45-text1/4/7/10.js`, `wb45-reference.js`, 26 hình cắt riêng ở `assets/workbook45/figures/`, sửa lỗi ô nhiều đáp án `~` trong `wb45-practice.js`, kiểm thử 29/29 pure + 10/10 Chrome `band45.mjs`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-25 · Workbook Band 4–5 điện tử (`v3.30.2` · `ielts-v209`)
+- **Main**: `v3.30.2` (`ielts-v209`, đẩy `origin/main` ngày 25/12/2026).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.26.0 (service worker ielts-v201; APP_VERSION trong js/balance.js; package.json 3.26.0)
+3.30.2 (service worker ielts-v209; APP_VERSION trong js/balance.js; package.json 3.30.2)
 ```
 
 ### Version History
@@ -144,4 +144,4 @@ Chưa chốt. Ứng viên: Phase 25B/25C/26C còn tồn.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Bản `v3.25.0` (`ielts-v199`) đã hoàn tất tra từ toàn bộ Kho bài Band 4–5 và đẩy lên `main` để kiểm tra online.**
+**Bản `v3.30.2` (`ielts-v209`) đã hoàn tất Workbook Band 4–5 điện tử (60 trang, 26 hình, 22 track lời thoại, 10 bộ đáp án) và đẩy lên `main` để triển khai Vercel.**

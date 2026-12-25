@@ -57,6 +57,8 @@ function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
   for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
     if (ent.name === 'tts_cache' || ent.name === 'promo' || ent.name === 'raw') continue;
+    // Keep full scans for source verification only. Ship the individual figures.
+    if (src === path.join(ROOT, 'assets', 'workbook45') && /^\d+\.webp$/.test(ent.name)) continue;
     const s = path.join(src, ent.name);
     const d = path.join(dst, ent.name);
     if (ent.isDirectory()) copyDir(s, d);
