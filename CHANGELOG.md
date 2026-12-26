@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.32.0 · 2026-12-26
+
+- 🌸 **Nhân vật Live2D từ `Aura_assistant` cho Phòng Luyện Nói (`js/speak-live2d.js`, `js/speak-avatar3d.js`, `app.js`, `styles.css`):**
+  - Tích hợp 3 gia sư Live2D (**Haru 🌸 · UK**, **Hiyori 💖 · US**, **Shizuku ✨ · UK**) tải lười PIXI + Cubism Core chỉ khi mở tab `💬 Nói`, vẫn giữ tùy chọn nhân vật 3D (**Thầy Rook 3D**, **Sola 3D**).
+  - **Lip-sync miệng thật (`ParamMouthOpenY`)** khớp biên độ giọng đọc Neural HD (`onSpeechLevel`), đảo mắt theo con trỏ (`focus`), gật đầu mỉm cười khi lắng nghe micro và biểu cảm vui mừng khi phát âm chuẩn ≥ 80%.
+  - Tự động fallback tức thì về nhân vật 3D cục bộ khi mất mạng hoặc lỗi CDN; nâng khung sân khấu bán thân (`240px` mobile / `310px` desktop). `ielts-v212`.
+
 ## 3.31.0 · 2026-12-26
 
 - 🗣️ **Phase 46 — Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai (`js/speak-avatar3d.js`, `js/speak-diag.js`, `js/speech.js`, `app.js`, `styles.css`):**

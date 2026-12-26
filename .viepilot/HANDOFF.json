@@ -16,9 +16,9 @@
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
   "current_phase": "phase-46-speaking-studio-3d-3.31.0",
-  "current_task": "released_v3.31.0_ielts_v211_to_main",
-  "status": "v3.31.0_pushed_to_main",
-  "next_action": "Da day Phase 46 (Phong Luyen Noi 3D & Chan doan phat am sai · v3.31.0 / ielts-v211) len origin/main; kiem tra deploy Vercel. Buoc tiep theo tuy chon: Phase 25B, 25C, 26C.",
+  "current_task": "released_v3.32.0_ielts_v212_to_main",
+  "status": "v3.32.0_pushed_to_main",
+  "next_action": "Da day Live2D Speaking Coach (v3.32.0 / ielts-v212) len origin/main; kiem tra deploy Vercel. Buoc tiep theo tuy chon: Phase 25B, 25C, 26C.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -37,7 +37,7 @@
     "exam_date"
   ],
   "updated_at": "2026-12-26",
-  "app_version": "3.31.0",
-  "sw_version": "ielts-v211",
-  "main_commit": "v3.31.0 (ielts-v211)"
+  "app_version": "3.32.0",
+  "sw_version": "ielts-v212",
+  "main_commit": "v3.32.0 (ielts-v212)"
 }

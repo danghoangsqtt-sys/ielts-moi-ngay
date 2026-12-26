@@ -2835,13 +2835,13 @@ async function viewSpeak(el) {
   const bank = await loadSpeakBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
   const partKey = state.spkPart || 'part2';
-  const coachId = state.spkCoach || 'eira';
+  const coachId = state.spkCoach || 'haru';
   const spPack = await loadSpeakPack();
   const packDone = (await getMeta('spkpack', {})) || {};
   const tabBtns = [['shadow', '🎯 Shadowing & Sửa lỗi'], ['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3'], ['pack', '📘 Gói mẫu']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
   const bindTabs = () => el.querySelectorAll('[data-sp]').forEach((b) => b.onclick = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); state.spkPart = b.dataset.sp; state.spkPackId = null; spk2 = null; viewSpeak(el); });
   const COACH_LIST = [
-    ['eira', 'Cô Eira · UK', 'f'], ['rook', 'Thầy Rook · IELTS', 'm'], ['sola', 'Sola · US', 'f'], ['tavi', 'Tavi · AU', 'm'],
+    ['haru', 'Haru 🌸 · UK', 'f'], ['hiyori', 'Hiyori 💖 · US', 'f'], ['shizuku', 'Shizuku ✨ · UK', 'f'], ['rook', 'Thầy Rook 3D · IELTS', 'm'], ['sola', 'Sola 3D · US', 'f'],
   ];
   const coachMeta = COACH_LIST.find((x) => x[0] === coachId) || COACH_LIST[0];
   const coachBarHTML = `<div class="spk3d-panel">

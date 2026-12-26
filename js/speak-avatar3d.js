@@ -5,12 +5,14 @@
 import * as THREE from 'three';
 import { makePilot } from './sg/pilots.js';
 import { onSpeechLevel } from './speech.js';
+import { LIVE2D_COACHES, mountLive2DAvatar } from './speak-live2d.js';
 
 export const SPEAK_COACHES = [
-  { id: 'eira', name: 'Cô Eira', role: 'Giám khảo Anh–Anh', accent: 'en-GB', gender: 'f', color: '#2563eb' },
-  { id: 'rook', name: 'Thầy Rook', role: 'Giám khảo IELTS Nam', accent: 'en-GB', gender: 'm', color: '#0f766e' },
-  { id: 'sola', name: 'Sola', role: 'Bạn đồng hành Anh–Mỹ', accent: 'en-US', gender: 'f', color: '#7c3aed' },
-  { id: 'tavi', name: 'Tavi', role: 'Huấn luyện Anh–Úc', accent: 'en-AU', gender: 'm', color: '#d97706' },
+  ...LIVE2D_COACHES,
+  { id: 'rook', kind: '3d', name: 'Thầy Rook', role: 'Giám khảo IELTS Nam', accent: 'en-GB', gender: 'm', color: '#0f766e' },
+  { id: 'eira', kind: '3d', name: 'Cô Eira', role: 'Giám khảo 3D Anh–Anh', accent: 'en-GB', gender: 'f', color: '#2563eb' },
+  { id: 'sola', kind: '3d', name: 'Sola', role: 'Bạn đồng hành 3D Anh–Mỹ', accent: 'en-US', gender: 'f', color: '#7c3aed' },
+  { id: 'tavi', kind: '3d', name: 'Tavi', role: 'Huấn luyện 3D Anh–Úc', accent: 'en-AU', gender: 'm', color: '#d97706' },
 ];
 
 export const coachById = (id) => SPEAK_COACHES.find((c) => c.id === id) || SPEAK_COACHES[0];
@@ -27,11 +29,26 @@ export function setSpeakAvatarState(state, level = 0) {
   active?.setState(state, level);
 }
 
-export async function mountSpeakAvatar(host, coachId = 'eira') {
+export async function mountSpeakAvatar(host, coachId = 'haru') {
   unmountSpeakAvatar();
   if (!host) return null;
   const coach = coachById(coachId);
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+
+  // Ưu tiên nhân vật Live2D (Haru / Hiyori / Shizuku) khi có mạng; lỗi CDN hoặc offline tự chuyển sang 3D cục bộ.
+  if (coach.kind === 'live2d' && !reduced) {
+    const token = {};
+    active = { token, setState: () => {}, dispose: () => { token.dead = true; } };
+    const ctrl = await mountLive2DAvatar(host, coach, {
+      onFail: () => (token.dead ? null : mount3DPilot(host, coachById(coach.fallback3d || 'eira'), reduced)),
+    });
+    if (token.dead) { try { ctrl?.dispose?.(); } catch {} return null; }
+    if (ctrl) { active = ctrl; return ctrl; }
+  }
+  return mount3DPilot(host, coach.kind === 'live2d' ? coachById(coach.fallback3d || 'eira') : coach, reduced);
+}
+
+function mount3DPilot(host, coach, reduced) {
 
   host.innerHTML = `
     <div class="spk3d-stage" data-state="idle" style="--coach:${coach.color}">

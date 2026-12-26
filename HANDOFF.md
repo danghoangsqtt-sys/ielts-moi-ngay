@@ -10,7 +10,8 @@
   - `app.js`, `styles.css`: tích hợp Studio 3D 2 cột (Desktop ≥960px) / gọn (Mobile), thêm tab `🎯 Shadowing & Sửa lỗi`, nâng cấp Part 1/2/3/Gói mẫu & `viewPron` nối 1 chạm tới `ipa3d.js`.
   - Đồng bộ `package.json` & `js/balance.js` (`3.31.0`), `sw.js` (`ielts-v211`), `tests/xmas.mjs`, `CHANGELOG.md`, `.viepilot/{ROADMAP.md,TRACKER.md,HANDOFF.json,phases/46-speaking-studio-3d/*}`.
 - **Đã kiểm:** `npm run build:prod` (133 tệp, 2.475 KB), `npm run test:all` (**30/30 đạt**), `node tests/speaking-play.mjs` (**11/11 bước đạt · 0 lỗi JS**).
-- **Bước kế tiếp:** Hỏi người học xác nhận commit & đẩy `v3.31.0` lên `main` (triển khai Vercel).
+- **Bổ sung `v3.32.0 / ielts-v212`:** Tích hợp 3 nhân vật **Live2D** từ `Aura_assistant` (`Haru 🌸`, `Hiyori 💖`, `Shizuku ✨`) trong `js/speak-live2d.js` (tải lười PIXI + Cubism Core, lip-sync `ParamMouthOpenY` khớp giọng Neural HD, đảo mắt `focus`, fallback tự động về 3D cục bộ khi offline). `npm run build:prod` (134 tệp, 2.481 KB), `30/30` unit test, `11/11` `speaking-play.mjs` đạt, 0 lỗi JS.
+- **Bước kế tiếp:** Hỏi người học xác nhận commit & đẩy `v3.32.0` lên `main` (triển khai Vercel).
 
 ## 25/12/2026 · Hoàn tất số hóa Workbook Band 4–5 (tiếp quản Codex) · `v3.30.2` · `ielts-v209` · cục bộ
 

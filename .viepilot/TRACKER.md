@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai · v3.31.0
-- **Current Phase**: Phase 46 (`v3.31.0` · `ielts-v211` · cục bộ)
-- **Current Task**: Hoàn tất Phase 46 (`js/speak-diag.js`, `js/speak-avatar3d.js`, `js/speech.js` dualCapture + onSpeechLevel, tích hợp Phòng Luyện Nói 3D + tab Shadowing & Sửa lỗi trong `app.js` & `styles.css`, `tests/speak-diag.mjs`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-26 · Phase 46 (`v3.31.0` · `ielts-v211`)
+- **Current Phase**: Phase 46 (`v3.32.0` · `ielts-v212` · cục bộ)
+- **Current Task**: Tích hợp nhân vật Live2D từ `Aura_assistant` (**Haru 🌸**, **Hiyori 💖**, **Shizuku ✨**) với lip-sync miệng thật (`ParamMouthOpenY`), ánh nhìn theo chuột và fallback 3D cục bộ offline vào Phòng Luyện Nói (`js/speak-live2d.js`, `js/speak-avatar3d.js`, `app.js`, `styles.css`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-26 · Live2D Speaking Coach (`v3.32.0` · `ielts-v212`)
 - **Main**: `v3.30.2` (`ielts-v209`, đẩy `origin/main` ngày 25/12/2026).
 
 ## Progress Overview
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.31.0 (service worker ielts-v211; APP_VERSION trong js/balance.js; package.json 3.31.0)
+3.32.0 (service worker ielts-v212; APP_VERSION trong js/balance.js; package.json 3.32.0)
 ```
 
 ### Version History
