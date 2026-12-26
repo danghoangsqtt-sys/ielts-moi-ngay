@@ -33,7 +33,7 @@ test('Số bông tuyết: thưa trên điện thoại', () => { ok(snowCount(390
 test('Mặc định cài đặt xmas = auto', () => { ok(DEFAULTS.xmas === 'auto', `nhận ${DEFAULTS.xmas}`); });
 test('Phiên bản 3.32.0 đồng bộ package/balance/sw và xmas.js nằm trong ASSETS', () => {
   ok(APP_VERSION === '3.32.0', 'APP_VERSION'); ok(JSON.parse(read('package.json')).version === '3.32.0', 'package.json');
-  const sw = read('sw.js'); ok(/VERSION = 'ielts-v212'/.test(sw), 'VERSION sw'); ok(sw.includes("'./js/xmas.js'"), 'ASSETS có xmas.js');
+  const sw = read('sw.js'); ok(/VERSION = 'ielts-v213'/.test(sw), 'VERSION sw'); ok(sw.includes("'./js/xmas.js'"), 'ASSETS có xmas.js');
 });
 test('Không đụng điểm: xmas.js không gọi award/EXP/vàng/âm thanh', () => {
   const src = read('js/xmas.js').replace(/\/\/.*$/gm, '');

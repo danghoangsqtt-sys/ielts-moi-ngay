@@ -3912,7 +3912,7 @@ body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(eve
 .spk3d-cv { width:100%; height:100%; display:block }
 .spk3d-fallback { position:relative; z-index:2; display:grid; place-items:center }
 .spk3d-fallback img { width:116px; height:116px; border-radius:50%; object-fit:cover; border:3px solid var(--coach,#2563eb); box-shadow:0 8px 20px rgba(37,99,235,.2) }
-.spk3d-ring { position:absolute; left:50%; top:50%; width:140px; height:140px; border-radius:50%; border:3px solid var(--coach,#2563eb); opacity:.18; pointer-events:none; transition:transform .08s linear,opacity .15s }
+.spk3d-ring { position:absolute; left:50%; top:50%; width:140px; height:140px; border-radius:50%; border:3px solid var(--coach,#2563eb); opacity:.18; pointer-events:none; transform:translate(-50%,-50%); transition:transform .08s linear,opacity .15s }
 .spk3d-stage[data-state=listening] .spk3d-ring { border-color:#ef4444 }
 .spk3d-stage[data-state=celebrate] .spk3d-ring { border-color:#f59e0b }
 .spk3d-badge { position:absolute; left:10px; bottom:10px; z-index:3; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.92); border:1px solid rgba(15,23,42,.08); font-size:.76rem; font-weight:650; color:#0f172a; box-shadow:0 2px 8px rgba(15,23,42,.08) }

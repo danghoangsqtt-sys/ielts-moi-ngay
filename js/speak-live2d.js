@@ -30,7 +30,7 @@ const CDN_SCRIPTS = [
 
 let sdkPromise = null;
 
-function loadScript(src, timeoutMs = 9000) {
+function loadScript(src, timeoutMs = 6500) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[data-l2d-src="${src}"]`);
     if (existing?.dataset.loaded === '1') return resolve();
