@@ -1,5 +1,17 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 26/12/2026 · Phase 46 — Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai (`v3.31.0` · `ielts-v211` · cục bộ)
+
+- **Mục tiêu:** Nâng cấp `💬 Nói` & `🗣️ Phát âm` với nhân vật 3D Giám khảo/Coach nói & lắng nghe đồng bộ âm thanh, micro kép (ghi âm + chuyển chữ song song) và bộ soi phát âm sai từng từ nối Khẩu hình 3D.
+- **Tệp tạo mới / sửa:**
+  - `js/speak-diag.js` (mới) + `tests/speak-diag.mjs` (mới): căn chỉnh từng từ (LCS), 6 nhóm lỗi phát âm người Việt (`ending`, `/θ,ð/`, `/ʃ,tʃ/`, nguyên âm dài/ngắn, `/r,l/`, phụ âm cụm), phân tích WPM/filler/lặp/từ nghi ngờ phát âm chưa rõ.
+  - `js/speak-avatar3d.js` (mới): sân khấu Three.js tái sử dụng `makePilot()` (`eira`, `rook`, `sola`, `tavi`), 4 trạng thái (`idle`, `speaking`, `listening`, `celebrate`), vòng sóng âm đồng bộ `onSpeechLevel`, fallback 2D `.webp`.
+  - `js/speech.js`: thêm `onSpeechLevel()` (`AnalyserNode` cho Neural HD + envelope cho Web Speech) và `dualCapture()` (chạy song song `MediaRecorder` + sóng âm mic + `SpeechRecognition` + lọc `confidence < 0.74`).
+  - `app.js`, `styles.css`: tích hợp Studio 3D 2 cột (Desktop ≥960px) / gọn (Mobile), thêm tab `🎯 Shadowing & Sửa lỗi`, nâng cấp Part 1/2/3/Gói mẫu & `viewPron` nối 1 chạm tới `ipa3d.js`.
+  - Đồng bộ `package.json` & `js/balance.js` (`3.31.0`), `sw.js` (`ielts-v211`), `tests/xmas.mjs`, `CHANGELOG.md`, `.viepilot/{ROADMAP.md,TRACKER.md,HANDOFF.json,phases/46-speaking-studio-3d/*}`.
+- **Đã kiểm:** `npm run build:prod` (133 tệp, 2.475 KB), `npm run test:all` (**30/30 đạt**), `node tests/speaking-play.mjs` (**11/11 bước đạt · 0 lỗi JS**).
+- **Bước kế tiếp:** Hỏi người học xác nhận commit & đẩy `v3.31.0` lên `main` (triển khai Vercel).
+
 ## 25/12/2026 · Hoàn tất số hóa Workbook Band 4–5 (tiếp quản Codex) · `v3.30.2` · `ielts-v209` · cục bộ
 
 - **Mục tiêu:** Tiếp quản phần Codex bỏ dở do hết quota — chuyển Workbook Band 4–5 từ trang ảnh quét sang tài liệu điện tử có tra từ từng chữ, hình minh họa cắt riêng, lời thoại & đáp án dạng văn bản.

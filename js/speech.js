@@ -13,6 +13,59 @@ let activeUrl = '';
 let speakSeq = 0;
 let neuralDownUntil = 0;
 let lastMode = 'neural';
+const speechListeners = new Set();
+let ttsACtx = null, ttsAnalyser = null, ttsData = null, ttsLevelTimer = 0;
+
+/** Đăng ký lắng nghe trạng thái & biên độ giọng đọc mẫu (0..1) để đồng bộ nhân vật 3D. Trả hàm huỷ. */
+export function onSpeechLevel(fn) {
+  if (typeof fn !== 'function') return () => {};
+  speechListeners.add(fn);
+  return () => speechListeners.delete(fn);
+}
+function emitSpeechLevel(speaking, level = 0) {
+  for (const fn of speechListeners) { try { fn({ speaking, level }); } catch {} }
+}
+function stopLevelMeter() {
+  if (ttsLevelTimer) { clearInterval(ttsLevelTimer); ttsLevelTimer = 0; }
+  emitSpeechLevel(false, 0);
+}
+function startAudioLevelMeter(audioEl) {
+  stopLevelMeter();
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx && !ttsACtx) {
+      ttsACtx = new Ctx();
+      const src = ttsACtx.createMediaElementSource(audioEl);
+      ttsAnalyser = ttsACtx.createAnalyser();
+      ttsAnalyser.fftSize = 256;
+      src.connect(ttsAnalyser);
+      ttsAnalyser.connect(ttsACtx.destination);
+      ttsData = new Uint8Array(ttsAnalyser.frequencyBinCount);
+    }
+    if (ttsACtx?.state === 'suspended') ttsACtx.resume().catch(() => {});
+  } catch { ttsAnalyser = null; }
+  let t = 0;
+  ttsLevelTimer = setInterval(() => {
+    t += 0.35;
+    if (ttsAnalyser && ttsData) {
+      ttsAnalyser.getByteTimeDomainData(ttsData);
+      let sum = 0;
+      for (let i = 0; i < ttsData.length; i++) { const v = (ttsData[i] - 128) / 128; sum += v * v; }
+      const rms = Math.min(1, Math.sqrt(sum / ttsData.length) * 3.8);
+      emitSpeechLevel(true, rms);
+    } else {
+      emitSpeechLevel(true, 0.32 + Math.abs(Math.sin(t)) * 0.45);
+    }
+  }, 45);
+}
+function startSyntheticLevelMeter() {
+  stopLevelMeter();
+  let t = 0;
+  ttsLevelTimer = setInterval(() => {
+    t += 0.42;
+    emitSpeechLevel(true, 0.28 + Math.abs(Math.sin(t) * Math.cos(t * 0.6)) * 0.62);
+  }, 50);
+}
 
 export function setSpeechSettings(s) { speechS = { ...DEFAULTS, ...(s || {}) }; }
 export function loadVoices() { voices = 'speechSynthesis' in window ? speechSynthesis.getVoices() : []; }
@@ -87,6 +140,7 @@ function getAudio() {
 
 export function stopSpeech() {
   speakSeq++;
+  stopLevelMeter();
   try { window.speechSynthesis?.cancel(); } catch { }
   if (player) {
     try { player.pause(); player.currentTime = 0; } catch { }
@@ -161,12 +215,14 @@ function playBlob(blob, rate, seq) {
     if ('preservesPitch' in a) a.preservesPitch = true;
     const cleanup = (ok) => {
       a.onended = null; a.onerror = null;
+      stopLevelMeter();
       resolve(ok);
     };
     a.onended = () => cleanup(true);
-    a.onerror = () => reject(new Error('audio_play_error'));
+    a.onerror = () => { stopLevelMeter(); reject(new Error('audio_play_error')); };
+    if (speechListeners.size) startAudioLevelMeter(a);
     const p = a.play();
-    if (p && typeof p.catch === 'function') p.catch((err) => reject(err));
+    if (p && typeof p.catch === 'function') p.catch((err) => { stopLevelMeter(); reject(err); });
   });
 }
 
@@ -193,9 +249,10 @@ function speakWebSpeech(parts, rate, opt) {
   return new Promise((res) => {
     let left = parts.length;
     if (!left) return res();
+    if (speechListeners.size) startSyntheticLevelMeter();
     for (const part of parts) {
       const u = utter(part, v, rate, pitch);
-      u.onend = u.onerror = () => { if (--left <= 0) res(); };
+      u.onend = u.onerror = () => { if (--left <= 0) { stopLevelMeter(); res(); } };
       speechSynthesis.speak(u);
     }
   });
@@ -323,16 +380,36 @@ export function recognize({ continuous = false, onText } = {}) {
   r.start();
   return { stop: () => r.stop(), done };
 }
-export async function recorder() {
+export async function recorder(opts = {}) {
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
     throw new Error('Trình duyệt không hỗ trợ ghi âm');
   }
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const mr = new MediaRecorder(stream); const chunks = [];
+  let micCtx = null, micTimer = 0;
+  if (typeof opts.onLevel === 'function') {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        micCtx = new Ctx();
+        const an = micCtx.createAnalyser(); an.fftSize = 256;
+        micCtx.createMediaStreamSource(stream).connect(an);
+        const buf = new Uint8Array(an.frequencyBinCount);
+        micTimer = setInterval(() => {
+          an.getByteTimeDomainData(buf);
+          let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; }
+          opts.onLevel(Math.min(1, Math.sqrt(s / buf.length) * 4.2));
+        }, 55);
+      }
+    } catch {}
+  }
   mr.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
   mr.start();
   return {
     stop: () => new Promise((res) => {
+      if (micTimer) { clearInterval(micTimer); micTimer = 0; }
+      if (typeof opts.onLevel === 'function') opts.onLevel(0);
+      if (micCtx) { try { micCtx.close().catch(() => {}); } catch {} micCtx = null; }
       mr.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
@@ -344,6 +421,80 @@ export async function recorder() {
       };
       mr.stop();
     }),
+  };
+}
+
+/**
+ * Micro kép: ghi âm (MediaRecorder + sóng âm) SONG SONG chuyển chữ (SpeechRecognition) + thu độ tin cậy từng cụm.
+ * Tự động fallback an toàn nếu máy không có SR hoặc bị lỗi mạng/thiết bị.
+ */
+export async function dualCapture({ onText, onLevel, onLowConf } = {}) {
+  let rec = null;
+  let sr = null;
+  let stopped = false;
+  let finalText = '';
+  let liveText = '';
+  const altsSet = new Set();
+  const lowConf = [];
+
+  try { rec = await recorder({ onLevel }); } catch { rec = null; }
+
+  const startSR = () => {
+    if (!SR || stopped) return;
+    try {
+      const r = new SR();
+      r.lang = speechS.accent || 'en-GB';
+      r.continuous = true;
+      r.interimResults = true;
+      r.maxAlternatives = 5;
+      let segFinal = '';
+      r.onresult = (e) => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const res = e.results[i];
+          const top = res[0];
+          const t = (top?.transcript || '').trim();
+          if (res.isFinal) {
+            segFinal += (segFinal ? ' ' : '') + t;
+            for (let k = 0; k < Math.min(5, res.length); k++) {
+              const a = (res[k]?.transcript || '').trim();
+              if (a) altsSet.add((finalText ? finalText + ' ' : '') + a);
+            }
+            if (typeof top?.confidence === 'number' && top.confidence > 0 && top.confidence < 0.74 && t) {
+              const item = { text: t, conf: top.confidence };
+              lowConf.push(item);
+              onLowConf?.(item);
+            }
+          } else interim += (interim ? ' ' : '') + t;
+        }
+        liveText = [finalText, segFinal, interim].filter(Boolean).join(' ').trim();
+        onText?.(liveText);
+      };
+      r.onerror = () => {};
+      r.onend = () => {
+        if (segFinal) finalText = [finalText, segFinal].filter(Boolean).join(' ').trim();
+        if (!stopped && sr === r) setTimeout(startSR, 120);
+      };
+      sr = r;
+      r.start();
+    } catch { sr = null; }
+  };
+  startSR();
+
+  if (!rec && !sr) throw new Error('Không mở được micro trên thiết bị này');
+
+  return {
+    hasAudio: !!rec,
+    hasSR: !!sr,
+    stop: async () => {
+      stopped = true;
+      try { sr?.stop(); } catch {}
+      const audio = rec ? await rec.stop().catch(() => ({ url: '', dataUrl: '' })) : { url: '', dataUrl: '' };
+      const text = (liveText || finalText).trim();
+      const alts = [...altsSet];
+      if (text && !alts.includes(text)) alts.unshift(text);
+      return { url: audio.url || '', dataUrl: audio.dataUrl || '', text, alts, lowConf };
+    },
   };
 }
 export function beep(freq = 880, ms = 180) {

@@ -2,6 +2,17 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.31.0 · 2026-12-26
+
+- 🗣️ **Phase 46 — Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai (`js/speak-avatar3d.js`, `js/speak-diag.js`, `js/speech.js`, `app.js`, `styles.css`):**
+  - **Nhân vật 3D Giám khảo / Coach (`js/speak-avatar3d.js`):** Tái sử dụng `Three.js` + 4 nhân vật 3D (`Cô Eira · UK`, `Thầy Rook · IELTS`, `Sola · US`, `Tavi · AU`) từ `assets/sg/pilots/*.glb`, đồng bộ chuyển động & vòng sóng âm theo biên độ giọng Neural HD (`onSpeechLevel`) và micro người học (4 trạng thái: *Idle · Speaking · Listening · Celebrate*), tự fallback 2D nhẹ nếu máy yếu.
+  - **Micro kép (`dualCapture` trong `js/speech.js`):** Hợp nhất **Ghi âm nghe lại + Chuyển chữ thời gian thực + Thanh sóng âm mic** vào 1 nút bấm duy nhất.
+  - **Bộ chẩn đoán phát âm sai (`js/speak-diag.js` + `tests/speak-diag.mjs`):**
+    - Thêm tab **🎯 Shadowing & Sửa lỗi**: căn chỉnh từng từ (LCS), tô màu 🟢 Chuẩn / 🟡 Thiếu âm cuối / 🔴 Đọc sai thành từ khác, bắt 6 nhóm lỗi phát âm người Việt (`ending sounds`, `/θ, ð/`, `/ʃ, tʃ/`, nguyên âm dài/ngắn, `/r, l/`, phụ âm cụm), chạm từng từ để nghe mẫu và nhảy 1 chạm sang **Khẩu hình 3D (`ipa3d.js`)**.
+    - Tự động phân tích bài nói tự do Part 1/2/3/Gói mẫu: tốc độ nói (WPM), từ ngập ngừng, từ lặp và gắn cờ từ nghi ngờ phát âm chưa rõ (`confidence < 74%`).
+    - Nâng cấp tab **🗣️ Phát âm** chỉ rõ lỗi cụ thể + nút mở Khẩu hình 3D tương ứng.
+  - Bố cục Studio 2 cột (nhân vật 3D ghim bên trái trên Desktop ≥960px, gọn trên Mobile). `ielts-v211`.
+
 ## 3.30.2 (`ielts-v210`) · 2026-12-25
 
 - 📐 **Bố cục Workbook đa thiết bị chuẩn IELTS CBT (`js/wb45-practice.js`, `js/b45-workbook.js`, `styles.css`):**

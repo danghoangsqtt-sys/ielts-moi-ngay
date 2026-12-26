@@ -3901,3 +3901,41 @@ body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(eve
 .wb-question textarea { resize:vertical; min-height:8em }
 .wb-reference { padding:1em 0 }
 #b45Workbook select { max-width:100% }
+
+/* --- Phase 46 (v3.31.0): Phòng Luyện Nói 3D & Chẩn đoán phát âm --- */
+.spk3d-studio { display:flex; flex-direction:column; gap:12px; min-width:0 }
+.spk3d-panel { background:linear-gradient(180deg,#f3f7ff 0%,#ffffff 100%); border:1px solid #d7e2f2; border-radius:16px; padding:10px; min-width:0 }
+.spk3d-stage { position:relative; width:100%; height:210px; border-radius:12px; overflow:hidden; background:radial-gradient(circle at 50% 35%,#ffffff 0%,#e9f1fc 65%,#dce7f7 100%); display:grid; place-items:center }
+.spk3d-cv { width:100%; height:100%; display:block }
+.spk3d-fallback { position:relative; z-index:2; display:grid; place-items:center }
+.spk3d-fallback img { width:116px; height:116px; border-radius:50%; object-fit:cover; border:3px solid var(--coach,#2563eb); box-shadow:0 8px 20px rgba(37,99,235,.2) }
+.spk3d-ring { position:absolute; left:50%; top:50%; width:140px; height:140px; border-radius:50%; border:3px solid var(--coach,#2563eb); opacity:.18; pointer-events:none; transition:transform .08s linear,opacity .15s }
+.spk3d-stage[data-state=listening] .spk3d-ring { border-color:#ef4444 }
+.spk3d-stage[data-state=celebrate] .spk3d-ring { border-color:#f59e0b }
+.spk3d-badge { position:absolute; left:10px; bottom:10px; z-index:3; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.92); border:1px solid rgba(15,23,42,.08); font-size:.76rem; font-weight:650; color:#0f172a; box-shadow:0 2px 8px rgba(15,23,42,.08) }
+.spk3d-dot { width:8px; height:8px; border-radius:50%; background:#94a3b8 }
+.spk3d-stage[data-state=speaking] .spk3d-dot { background:var(--coach,#2563eb); box-shadow:0 0 0 4px rgba(37,99,235,.22) }
+.spk3d-stage[data-state=listening] .spk3d-dot { background:#ef4444; box-shadow:0 0 0 4px rgba(239,68,68,.24) }
+.spk3d-stage[data-state=celebrate] .spk3d-dot { background:#f59e0b; box-shadow:0 0 0 4px rgba(245,158,11,.25) }
+.spk3d-coaches { display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none }
+.spk3d-coaches::-webkit-scrollbar { display:none }
+.spk3d-cpill { flex:0 0 auto; padding:5px 10px; border-radius:999px; border:1px solid var(--line-2,#d8dee9); background:#fff; color:var(--muted,#475569); font-size:.76rem; font-weight:600; cursor:pointer }
+.spk3d-cpill.on { background:var(--blue,#2563eb); border-color:var(--blue,#2563eb); color:#fff }
+.spk3d-work { display:flex; flex-direction:column; gap:10px; min-width:0 }
+.spk-bubble { font-family:var(--serif); font-size:1.08rem; line-height:1.58; padding:10px 12px; border-radius:12px; background:#f8fafc; border-left:3px solid var(--blue,#2563eb) }
+.spk-vu { height:6px; border-radius:999px; background:#e2e8f0; overflow:hidden }
+.spk-vu i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#3b82f6,#ef4444); transition:width .07s linear }
+.spk-diag-box { margin-top:10px; padding:10px 12px; border-radius:12px; background:#fafbff; border:1px solid #dbe5f4 }
+.spk-wmap { display:flex; flex-wrap:wrap; gap:6px }
+.spk-wtok { display:inline-flex; flex-direction:column; align-items:center; padding:4px 9px; border-radius:9px; border:1px solid transparent; font-size:.9rem; font-weight:600; cursor:pointer; line-height:1.25 }
+.spk-wtok small { font-size:.68rem; font-weight:500; opacity:.85 }
+.spk-wtok.ok { background:#dcfce7; border-color:#86efac; color:#166534 }
+.spk-wtok.near { background:#fef9c3; border-color:#fde047; color:#854d0e }
+.spk-wtok.bad { background:#fee2e2; border-color:#fca5a5; color:#991b1b }
+.spk-tips { display:flex; flex-direction:column; gap:6px; margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1 }
+.spk-tip-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+@media (min-width:960px) {
+  .spk3d-studio { display:grid; grid-template-columns:minmax(260px,310px) minmax(0,1fr); gap:16px; align-items:start }
+  .spk3d-panel { position:sticky; top:68px }
+  .spk3d-stage { height:270px }
+}

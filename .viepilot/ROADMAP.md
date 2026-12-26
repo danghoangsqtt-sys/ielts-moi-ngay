@@ -530,6 +530,8 @@
 | 32. 🧹 Dọn nợ sau audit (BUG-17, ENH-15–18, lỗi Practice Test) | ✅ Done (`v3.2.1`) | 6 | 6 | 100% |
 | 34–40. 🌍 Starglade 3D Worlds, Linh Thú 3D, Tự thêm từ, Sổ tay thư mục & 216 Cách nói hàng ngày | ✅ Done (`v3.6.0` → `v3.22.0`) | — | — | 100% |
 | Audit v3.22.1. 🔬 Kiểm toán học thuật IELTS, sửa bố cục đa thiết bị, tối ưu Sổ tay/Từ điển | ✅ Done (`v3.22.1` · `ielts-v194` · `ec827c9`) | — | — | 100% |
+| 41–45. 📚 Boost CAM 12, Writing Mastery 12 Dạng bài, Noel & Workbook Band 4–5 điện tử | ✅ Done (`v3.23.0` → `v3.30.2` · `ielts-v210`) | — | — | 100% |
+| 46. 🗣️ Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai (Avatar 3D · Micro kép · LCS + IPA 3D) | ✅ Done (`v3.31.0` · `ielts-v211`) | 5 | 5 | 100% |
 
 ---
 

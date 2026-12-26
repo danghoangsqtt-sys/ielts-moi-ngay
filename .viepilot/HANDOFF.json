@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "phase-45-workbook-band45-digital-3.30.2",
-  "current_task": "released_v3.30.2_ielts_v209_to_main",
-  "status": "v3.30.2_pushed_to_main",
-  "next_action": "Da day Workbook Band 4-5 dien tu (v3.30.2 / ielts-v209) len origin/main; kiem tra deploy Vercel. Buoc tiep theo tuy chon: Phase 25B, 25C, 26C.",
+  "current_phase": "phase-46-speaking-studio-3d-3.31.0",
+  "current_task": "released_v3.31.0_ielts_v211_to_main",
+  "status": "v3.31.0_pushed_to_main",
+  "next_action": "Da day Phase 46 (Phong Luyen Noi 3D & Chan doan phat am sai · v3.31.0 / ielts-v211) len origin/main; kiem tra deploy Vercel. Buoc tiep theo tuy chon: Phase 25B, 25C, 26C.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-25",
-  "app_version": "3.30.2",
-  "sw_version": "ielts-v210",
-  "main_commit": "v3.30.2 (ielts-v209)"
+  "updated_at": "2026-12-26",
+  "app_version": "3.31.0",
+  "sw_version": "ielts-v211",
+  "main_commit": "v3.31.0 (ielts-v211)"
 }

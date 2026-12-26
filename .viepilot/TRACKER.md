@@ -1,10 +1,10 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Noel & Workbook Band 4–5 điện tử hoàn chỉnh · v3.30.2
-- **Current Phase**: Phase 45 (`v3.30.2` · `ielts-v210` · cục bộ)
-- **Current Task**: Nâng cấp bố cục Workbook đa thiết bị chuẩn IELTS CBT (`wb45-practice.js`, `b45-workbook.js`, `styles.css`: chia 2 cột sticky trên desktop ≥960px, đưa bài đọc lên đầu + thanh chuyển nhanh 3 chế độ trên mobile/tablet, nút Chấm bài ở đầu trang, thu gọn Ghi chú). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-25 · Bố cục Workbook đa thiết bị (`v3.30.2` · `ielts-v210`)
+- **Milestone**: Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai · v3.31.0
+- **Current Phase**: Phase 46 (`v3.31.0` · `ielts-v211` · cục bộ)
+- **Current Task**: Hoàn tất Phase 46 (`js/speak-diag.js`, `js/speak-avatar3d.js`, `js/speech.js` dualCapture + onSpeechLevel, tích hợp Phòng Luyện Nói 3D + tab Shadowing & Sửa lỗi trong `app.js` & `styles.css`, `tests/speak-diag.mjs`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-26 · Phase 46 (`v3.31.0` · `ielts-v211`)
 - **Main**: `v3.30.2` (`ielts-v209`, đẩy `origin/main` ngày 25/12/2026).
 
 ## Progress Overview
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.30.2 (service worker ielts-v210; APP_VERSION trong js/balance.js; package.json 3.30.2)
+3.31.0 (service worker ielts-v211; APP_VERSION trong js/balance.js; package.json 3.31.0)
 ```
 
 ### Version History

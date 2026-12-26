@@ -13,7 +13,8 @@ import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMe
 import { migrate, bankKey } from './js/migrate.js';
 import { initXmas, syncXmas, mountXmasBanner, mountXmasScene } from './js/xmas.js';
 import { AUTHOR, aboutHtml, authorCardHtml, printBanner } from './js/about.js';
-import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, speechStatus, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
+import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, speechStatus, SR, recognize, recorder, dualCapture, beep, SR_NOTE } from './js/speech.js';
+import { diagnosePronunciation, analyzeFreeSpeech } from './js/speak-diag.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf, aiContractText, fixRequestText, extractJsonObject } from './js/weekplan.js';
 import { seedRankFromPlacement, applyMockStats, tierForBand } from './js/rank-sync.js';
@@ -157,7 +158,7 @@ function cleanupViewTimers() {
     }
   }
 }
-function go(tab, sub = null, subTitle = '') { cleanupViewTimers(); stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; syncXmas({ tab, sub }); render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { cleanupViewTimers(); stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPK3D?.unmountSpeakAvatar?.(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; syncXmas({ tab, sub }); render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#sbPomo') && ($('#sbPomo').onclick = () => { haptic(8); openPomodoroMod(); });
@@ -1387,7 +1388,7 @@ async function viewPractice(el) {
   const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
   if (sub) {
     el.innerHTML = chips + '<div id="pz"></div>';
-    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { window.speechSynthesis?.cancel(); state.spOpen = false; state.bcOpen = false; resetBoostCam12(); resetSpeakPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { window.speechSynthesis?.cancel(); SPK3D?.unmountSpeakAvatar?.(); state.spOpen = false; state.bcOpen = false; resetBoostCam12(); resetSpeakPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
     const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
     return sub($('#pz'));
   }
@@ -2716,10 +2717,14 @@ async function viewPron(el) {
     if (SR) {
       if (pron.busy) return; pron.busy = true; pron.msg = 'Đang nghe… hãy đọc to từ này'; viewPron(el);
       const r = await recognize().done; pron.busy = false; await attempt();
-      const alts = r.alts || []; const hit = alts.some((a) => norm(a) === norm(c.front) || norm(a).includes(norm(c.front)));
+      const alts = r.alts || []; const diag = diagnosePronunciation(c.front, alts);
+      const hit = diag.score >= 95 || alts.some((a) => norm(a) === norm(c.front) || norm(a).includes(norm(c.front)));
       if (r.error && !alts.length) pron.msg = r.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Hãy cấp quyền micro cho trang.' : 'Máy chưa nghe rõ, thử lại nhé.';
       else if (hit) { pron.ok++; pron.msg = `✅ Máy nghe ra: “${esc(alts[0])}”. Chuẩn rồi!`; await award('pro', 3); }
-      else pron.msg = `Máy nghe ra: “${esc(alts[0] || '…')}”. Nghe mẫu chậm rồi thử lại.`;
+      else {
+        const tip = diag.tips[0];
+        pron.msg = `🔴 Máy nghe ra: “${esc(alts[0] || '…')}”. ${tip ? esc(tip.tip) : 'Nghe mẫu chậm rồi thử lại.'}${tip?.ipa ? ` <button class="btn small" style="margin-left:6px;min-height:28px;padding:2px 8px" data-open-ipa="${esc(tip.ipa)}">👄 Khẩu hình /${esc(tip.ipa)}/</button>` : ''}`;
+      }
       viewPron(el);
     } else {
       try {
@@ -2730,6 +2735,7 @@ async function viewPron(el) {
   };
   $('#same') && ($('#same').onclick = async () => { pron.ok++; await award('pro', 2); $('#nx').click(); });
   $('#diff') && ($('#diff').onclick = () => { markWeak(c); speak(c.front, 0.6); });
+  el.querySelectorAll('[data-open-ipa]').forEach((b) => b.onclick = async () => { state.ipaTab = '3d'; state.ipaSym = b.dataset.openIpa; await setMeta('practiceKind', 'ipa'); viewPractice(el.parentElement || el); });
   $('#nx').onclick = () => { pron.i++; pron.msg = ''; pron.tried = false; pron.audio = null; viewPron(el); };
 }
 let pron = null;
@@ -2797,10 +2803,21 @@ async function loadSpeakPack() { // Gói Nói (v1.35): hội thoại mẫu song 
   if (!speakPack) { try { speakPack = ((await (await fetch('./data/speaking/pack.json')).json()).items || []).map((x) => ({ ...x, pack: true })); } catch { speakPack = []; } }
   return speakPack;
 }
+let SPK3D = null;
+const SHADOW_DRILLS = [
+  { id: 'sh1', topic: 'Ending sounds -s / -ed', focus: 'Âm cuối -s, -ed', text: 'She works in a busy hospital and studied very hard for her exams.', vi: 'Cô ấy làm việc ở một bệnh viện bận rộn và đã học rất chăm cho kỳ thi.' },
+  { id: 'sh2', topic: 'Âm /θ/ và /ð/', focus: 'Đặt lưỡi giữa hai hàm răng', text: 'I think this method is worth trying although it takes thirty minutes.', vi: 'Tôi nghĩ phương pháp này đáng thử dù mất khoảng ba mươi phút.' },
+  { id: 'sh3', topic: 'Âm /ʃ/ và /tʃ/', focus: 'Phân biệt sh / s và ch', text: 'She usually chooses fresh vegetables from the local market near the station.', vi: 'Cô ấy thường chọn rau tươi ở chợ địa phương gần nhà ga.' },
+  { id: 'sh4', topic: 'Nguyên âm dài & ngắn', focus: 'iː / ɪ và uː / ʊ', text: 'People feel much more peaceful when they leave the noisy street for a green park.', vi: 'Mọi người cảm thấy bình yên hơn nhiều khi rời con phố ồn ào để đến công viên xanh.' },
+  { id: 'sh5', topic: 'IELTS Part 1 tự nhiên', focus: 'Nối âm & ngữ điệu', text: 'To be honest, I spend most of my free time reading books and walking with friends.', vi: 'Thành thật mà nói, tôi dành phần lớn thời gian rảnh để đọc sách và đi dạo với bạn bè.' },
+  { id: 'sh6', topic: 'IELTS Part 3 lập luận', focus: 'Cụm phụ âm & trọng âm', text: 'Public transport reduces traffic congestion and creates cleaner cities for future generations.', vi: 'Giao thông công cộng giảm tắc đường và tạo ra những thành phố sạch hơn cho thế hệ tương lai.' },
+];
 let spk2 = null;
+let shw = null;
 async function viewSpeak(el) {
   if (state.spOpen) { // 🗣️ Nói từ gốc: 7 chặng Speaking (js/speak-path.js · Phase 33)
     clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null;
+    SPK3D?.unmountSpeakAvatar?.();
     return viewSpeakPath(el, {
       onBack: () => { state.spOpen = false; resetSpeakPath(); viewSpeak(el); },
       // Chỉ gọi khi người học nói xong cả màn hoặc nộp bài thi. Nghe mẫu, mở gợi ý không cộng gì.
@@ -2814,16 +2831,131 @@ async function viewSpeak(el) {
     });
   }
   const spEntry = '<button class="ml-entry" id="spEntry"><span class="ml-entry-em">🗣️</span><span class="grow"><b>Nói từ gốc</b><span class="muted small">Từ nói theo cụm từ tới nói liền 2 phút · 7 chặng, máy nghe và chấm từng câu</span></span><span class="muted">›</span></button>';
-  const bindEntry = () => { $('#spEntry') && ($('#spEntry').onclick = () => { haptic(8); clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null; state.spOpen = true; viewSpeak(el); }); };
+  const bindEntry = () => { $('#spEntry') && ($('#spEntry').onclick = () => { haptic(8); clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null; SPK3D?.unmountSpeakAvatar?.(); state.spOpen = true; viewSpeak(el); }); };
   const bank = await loadSpeakBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
   const partKey = state.spkPart || 'part2';
+  const coachId = state.spkCoach || 'eira';
   const spPack = await loadSpeakPack();
   const packDone = (await getMeta('spkpack', {})) || {};
-  const tabBtns = [['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3'], ['pack', '📘 Gói mẫu']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
+  const tabBtns = [['shadow', '🎯 Shadowing & Sửa lỗi'], ['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3'], ['pack', '📘 Gói mẫu']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
   const bindTabs = () => el.querySelectorAll('[data-sp]').forEach((b) => b.onclick = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); state.spkPart = b.dataset.sp; state.spkPackId = null; spk2 = null; viewSpeak(el); });
+  const COACH_LIST = [
+    ['eira', 'Cô Eira · UK', 'f'], ['rook', 'Thầy Rook · IELTS', 'm'], ['sola', 'Sola · US', 'f'], ['tavi', 'Tavi · AU', 'm'],
+  ];
+  const coachMeta = COACH_LIST.find((x) => x[0] === coachId) || COACH_LIST[0];
+  const coachBarHTML = `<div class="spk3d-panel">
+    <div id="spk3dHost"></div>
+    <div class="spk3d-coaches">${COACH_LIST.map(([id, lb]) => `<button class="spk3d-cpill ${id === coachId ? 'on' : ''}" data-coach="${id}">${lb}</button>`).join('')}</div>
+    <div class="row" style="gap:6px;margin-top:6px"><button class="btn small grow" id="spkCoachRead">🔊 ${esc(coachMeta[1].split(' · ')[0])} đọc câu</button><button class="btn small" id="spkCoachSlow" title="Đọc chậm 0.7×">🐢 0.7×</button></div>
+  </div>`;
+  const mountCoach3D = async (readText) => {
+    const host = el.querySelector('#spk3dHost');
+    if (!host) return;
+    el.querySelectorAll('[data-coach]').forEach((b) => b.onclick = () => { state.spkCoach = b.dataset.coach; viewSpeak(el); });
+    const sayNow = (rate) => { if (readText) speak(readText, rate, { gender: coachMeta[2] }); };
+    $('#spkCoachRead') && ($('#spkCoachRead').onclick = () => sayNow(0.95));
+    $('#spkCoachSlow') && ($('#spkCoachSlow').onclick = () => sayNow(0.68));
+    try {
+      SPK3D ||= await import('./js/speak-avatar3d.js');
+      await SPK3D.mountSpeakAvatar(host, coachId);
+    } catch {}
+  };
+  const bindIpaJumps = () => el.querySelectorAll('[data-open-ipa]').forEach((b) => b.onclick = async () => {
+    SPK3D?.unmountSpeakAvatar?.();
+    state.ipaTab = '3d';
+    state.ipaSym = b.dataset.openIpa;
+    await setMeta('practiceKind', 'ipa');
+    viewPractice(el.parentElement || el);
+  });
+
+  // --- Chế độ mới: 🎯 Shadowing & Soi lỗi phát âm từng từ với Nhân vật 3D ---
+  if (partKey === 'shadow') {
+    const pool = [...SHADOW_DRILLS, ...spPack.flatMap((p) => (p.model || []).filter((m) => m.who !== 'Examiner' && m.en.split(' ').length <= 22).slice(0, 1).map((m, k) => ({ id: `${p.id}_${k}`, topic: `${p.part} · ${p.topic}`, focus: 'Câu mẫu IELTS', text: m.en, vi: m.vi })))];
+    if (!shw) shw = { idx: 0, busy: false, text: '', audio: '', diag: null, h: null };
+    const cur = pool[shw.idx % pool.length];
+    const d = shw.diag;
+    const wordsMapHTML = d ? `<div class="spk-wmap">${d.tokens.map((t) => {
+      const cls = t.status === 'ok' ? 'ok' : t.status === 'near' ? 'near' : 'bad';
+      const sub = t.status !== 'ok' && t.heard ? `<small>→ ${esc(t.heard)}</small>` : (t.status === 'miss' ? '<small>chưa rõ</small>' : '');
+      return `<button class="spk-wtok ${cls}" data-say="${esc(t.word.replace(/[^a-zA-Z'-]/g, ''))}" title="Chạm để nghe lại từ này"><span>${esc(t.word)}</span>${sub}</button>`;
+    }).join('')}</div>` : '';
+    const tipsHTML = d?.tips?.length ? `<div class="spk-tips">${d.tips.map((t) => `<div class="spk-tip-row"><span class="grow small"><b>${esc(t.word)}</b>: ${esc(t.tip)}</span>${t.ipa ? `<button class="btn small" style="min-height:28px;padding:2px 8px" data-open-ipa="${esc(t.ipa)}">👄 /${esc(t.ipa)}/</button>` : ''}</div>`).join('')}</div>` : '';
+
+    el.innerHTML = `${spEntry}<div class="chips" style="margin-top:-4px">${tabBtns}</div>
+    <div class="spk3d-studio">
+      ${coachBarHTML}
+      <div class="spk3d-work">
+        <div class="card">
+          <div class="row small muted"><span class="tag blue">${esc(cur.topic)}</span><span class="tag">${esc(cur.focus)}</span><span class="grow"></span><span class="small">${(shw.idx % pool.length) + 1}/${pool.length}</span><button class="icon-btn" id="shNext" title="Câu tiếp">↻</button></div>
+          <div class="spk-bubble" style="margin:10px 0 6px">${esc(cur.text)}</div>
+          <div class="small muted">${esc(cur.vi)}</div>
+        </div>
+        <div class="card">
+          <div class="spk-vu" aria-hidden="true"><i id="spkVuBar"></i></div>
+          <div class="row" style="gap:8px;margin-top:8px">
+            <button class="btn primary grow" id="shRec">${shw.busy ? '⏹ Dừng & Soi lỗi phát âm' : '🎙️ Đọc theo (Ghi âm + Soi phát âm)'}</button>
+          </div>
+          ${shw.busy ? `<div class="note" id="shLive" style="margin-top:8px;min-height:42px">${esc(shw.text || 'Đang lắng nghe… hãy đọc to rõ câu mẫu phía trên')}</div>` : ''}
+          ${d ? `<div class="spk-diag-box">
+            <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
+              <b>Độ chính xác phát âm: <span style="color:${d.score >= 80 ? 'var(--green)' : d.score >= 58 ? 'var(--yellow-tx)' : '#dc2626'}">${d.score}%</span></b>
+              <span class="tag ${d.score >= 80 ? 'green' : d.score >= 58 ? 'yellow' : ''}">${esc(d.bandHint)}</span>
+            </div>
+            <div class="small muted" style="margin-bottom:6px">Chạm vào từng từ (đặc biệt từ đỏ/vàng) để nghe lại cách đọc chuẩn:</div>
+            ${wordsMapHTML}
+            ${d.bestHeard ? `<div class="small muted" style="margin-top:8px">Máy nghe được: <i>“${esc(d.bestHeard)}”</i></div>` : ''}
+            ${tipsHTML}
+          </div>` : ''}
+          ${shw.audio ? `<div style="margin-top:8px"><div class="small muted" style="margin-bottom:4px">🔊 Nghe lại giọng của bạn:</div><audio controls src="${shw.audio}" style="width:100%"></audio></div>` : ''}
+        </div>
+      </div>
+    </div>`;
+
+    bindTabs(); bindEntry(); bindIpaJumps();
+    mountCoach3D(cur.text);
+    $('#shNext').onclick = () => { shw.idx = (shw.idx + 1) % pool.length; shw.diag = null; shw.text = ''; shw.audio = ''; viewSpeak(el); };
+    $('#shRec').onclick = async () => {
+      if (shw.busy && shw.h) {
+        shw.busy = false;
+        const out = await shw.h.stop();
+        shw.h = null;
+        shw.audio = out.url || '';
+        shw.text = out.text || '';
+        shw.diag = diagnosePronunciation(cur.text, out.alts?.length ? out.alts : (out.text ? [out.text] : []));
+        beep(520, 120);
+        if (shw.diag.score >= 80) {
+          SPK3D?.setSpeakAvatarState?.('celebrate', 0.8);
+          await award('pro', 4, 'Shadowing phát âm chuẩn');
+        } else {
+          SPK3D?.setSpeakAvatarState?.('idle', 0);
+        }
+        viewSpeak(el);
+        return;
+      }
+      stopSpeech();
+      shw.busy = true; shw.text = ''; shw.diag = null; shw.audio = '';
+      try {
+        shw.h = await dualCapture({
+          onText: (t) => { shw.text = t; const lv = $('#shLive'); if (lv) lv.textContent = t; },
+          onLevel: (lv) => {
+            const bar = $('#spkVuBar'); if (bar) bar.style.width = `${Math.round(lv * 100)}%`;
+            SPK3D?.setSpeakAvatarState?.('listening', lv);
+          },
+        });
+        beep(880, 100);
+        SPK3D?.setSpeakAvatarState?.('listening', 0.2);
+      } catch {
+        shw.busy = false; toast('Không mở được micro. Hãy cấp quyền micro rồi thử lại.');
+      }
+      viewSpeak(el);
+    };
+    return;
+  }
+
   if (partKey === 'pack' && !state.spkPackId) { // danh sách Gói Nói
     clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null;
+    SPK3D?.unmountSpeakAvatar?.();
     const n = spPack.filter((x) => packDone[x.id]).length;
     el.innerHTML = `${spEntry}<div class="chips" style="margin-top:-4px">${tabBtns}</div>
     <div class="callout blue"><div class="ci">📘</div><div class="grow small"><b>Gói Nói</b>: ${spPack.length} chủ đề có hội thoại mẫu song ngữ và cụm từ hay. Học cụm từ, tự nói trước, rồi mở bài mẫu để so sánh. Đã nói đủ thời gian: <b>${n}/${spPack.length}</b>.</div></div>
@@ -2838,7 +2970,7 @@ async function viewSpeak(el) {
   if (!spk2 || spk2.partKey !== partKey || (packItem && spk2.item.id !== packItem.id)) {
     clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer);
     const item = list[Math.floor(Math.random() * list.length)];
-    spk2 = { partKey, item, words: weightedPick(cards, 3), text: '', sec: 0, prepLeft: 60, prepping: false, busy: false, audio: null, audioData: '', done: false, mode: 'rec' };
+    spk2 = { partKey, item, words: weightedPick(cards, 3), text: '', lowConf: [], sec: 0, prepLeft: 60, prepping: false, busy: false, audio: null, audioData: '', done: false, mode: 'dual' };
   }
   const it = spk2.item;
   const isP2 = it.part === 'Part 2';
@@ -2846,36 +2978,52 @@ async function viewSpeak(el) {
   const goalSec = isP2 ? 120 : 45;
   const used = spk2.words.filter((c) => findTerm(spk2.text, c.front));
   const savedList = ((await getMeta('speakings', [])) || []).slice(-6).reverse();
+  const freeDiag = spk2.done && spk2.text ? analyzeFreeSpeech(spk2.text, spk2.sec, { targetWords: spk2.words.map((c) => c.front), lowConf: spk2.lowConf }) : null;
+  const freeDiagHTML = freeDiag ? `<div class="spk-diag-box" style="margin-top:8px">
+    <div class="row small" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="tag blue">⚡ ${freeDiag.wpm || '—'} từ/phút</span>
+      <span class="tag ${freeDiag.fillerTotal <= 2 ? 'green' : 'yellow'}">🗣️ Ngập ngừng: ${freeDiag.fillerTotal}</span>
+      ${freeDiag.repeats.length ? `<span class="tag yellow">🔁 Lặp: ${esc(freeDiag.repeats.join(', '))}</span>` : ''}
+    </div>
+    <div class="small muted">${esc(freeDiag.pace)}</div>
+    ${freeDiag.suspect.length ? `<div class="small" style="margin-top:6px"><b>🔴 Từ nghi ngờ phát âm chưa rõ</b> <span class="muted">(chạm để nghe mẫu chậm):</span><div class="spk-wmap" style="margin-top:4px">${freeDiag.suspect.map((s) => `<button class="spk-wtok bad" data-say="${esc(s.text)}"><span>${esc(s.text)}</span><small>${s.conf}%</small></button>`).join('')}</div></div>` : ''}
+  </div>` : '';
   const packHTML = it.pack ? `<div class="card"><div class="small" style="margin-bottom:6px"><b>🧩 Cụm từ nên dùng</b> <span class="muted">(chạm 🔊 để nghe)</span></div><div class="list">${it.phrases.map((ph) => `<div class="row small" style="gap:6px;align-items:flex-start">${spk(ph.en)}<span class="grow"><span class="tag ${findTerm(spk2.text, ph.en.replace(/[….]+$/, '')) ? 'green' : ''}" style="white-space:normal">${esc(ph.en)}</span><br><span class="muted">${esc(ph.vi)}</span></span></div>`).join('')}</div></div>
     <details class="toggle card" id="spModel" ${spk2.done ? 'open' : ''}><summary class="small"><b>📘 Hội thoại mẫu song ngữ</b> <span class="muted">${spk2.done ? '' : '(nên tự nói trước rồi mới mở)'}</span></summary>
       <button class="btn small" id="spModelPlay" style="margin:8px 0">▶ Nghe bài mẫu</button>
       <div class="passage">${it.model.map((m) => `<p><b class="who">${m.who === 'Examiner' ? 'Giám khảo' : 'Thí sinh'}:</b> ${esc(m.en)}<br><span class="small muted">${esc(m.vi)}</span></p>`).join('')}</div></details>` : '';
   el.innerHTML = `${spEntry}<div class="chips" style="margin-top:-4px">${tabBtns}</div>
-  <div class="card"><div class="row small muted"><span class="tag ${isP2 ? 'purple' : it.part === 'Part 3' ? 'yellow' : 'blue'}">${esc(it.part)}${it.topic ? ' · ' + esc(it.topic) : ''}</span><span class="grow"></span>${it.pack ? '<button class="btn small" id="spBack" style="min-height:28px;padding:2px 10px">← Gói mẫu</button>' : ''}<button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
-    <div style="font-size:1.06rem;font-weight:600;margin:6px 0">${esc(it.q)} ${spk(it.q)}</div>
-    ${it.bullets?.length ? `<ul class="small" style="margin:6px 0 8px 18px;padding:0">${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-    ${spk2.words.length ? `<div class="small muted">Cố dùng: ${spk2.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div>` : ''}
-    ${it.tips?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">💡 Gợi ý triển khai</summary><ul class="small muted" style="margin:6px 0 0 18px;padding:0">${it.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}</div>
-  ${isP2 ? `<div class="card center" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><span class="small"><b>⏱️ Chuẩn bị Part 2 (1 phút)</b></span><span class="tag ${spk2.prepping ? 'yellow' : spk2.prepLeft === 0 ? 'green' : ''}" id="prepClock">${Math.floor(spk2.prepLeft / 60)}:${pad(spk2.prepLeft % 60)}</span></div>
-    <div class="row" style="margin-top:8px"><button class="btn grow small" id="prepBtn" ${spk2.busy ? 'disabled' : ''}>${spk2.prepping ? '⏹ Dừng chuẩn bị' : '▶ Bắt đầu 1 phút chuẩn bị'}</button><button class="btn small" id="prepReset" ${spk2.busy ? 'disabled' : ''}>Đặt lại</button></div></div>` : ''}
-  ${packHTML}
-  <div class="center" style="margin:12px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">tối thiểu ${minSec} giây · mục tiêu ${goalSec} giây${isP2 ? ' (báo âm ở 2:00)' : ''}</div></div>
-  <div class="row" style="margin-bottom:8px">
-    <button class="btn primary grow" id="rec">${spk2.busy ? '⏹ Dừng & lưu' : '🎙️ Ghi âm để nghe lại'}</button>
-    ${SR ? `<button class="btn ${spk2.busy ? '' : ''}" id="recSR" ${spk2.busy ? 'disabled' : ''} title="Nhận giọng nói thành chữ">📝 Chuyển chữ</button>` : ''}
-  </div>
-  <button class="btn block" id="gemSpk" style="margin-bottom:8px;border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">
-    🗣️ Luyện nói giao tiếp trực tiếp với Google Gemini
-  </button>
-  <p class="muted small" style="margin:0 0 10px">💡 Bấm nút trên để tự sao chép đề & vai Giám khảo IELTS rồi mở <b>Google Gemini</b> — dán xong bật <b>Gemini Live</b> để trò chuyện 2 chiều cực thú vị!</p>
-  ${spk2.text ? `<div class="note" id="live" style="min-height:54px">${esc(spk2.text)}</div>` : (spk2.busy && spk2.mode === 'sr' ? '<div class="note" id="live" style="min-height:54px"><span class="muted">Đang nghe giọng nói…</span></div>' : '')}
-  ${spk2.audio ? `<div class="card" style="margin-top:8px"><div class="small muted" style="margin-bottom:6px">🔊 Bản ghi vừa thu (${spk2.sec} giây)</div><audio controls src="${spk2.audio}" style="width:100%"></audio><button class="btn danger small block" id="delCurAudio" style="margin-top:6px">🗑️ Xoá bản ghi này</button></div>` : ''}
-  ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Đã nói <b>${spk2.sec} giây</b>${spk2.text ? `, khoảng ${wordsOf(spk2.text).length} từ` : ''}. ${spk2.sec >= minSec ? 'Đủ thời gian tính nhiệm vụ Nói ✓' : `Cần ít nhất ${minSec} giây để tính EXP Nói.`}</div></div>
-    <div class="row">${spk2.text ? '<button class="btn grow" id="cp">Sao chép gửi Claude</button>' : ''}<button class="btn primary grow" id="newq2">Câu khác</button></div>` : ''}
-  ${savedList.length ? `<details class="toggle" style="margin-top:12px"><summary>🎧 Bản ghi đã lưu (${savedList.length})</summary><div class="list" style="margin-top:6px">${savedList.map((s) => `<div class="item"><div class="row small"><span class="tag">${esc(s.part)}</span><span class="muted grow">${esc(s.date)} · ${s.sec}s</span><button class="btn danger small" style="min-height:28px;padding:2px 8px" data-delspk="${esc(s.id)}">Xoá</button></div><div class="small" style="margin:4px 0">${esc(s.prompt)}</div>${s.audioData ? `<audio controls src="${s.audioData}" style="width:100%"></audio>` : '<div class="muted small">(Chỉ lưu thời lượng/văn bản)</div>'}</div>`).join('')}</div></details>` : ''}
-  <p class="muted small">Bản ghi chỉ lưu cục bộ trên máy này, không gửi ra ngoài. ${SR_NOTE}</p>`;
+  <div class="spk3d-studio">
+    ${coachBarHTML}
+    <div class="spk3d-work">
+      <div class="card"><div class="row small muted"><span class="tag ${isP2 ? 'purple' : it.part === 'Part 3' ? 'yellow' : 'blue'}">${esc(it.part)}${it.topic ? ' · ' + esc(it.topic) : ''}</span><span class="grow"></span>${it.pack ? '<button class="btn small" id="spBack" style="min-height:28px;padding:2px 10px">← Gói mẫu</button>' : ''}<button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
+        <div style="font-size:1.06rem;font-weight:600;margin:6px 0">${esc(it.q)} ${spk(it.q)}</div>
+        ${it.bullets?.length ? `<ul class="small" style="margin:6px 0 8px 18px;padding:0">${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+        ${spk2.words.length ? `<div class="small muted">Cố dùng: ${spk2.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div>` : ''}
+        ${it.tips?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">💡 Gợi ý triển khai</summary><ul class="small muted" style="margin:6px 0 0 18px;padding:0">${it.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}</div>
+      ${isP2 ? `<div class="card center" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><span class="small"><b>⏱️ Chuẩn bị Part 2 (1 phút)</b></span><span class="tag ${spk2.prepping ? 'yellow' : spk2.prepLeft === 0 ? 'green' : ''}" id="prepClock">${Math.floor(spk2.prepLeft / 60)}:${pad(spk2.prepLeft % 60)}</span></div>
+        <div class="row" style="margin-top:8px"><button class="btn grow small" id="prepBtn" ${spk2.busy ? 'disabled' : ''}>${spk2.prepping ? '⏹ Dừng chuẩn bị' : '▶ Bắt đầu 1 phút chuẩn bị'}</button><button class="btn small" id="prepReset" ${spk2.busy ? 'disabled' : ''}>Đặt lại</button></div></div>` : ''}
+      ${packHTML}
+      <div class="center" style="margin:10px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">tối thiểu ${minSec} giây · mục tiêu ${goalSec} giây${isP2 ? ' (báo âm ở 2:00)' : ''}</div><div class="spk-vu" style="margin-top:6px" aria-hidden="true"><i id="spkVuBar"></i></div></div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn primary grow" id="rec">${spk2.busy ? '⏹ Dừng & lưu' : '🎙️ Bắt đầu nói (Ghi âm + Chuyển chữ)'}</button>
+      </div>
+      <button class="btn block" id="gemSpk" style="margin-bottom:8px;border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">
+        🗣️ Luyện nói giao tiếp trực tiếp với Google Gemini
+      </button>
+      <p class="muted small" style="margin:0 0 10px">💡 Bấm nút trên để tự sao chép đề & vai Giám khảo IELTS rồi mở <b>Google Gemini</b> — dán xong bật <b>Gemini Live</b> để trò chuyện 2 chiều!</p>
+      ${spk2.text ? `<div class="note" id="live" style="min-height:54px">${esc(spk2.text)}</div>` : (spk2.busy ? '<div class="note" id="live" style="min-height:54px"><span class="muted">Đang lắng nghe và ghi âm…</span></div>' : '')}
+      ${freeDiagHTML}
+      ${spk2.audio ? `<div class="card" style="margin-top:8px"><div class="small muted" style="margin-bottom:6px">🔊 Bản ghi vừa thu (${spk2.sec} giây)</div><audio controls src="${spk2.audio}" style="width:100%"></audio><button class="btn danger small block" id="delCurAudio" style="margin-top:6px">🗑️ Xoá bản ghi này</button></div>` : ''}
+      ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Đã nói <b>${spk2.sec} giây</b>${spk2.text ? `, khoảng ${wordsOf(spk2.text).length} từ` : ''}. ${spk2.sec >= minSec ? 'Đủ thời gian tính nhiệm vụ Nói ✓' : `Cần ít nhất ${minSec} giây để tính EXP Nói.`}</div></div>
+        <div class="row">${spk2.text ? '<button class="btn grow" id="cp">Sao chép gửi Claude</button>' : ''}<button class="btn primary grow" id="newq2">Câu khác</button></div>` : ''}
+      ${savedList.length ? `<details class="toggle" style="margin-top:12px"><summary>🎧 Bản ghi đã lưu (${savedList.length})</summary><div class="list" style="margin-top:6px">${savedList.map((s) => `<div class="item"><div class="row small"><span class="tag">${esc(s.part)}</span><span class="muted grow">${esc(s.date)} · ${s.sec}s</span><button class="btn danger small" style="min-height:28px;padding:2px 8px" data-delspk="${esc(s.id)}">Xoá</button></div><div class="small" style="margin:4px 0">${esc(s.prompt)}</div>${s.audioData ? `<audio controls src="${s.audioData}" style="width:100%"></audio>` : '<div class="muted small">(Chỉ lưu thời lượng/văn bản)</div>'}</div>`).join('')}</div></details>` : ''}
+      <p class="muted small">Bản ghi chỉ lưu cục bộ trên máy này, không gửi ra ngoài. ${SR_NOTE}</p>
+    </div>
+  </div>`;
 
-  bindTabs(); bindEntry();
+  bindTabs(); bindEntry(); bindIpaJumps();
+  mountCoach3D(it.q);
   const newQ = () => {
     clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null;
     if (it.pack) { const k = spPack.findIndex((x) => x.id === it.id); state.spkPackId = spPack[(k + 1) % spPack.length].id; }
@@ -2897,37 +3045,51 @@ async function viewSpeak(el) {
   });
   const finishSpeak = async () => {
     clearInterval(spk2.timer); spk2.busy = false;
-    if (spk2.mode === 'sr' && spk2.h) { spk2.h.stop(); const r = await spk2.h.done; spk2.text = (r.text || spk2.text).trim(); }
-    else if (spk2.h) { const out = await spk2.h.stop(); spk2.audio = out.url; spk2.audioData = out.dataUrl || ''; }
+    if (spk2.h) {
+      const out = await spk2.h.stop();
+      spk2.audio = out.url || '';
+      spk2.audioData = out.dataUrl || '';
+      spk2.text = (out.text || spk2.text || '').trim();
+      spk2.lowConf = out.lowConf || [];
+    }
     spk2.done = true; beep(520, 150);
     const id = 'spk_' + Date.now();
     spk2.savedId = id;
     await updateMeta('speakings', (arr) => [...(arr || []), { id, at: Date.now(), date: dstr(), part: it.part, topic: it.topic || '', prompt: it.q, sec: spk2.sec, text: spk2.text, audioData: spk2.audioData }].slice(-12), []);
     const words = wordsOf(spk2.text).length;
-    const ok = spk2.sec >= minSec && (spk2.mode !== 'sr' || words >= SPEAK_MIN_WORDS);
+    const ok = spk2.sec >= minSec;
     if (ok) {
+      SPK3D?.setSpeakAvatarState?.('celebrate', 0.8);
       await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), `Luyện nói ${it.part}`);
       if (it.pack) await updateMeta('spkpack', (m) => ({ ...(m || {}), [it.id]: { sec: Math.max(spk2.sec, m?.[it.id]?.sec || 0), date: dstr() } }), {});
+    } else {
+      SPK3D?.setSpeakAvatarState?.('idle', 0);
+      toast(`Cố nói ít nhất ${minSec} giây để tính EXP Nói`, 3200);
     }
-    else toast(spk2.sec < minSec ? `Cố nói ít nhất ${minSec} giây để tính EXP Nói` : `Máy mới nghe được ${words} từ (cần ≥ ${SPEAK_MIN_WORDS} từ)`, 3200);
     viewSpeak(el);
   };
-  const startSpeak = async (mode) => {
+  const startSpeak = async () => {
     clearInterval(spk2.prepTimer); spk2.prepping = false;
-    spk2.mode = mode; spk2.busy = true; spk2.done = false; spk2.sec = 0; spk2.text = ''; spk2.audio = null; spk2.audioData = '';
+    stopSpeech();
+    spk2.mode = 'dual'; spk2.busy = true; spk2.done = false; spk2.sec = 0; spk2.text = ''; spk2.lowConf = []; spk2.audio = null; spk2.audioData = '';
     try {
-      if (mode === 'sr') spk2.h = recognize({ continuous: true, onText: (t) => { spk2.text = t; const lv = $('#live'); if (lv) lv.textContent = t; } });
-      else spk2.h = await recorder();
+      spk2.h = await dualCapture({
+        onText: (t) => { spk2.text = t; const lv = $('#live'); if (lv) lv.textContent = t; },
+        onLevel: (lv) => {
+          const bar = $('#spkVuBar'); if (bar) bar.style.width = `${Math.round(lv * 100)}%`;
+          SPK3D?.setSpeakAvatarState?.('listening', lv);
+        },
+      });
     } catch { spk2.busy = false; toast('Không mở được micro hoặc trình duyệt không cho ghi âm.'); return viewSpeak(el); }
     beep(880, 120);
+    SPK3D?.setSpeakAvatarState?.('listening', 0.2);
     spk2.timer = setInterval(() => {
       spk2.sec++; const c = $('#clock'); if (c) c.textContent = `${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}`;
       if (spk2.sec === goalSec) { beep(1040, 260); toast(`⏱️ Đã đạt mục tiêu ${goalSec} giây!`, 2500); }
     }, 1000);
     viewSpeak(el);
   };
-  $('#rec').onclick = () => spk2.busy ? finishSpeak() : startSpeak('rec');
-  $('#recSR') && ($('#recSR').onclick = () => !spk2.busy && startSpeak('sr'));
+  $('#rec').onclick = () => spk2.busy ? finishSpeak() : startSpeak();
   $('#gemSpk') && ($('#gemSpk').onclick = () => openGeminiSpeaking({
     part: it.part,
     topic: it.topic || '',
