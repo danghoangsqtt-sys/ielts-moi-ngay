@@ -21,40 +21,39 @@ export const LIVE2D_COACHES = [
   },
 ];
 
-const CDN_SCRIPTS = [
-  'https://cdn.jsdelivr.net/gh/dylanNew/live2d/webgl/Live2D/lib/live2d.min.js',
-  'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js',
-  'https://cdn.jsdelivr.net/npm/pixi.js@7.3.2/dist/pixi.min.js',
-  'https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/index.min.js',
+const CORE_SCRIPTS = [
+  './vendor/live2d/live2d.min.js',
+  './vendor/live2d/live2dcubismcore.min.js',
+  './vendor/live2d/pixi.min.js',
 ];
+const DISPLAY_SCRIPT = './vendor/live2d/pixi-live2d-display.min.js';
 
 let sdkPromise = null;
 
-function loadScript(src, timeoutMs = 6500) {
+function loadScript(src, timeoutMs = 8000) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[data-l2d-src="${src}"]`);
     if (existing?.dataset.loaded === '1') return resolve();
-    const s = existing || document.createElement('script');
-    const timer = setTimeout(() => reject(new Error('live2d_cdn_timeout')), timeoutMs);
+    if (existing) existing.remove();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { s.remove(); reject(new Error('live2d_script_timeout')); }, timeoutMs);
     const ok = () => { clearTimeout(timer); s.dataset.loaded = '1'; resolve(); };
-    const fail = () => { clearTimeout(timer); reject(new Error('live2d_cdn_error')); };
+    const fail = () => { clearTimeout(timer); s.remove(); reject(new Error('live2d_script_error')); };
     s.addEventListener('load', ok, { once: true });
     s.addEventListener('error', fail, { once: true });
-    if (!existing) {
-      s.src = src;
-      s.async = false;
-      s.dataset.l2dSrc = src;
-      document.head.appendChild(s);
-    }
+    s.src = src;
+    s.async = false;
+    s.dataset.l2dSrc = src;
+    document.head.appendChild(s);
   });
 }
 
 function ensureLive2DSDK() {
   if (window.PIXI?.live2d?.Live2DModel) return Promise.resolve(window.PIXI);
-  if (navigator.onLine === false) return Promise.reject(new Error('offline'));
   if (!sdkPromise) {
     sdkPromise = (async () => {
-      for (const src of CDN_SCRIPTS) await loadScript(src);
+      await Promise.all(CORE_SCRIPTS.map((src) => loadScript(src)));
+      await loadScript(DISPLAY_SCRIPT);
       if (!window.PIXI?.live2d?.Live2DModel) throw new Error('live2d_missing');
       return window.PIXI;
     })().catch((e) => { sdkPromise = null; throw e; });
@@ -182,7 +181,10 @@ export async function mountLive2DAvatar(host, coach, { onFail } = {}) {
     });
     mountEl.appendChild(app.view);
 
-    const loaded = await PIXI.live2d.Live2DModel.from(coach.url, { autoInteract: false });
+    const loaded = await Promise.race([
+      PIXI.live2d.Live2DModel.from(coach.url, { autoInteract: false }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('live2d_model_timeout')), 12000)),
+    ]);
     if (disposed) { try { loaded.destroy(); } catch {} return { setState: applyState, dispose }; }
     model = loaded;
     app.stage.addChild(model);
