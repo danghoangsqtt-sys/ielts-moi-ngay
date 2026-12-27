@@ -181,18 +181,25 @@ function mount3DPilot(host, coach, reduced) {
             obj.position.y = smooth * 0.075 + Math.abs(Math.sin(phase * 11)) * smooth * 0.03;
             obj.rotation.y = Math.sin(phase * 3.1) * 0.14;
             obj.rotation.x = Math.sin(phase * 9.5) * smooth * 0.07;
+            // Nhép miệng 4 mức khớp biên độ giọng đọc Neural HD / Web Speech
+            const amp = smooth + Math.abs(Math.sin(phase * 13)) * smooth * 0.35;
+            const mouth = amp > 0.42 ? 3 : amp > 0.24 ? 4 : amp > 0.11 ? 5 : 0;
+            pilot.setExpression?.('watch', { mouth, lookX: Math.sin(phase * 1.3) * 8, lookY: -2, browY: smooth * 6 });
           } else if (mode === 'listening') {
             obj.position.y = Math.sin(phase * 2.4) * 0.018;
             obj.rotation.y = Math.sin(phase * 1.4) * 0.12;
             obj.rotation.x = 0.06 + Math.sin(phase * 4.2) * (0.03 + smooth * 0.05);
+            pilot.setExpression?.('watch', { mouth: smooth > 0.18 ? 6 : 0, lookX: Math.sin(phase * 0.9) * 5, lookY: 2, browY: 4 + smooth * 5 });
           } else if (mode === 'celebrate') {
             obj.position.y = Math.abs(Math.sin(phase * 7)) * 0.14;
             obj.rotation.y = Math.sin(phase * 5) * 0.25;
             obj.rotation.x = 0;
+            pilot.setExpression?.('proud', { lookX: 0, lookY: -3, browY: 6 });
           } else {
             obj.position.y = Math.sin(phase * 1.8) * 0.015;
             obj.rotation.y = Math.sin(phase * 0.7) * 0.18;
             obj.rotation.x = 0;
+            pilot.setExpression?.('calm', { lookX: Math.sin(phase * 0.55) * 10, lookY: Math.sin(phase * 0.35) * 4 });
           }
         }
         if (halo) {

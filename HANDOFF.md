@@ -1,5 +1,16 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 27/12/2026 · Khôi phục Mắt · Lông mày · Miệng & Biểu cảm 3D Starglade (`v3.32.1` · `ielts-v215` · cục bộ)
+
+- **Mục tiêu:** Sửa lỗi toàn bộ nhân vật 3D Starglade (`assets/sg/pilots/*.glb`) bị mất mắt, lông mày và miệng (do `GLTFExporter` bỏ qua custom shader `onBeforeCompile` + atlas `uFeatures` của `starglade-astra`), đồng thời đồng bộ lệch tài liệu/trạng thái ViePilot từ `/vp-audit`.
+- **Tệp tạo mới / sửa:**
+  - `js/sg/pilot-face.js` (mới): bảng màu khuôn mặt chuẩn 11 Lữ khách từ `starglade-astra`, sinh `CanvasTexture` sprite atlas (`uFeatures`, 8 mắt · 7 lông mày · 8 miệng · tròng mắt) và gắn fragment shader `onBeforeCompile` (`uParts`, `uLook`).
+  - `js/sg/pilots.js`: bật `flipY = true` cho texture da nền `mesh 0`, gắn `attachFaceShader()` cho từng bản clone (`orro`/`brin` giữ mặt nạ 3D), thêm tự động chớp mắt (`blink`), biểu cảm chiến đấu/di chuyển (`grit`/`watch`/`wince`/`proud`) và API `setExpression(expr, opts)`.
+  - `js/speak-avatar3d.js`: nối `pilot.setExpression()` để nhép miệng 4 mức (`mouth: 0/5/4/3`) + liếc mắt theo biên độ giọng TTS/micro ở 4 trạng thái (`idle`, `speaking`, `listening`, `celebrate`).
+  - Đồng bộ `package.json` & `js/balance.js` (`3.32.1`), `sw.js` (`ielts-v215` + `./js/sg/pilot-face.js`), `tests/xmas.mjs`, `CHANGELOG.md`, `README.md`, `.viepilot/{TRACKER.md,HANDOFF.json,ROADMAP.md}`.
+- **Đã kiểm:** `npm run build:prod` (135 tệp, 2.489 KB), `npm run test:all` (**30/30 đạt**), chụp ảnh render WebGL thực tế trên Chrome headless cho 4 nhân vật (`sola`, `eira`, `rook`, `tavi`) — mắt/tròng mắt/lông mày/miệng khớp hoàn hảo, **0 lỗi JS/WebGL**.
+- **Bước kế tiếp:** Chờ người học xác nhận commit & đẩy `v3.32.1` lên `main` (triển khai Vercel).
+
 ## 26/12/2026 · Phase 46 — Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai (`v3.31.0` · `ielts-v211` · cục bộ)
 
 - **Mục tiêu:** Nâng cấp `💬 Nói` & `🗣️ Phát âm` với nhân vật 3D Giám khảo/Coach nói & lắng nghe đồng bộ âm thanh, micro kép (ghi âm + chuyển chữ song song) và bộ soi phát âm sai từng từ nối Khẩu hình 3D.

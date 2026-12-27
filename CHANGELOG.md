@@ -2,12 +2,19 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.32.1 · 2026-12-27
+
+- 😊 **Khôi phục đầy đủ Mắt, Lông mày, Miệng & Biểu cảm cho toàn bộ Nhân vật 3D Starglade (`js/sg/pilot-face.js`, `js/sg/pilots.js`, `js/speak-avatar3d.js`):**
+  - Dựng lại cơ chế shader 2 lớp chuẩn của `starglade-astra` (`uFeatures` CanvasTexture atlas + `onBeforeCompile` fragment shader với `uParts`/`uLook`) bị `GLTFExporter` bỏ qua khi xuất `.glb`, áp dụng cho cả 11 Lữ khách (`sola`, `kiri`, `tavi`, `vela`, `luma`, `tarn`, `ossa`, `eira`, `rook`, giữ nguyên mặt nạ 3D của `orro`/`brin`).
+  - Tự động **chớp mắt (`blink`)**, đổi biểu cảm theo hành động chiến đấu/di chuyển (`grit`/`watch`/`wince`/`proud`), và **nhép miệng 4 mức + liếc mắt đồng bộ giọng đọc TTS** ngay cả khi offline ở Phòng Luyện Nói 3D (`Thầy Rook`, `Cô Eira`, `Sola`, `Tavi`).
+  - Khai báo `./js/sg/pilot-face.js` vào `sw.js` (`ielts-v215`), đồng bộ tài liệu & trạng thái ViePilot (`TRACKER.md`, `HANDOFF.json`, `ROADMAP.md`, `README.md`).
+
 ## 3.32.0 · 2026-12-26
 
 - 🌸 **Nhân vật Live2D từ `Aura_assistant` cho Phòng Luyện Nói (`js/speak-live2d.js`, `js/speak-avatar3d.js`, `app.js`, `styles.css`):**
   - Tích hợp 3 gia sư Live2D (**Haru 🌸 · UK**, **Hiyori 💖 · US**, **Shizuku ✨ · UK**) tải lười PIXI + Cubism Core chỉ khi mở tab `💬 Nói`, vẫn giữ tùy chọn nhân vật 3D (**Thầy Rook 3D**, **Sola 3D**).
   - **Lip-sync miệng thật (`ParamMouthOpenY`)** khớp biên độ giọng đọc Neural HD (`onSpeechLevel`), đảo mắt theo con trỏ (`focus`), gật đầu mỉm cười khi lắng nghe micro và biểu cảm vui mừng khi phát âm chuẩn ≥ 80%.
-  - Tự động fallback tức thì về nhân vật 3D cục bộ khi mất mạng hoặc lỗi CDN; nâng khung sân khấu bán thân (`240px` mobile / `310px` desktop). `ielts-v212`.
+  - Tự động fallback tức thì về nhân vật 3D cục bộ khi mất mạng hoặc lỗi CDN; nâng khung sân khấu bán thân (`240px` mobile / `310px` desktop). Các bản vá `ielts-v213` (mở CSP Live2D/WASM trên Vercel) và `ielts-v214` (vendor SDK Live2D cục bộ + timeout tải model).
 
 ## 3.31.0 · 2026-12-26
 

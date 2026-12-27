@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
+import { attachFaceShader } from './pilot-face.js';
 
 // v3.18.0: Lữ khách mở khoá theo cấp bậc IELTS của người học (tier = chỉ số TIERS trong balance.js).
 // Lữ khách đã mua bằng vàng ở bản cũ (meta.rpg.pilots) vẫn giữ nguyên. Sola có sẵn.
@@ -55,6 +56,12 @@ export function loadPilot(id) {
     g.scene.traverse((o) => {
       if (!o.isMesh) return;
       const old = o.material;
+      const isFace = !o.isSkinnedMesh && !!old?.map && (old.map.image?.width || 0) > 4;
+      if (isFace) {
+        old.map.flipY = true;
+        old.map.needsUpdate = true;
+        o.userData.isFace = true;
+      }
       o.material = new THREE.MeshPhongMaterial({ vertexColors: !!o.geometry.attributes.color, map: old.map || null, shininess: 7, specular: 0x222222, color: new THREE.Color(1.3, 1.3, 1.3), emissive: 0x140f0c });
       if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace;
       o.castShadow = true;
@@ -100,9 +107,11 @@ export function makePilotNow(id, { height = 2.1, outline = true } = {}) {
   model.scale.setScalar(height / src.height);
   const mats = [];
   const sks = [];
+  let faceCtrl = null;
   model.traverse((o) => {
     if (!o.isMesh) return;
     o.material = o.material.clone(); // mỗi bản một vật liệu để nháy đỏ khi bị đánh không lây sang bản khác
+    if (o.userData.isFace && !faceCtrl) faceCtrl = attachFaceShader(o.material, id);
     mats.push(o.material);
     if (o.isSkinnedMesh) sks.push(o);
   });
@@ -117,7 +126,33 @@ export function makePilotNow(id, { height = 2.1, outline = true } = {}) {
   let curName = '';
   let onDone = null;
   let glow = null;
-  mixer.addEventListener('finished', (e) => { if (e.action !== cur) return; const f = onDone; onDone = null; f?.(); });
+  let baseExpr = 'calm';
+  let exprOpts = {};
+  let customExpr = false;
+  let blinkClock = (id.charCodeAt(0) % 7) * 0.41;
+  let hurtTimer = 0;
+
+  function syncFace() {
+    if (!faceCtrl) return;
+    if (hurtTimer > 0) { faceCtrl.setPose('wince', exprOpts); return; }
+    // Tự chớp mắt nhẹ mỗi ~3.6 giây khi không khoá biểu cảm nhắm mắt
+    const cycle = 3.6;
+    const rem = blinkClock % cycle;
+    const closedEyes = baseExpr === 'blink' || baseExpr === 'rest' || baseExpr === 'wince';
+    if (!closedEyes && rem > cycle - 0.16) {
+      const eye = (rem > cycle - 0.045 || rem < cycle - 0.125) ? 2 : 3;
+      faceCtrl.setPose(baseExpr, { ...exprOpts, eye });
+      return;
+    }
+    faceCtrl.setPose(baseExpr, exprOpts);
+  }
+  function setExpression(expr = 'calm', opts = {}) {
+    baseExpr = expr;
+    exprOpts = opts || {};
+    customExpr = true;
+    syncFace();
+  }
+  mixer.addEventListener('finished', (e) => { if (e.action !== cur) return; const f = onDone; onDone = null; if (!customExpr) { baseExpr = 'calm'; syncFace(); } f?.(); });
   function play(name, { speed = 1, once = false, hold = false, then = null, fade = 0.18 } = {}) {
     const key = actions[name] ? name : toKey(name);
     const a = actions[key];
@@ -131,17 +166,30 @@ export function makePilotNow(id, { height = 2.1, outline = true } = {}) {
     if (cur && cur !== a) cur.crossFadeTo(a, fade, false);
     cur = a; curName = name;
     onDone = loopOnce ? then : null;
+    if (!customExpr) {
+      baseExpr = key === 'Attack' ? (/Cheer/.test(name) ? 'proud' : 'grit') : (key === 'Run' || key === 'Walk') ? 'watch' : 'calm';
+      syncFace();
+    }
   }
   return {
     obj,
     id,
     cls: { id: 'pilot', pilot: id },
     play,
+    setExpression,
     get anim() { return curName; },
     busy() { return !!(cur && cur.loop === THREE.LoopOnce && cur.isRunning()); },
-    update(dt) { mixer.update(dt); },
+    update(dt) {
+      mixer.update(dt);
+      if (faceCtrl) {
+        blinkClock += dt;
+        if (hurtTimer > 0) hurtTimer = Math.max(0, hurtTimer - dt);
+        syncFace();
+      }
+    },
     // k: 0..1 nháy đỏ khi bị đánh; vũ khí hiếm cho ánh sáng nhẹ
     setTint(k = 0) {
+      if (k > 0.35 && faceCtrl) hurtTimer = 0.28;
       for (const m of mats) {
         const b = glow || BASE_EM;
         m.emissive.setRGB(b.r * 0.35 + BASE_EM.r + k * 0.9, b.g * 0.35 + BASE_EM.g + k * 0.25, b.b * 0.35 + BASE_EM.b + k * 0.2);

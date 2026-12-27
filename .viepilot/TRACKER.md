@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Phòng Luyện Nói 3D & Chẩn Đoán Phát Âm Sai · v3.31.0
-- **Current Phase**: Phase 46 (`v3.32.0` · `ielts-v212` · cục bộ)
-- **Current Task**: Tích hợp nhân vật Live2D từ `Aura_assistant` (**Haru 🌸**, **Hiyori 💖**, **Shizuku ✨**) với lip-sync miệng thật (`ParamMouthOpenY`), ánh nhìn theo chuột và fallback 3D cục bộ offline vào Phòng Luyện Nói (`js/speak-live2d.js`, `js/speak-avatar3d.js`, `app.js`, `styles.css`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-26 · Live2D Speaking Coach (`v3.32.0` · `ielts-v212`)
-- **Main**: `v3.30.2` (`ielts-v209`, đẩy `origin/main` ngày 25/12/2026).
+- **Milestone**: Phòng Luyện Nói Live2D/3D & Khuôn mặt Biểu cảm 3D · v3.32.1
+- **Current Phase**: Phase 46 (`v3.32.1` · `ielts-v215` · cục bộ)
+- **Current Task**: Khôi phục shader khuôn mặt 2 lớp chuẩn `starglade-astra` (`js/sg/pilot-face.js`, `js/sg/pilots.js`, `js/speak-avatar3d.js`) cho toàn bộ nhân vật 3D (mắt, tròng mắt, lông mày, miệng, chớp mắt, biểu cảm chiến đấu & nhép miệng đồng bộ TTS) + đồng bộ tài liệu ViePilot. Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-27 · Khôi phục khuôn mặt 3D Starglade (`v3.32.1` · `ielts-v215`)
+- **Main**: `v3.32.0` (`ielts-v214`, `codex/ielts-team` đồng bộ Live2D SDK cục bộ).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.32.0 (service worker ielts-v212; APP_VERSION trong js/balance.js; package.json 3.32.0)
+3.32.1 (service worker ielts-v215; APP_VERSION trong js/balance.js; package.json 3.32.1)
 ```
 
 ### Version History
