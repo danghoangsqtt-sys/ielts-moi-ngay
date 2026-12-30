@@ -19,7 +19,7 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (3.34.0) · Thế giới game
+## Bản hiện tại (3.34.1) · Thế giới game
 - Chọn linh thú Hôm nay để luyện cùng trong Phiêu lưu và Thủ thành. Trận đủ điều kiện có dòng EXP riêng cho thú. Thảo nguyên hiển thị cấp và EXP thực nhận, báo khi cần chăm thú.
 - Bản đồ cho xem trước đối thủ và Band ở ba bãi săn. Kỹ năng Solo có hồi chiêu, trạng thái và hiệu ứng theo hệ.
 - Chạm luống để cuốc, gieo và tưới. Giao 3 rau củ mỗi ngày để nhận hạt và mở thêm 4 luống trong ba lần đầu. Đến Đồi cỏ, cắt cỏ, dụ bê tại Bãi bê rồi về Chuồng bò để nuôi và lấy sữa.

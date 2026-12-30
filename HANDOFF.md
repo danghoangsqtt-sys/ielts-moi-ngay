@@ -1,8 +1,13 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 30/12/2026 · Thưởng chiến đấu và giá cửa hàng · v3.34.1 · ielts-v218
+
+- Bản sửa cục bộ sau 7d63e33 trên main. js/db.js, pet-engine, pet-world, pet-pvp, pet-widget và app.js lưu và hiển thị thưởng. pet-data, balance và checkin-shop dùng giá tăng 50% làm tròn lên.
+- Build và 35/35 bộ logic đạt. [Thử nghiệm trên hồ sơ riêng](.viepilot/debug/session-battle-loot-3341.json). Chưa thử PvP kết nối hai máy hoặc thiết bị thật. Không tự bù thưởng lịch sử.
+
 ## 30/12/2026 · Phase 48 · Thế giới game · v3.34.0 · ielts-v217
 
-- BUG-19 và ENH-21–26 trên codex/ielts-team. Chưa push hoặc triển khai.
+- BUG-19 và ENH-21–26 đã đẩy lên main tại 7d63e33.
 - Sửa tiến độ linh thú, Solo, camera, nông trại, chuồng bò và bố cục ba game. [Hồ sơ kiểm thử và giới hạn](.viepilot/phases/phase-48-games/SUMMARY.md).
 - Cần đo hiệu năng trên điện thoại thật và kiểm tra bản phát hành với API TTS, pulse.
 

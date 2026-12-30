@@ -134,8 +134,8 @@ test('23A.6 Đồng bộ APP_VERSION (1.90.0), SW (ielts-v144), Trứng giá si�
   ok(APP_VERSION.localeCompare('1.90.0', undefined, { numeric: true }) >= 0, 'APP_VERSION ≥ 1.90.0');
   eq(ASSET_CACHE, 'ielts-assets-v10', 'ASSET_CACHE');
   ok(!PET_ITEMS.egg_choice, 'Không còn Trứng tự chọn');
-  eq(PET_ITEMS.egg_mystery.price, 2500, 'Trứng bí ẩn giá siêu cao 2500 vàng');
-  eq(PET_ITEMS.egg_gold.price, 25, 'Trứng hoàng kim giá 25 kim cương');
+  eq(PET_ITEMS.egg_mystery.price, 3750, 'Trứng bí ẩn giá 3750 vàng');
+  eq(PET_ITEMS.egg_gold.price, 38, 'Trứng hoàng kim giá 38 kim cương');
   ok(RARE_EGG_RATES.weekly > 0 && RARE_EGG_RATES.weekly <= 0.2, 'Tỷ lệ rớt trứng tuần thấp (hên xui)');
   ok(RARE_EGG_RATES.hard_test > 0 && RARE_EGG_RATES.hard_test <= 0.2, 'Tỷ lệ rớt trứng test khó thấp');
 

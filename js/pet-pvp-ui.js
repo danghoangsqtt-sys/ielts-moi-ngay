@@ -3,7 +3,7 @@
 // câu hỏi IELTS chung đếm ngược theo dạng câu, Đấu Máy AI offline + Phòng 4 số & QR WebRTC P2P!
 
 import { PET_ELEMENTS, PET_HABITATS } from './pet-data.js';
-import { getPetState, petDisplayInfo, awardActivePetExp, petRewardText } from './pet-engine.js';
+import { getPetState, petDisplayInfo, lootText, petRewardText } from './pet-engine.js';
 import {
   PVP_TYPE_LABEL, makeFighter, makeAiFighter, resolveBattleTurn,
   buildPvpDeck, simulateAiAnswer, claimPvpMatchReward,
@@ -372,8 +372,7 @@ export async function openPetPvpArena(ctx) {
             setEmote(ev.to, '😵');
             atkEl.classList.add('lunge');
             spawnProjectile(ev.from, ev.skill?.em || '💥');
-            const elKey = ev.skill?.elem || (ev.from === 'p1' ? f1.elem : f2.elem) || 'light';
-            const arenaEl = bd.querySelector('#pvpArena');
+            const elKey = ev.skill?.elem || ev.elem || 'light';
             if (arenaEl) {
               arenaEl.classList.remove('el-fire', 'el-water', 'el-wood', 'el-thunder', 'el-light');
               arenaEl.classList.add(`el-${elKey}`);
@@ -405,16 +404,26 @@ export async function openPetPvpArena(ctx) {
       clearInterval(roundTimer);
       clearTimeout(aiTimer);
       const won = p1.hp > p2.hp || (p1.hp === p2.hp && totalCorrect >= Math.ceil(deck.length / 2));
+      // Lưu ngay, chỉ trì hoãn phần hiển thị để đòn cuối kịp chạy.
+      const [rw] = await Promise.all([claimPvpMatchReward(won, Math.random, pet),
+        new Promise(resolve => setTimeout(resolve, 1500))]).catch(err => {
+        console.error('Lưu thưởng PvP', err);
+        return [null];
+      });
+      if (closed || !qboxEl.isConnected) return;
+      if (!rw) {
+        toast?.('Không lưu được thưởng PvP. Kiểm tra dung lượng lưu trữ của trình duyệt.', 4500);
+        return renderLobby();
+      }
       setEmote('p1', won ? '🥳' : '😵', true);
       setEmote('p2', won ? '😵' : '🥳', true);
       f1El.classList.toggle('win-hop', won);
       f2El.classList.toggle('win-hop', !won);
 
-      const rw = await claimPvpMatchReward(won);
-      const petReward = rw.capped ? null : await awardActivePetExp(rw.petExp, { pet });
+      const petReward = rw.petReward;
       if (petReward?.pet) Object.assign(pet, petReward.pet);
       const lootHtml = rw.items?.length
-        ? rw.items.map((it) => `<span class="pvp-loot-pill">${it.em} ${esc(it.name)} x${it.qty}</span>`).join('')
+        ? rw.items.map((it) => `<span class="pvp-loot-pill">${esc(lootText(it))}</span>`).join('')
         : '';
 
       qboxEl.innerHTML = `<div class="pvp-result">
@@ -446,14 +455,11 @@ export async function openPetPvpArena(ctx) {
       const { logs, events } = resolveBattleTurn(p1, p2, myAns, oppAns);
       playTurnVisuals(events, logs);
 
+      if (p1.hp <= 0 || p2.hp <= 0 || roundIdx + 1 >= deck.length) return finishMatch();
       setTimeout(() => {
-        if (closed) return;
-        if (p1.hp <= 0 || p2.hp <= 0 || roundIdx + 1 >= deck.length) {
-          finishMatch();
-        } else {
-          roundIdx++;
-          runRound();
-        }
+        if (closed || !qboxEl.isConnected) return;
+        roundIdx++;
+        runRound();
       }, 1500);
     };
 

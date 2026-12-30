@@ -39,6 +39,36 @@ export const setMeta = async (id, value) => {
   if (_metaWriteHook && !String(id).startsWith('__')) _metaWriteHook(id, value);
 };
 
+// Đọc và ghi các khóa liên quan trong cùng giao dịch. Hàm sửa đồng bộ, trả null để bỏ qua ghi.
+export async function updateMetaGroup(ids, edit) {
+  if (!ids.length) throw new Error('Thiếu khóa cần ghi');
+  const values = {};
+  const d = await db();
+  const result = await new Promise((resolve, reject) => {
+    const t = d.transaction('meta', 'readwrite');
+    const store = t.objectStore('meta');
+    let pending = ids.length, receipt;
+    t.oncomplete = () => resolve(receipt);
+    t.onabort = () => reject(t.error || new Error('Không lưu được phần thưởng'));
+    for (const id of ids) {
+      const req = store.get(id);
+      req.onsuccess = () => {
+        values[id] = req.result?.value;
+        if (--pending) return;
+        try {
+          receipt = edit(values);
+          if (receipt?.then) throw new Error('Cần hàm cập nhật đồng bộ');
+          if (receipt !== null) {
+            for (const key of ids) store.put({ id: key, value: values[key] });
+          }
+        } catch (err) { t.abort(); reject(err); }
+      };
+    }
+  });
+  if (result !== null) for (const id of ids) _metaWriteHook?.(id, values[id]);
+  return result;
+}
+
 // Đọc-sửa-ghi một khoá meta trong CÙNG một transaction: hai thao tác chạy song song không ghi đè nhau.
 export async function updateMeta(id, fn, def) {
   const d = await db();

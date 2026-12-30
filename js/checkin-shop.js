@@ -514,7 +514,7 @@ export async function renderRpgShop(el, ctx) {
             <div class="rpg-desc">${esc(it.desc)}</div>
             <div class="rpg-buy-row">
               <button class="btn primary rpg-act" data-buy-pet="${it.id}" data-qty="1" ${can1 ? '' : 'disabled'}>${priceTxt(it.price, it.cur)}</button>
-              ${it.cat !== 'revive' ? `<button class="btn rpg-act-sm" data-buy-pet="${it.id}" data-qty="5" ${can5 ? '' : 'disabled'}>x5</button>` : ''}
+              ${it.cat !== 'revive' ? `<button class="btn rpg-act-sm" data-buy-pet="${it.id}" data-qty="5" title="Mua 5 · ${priceTxt(it.price * 5, it.cur)}" aria-label="Mua 5 ${esc(it.name)} · ${priceTxt(it.price * 5, it.cur)}" ${can5 ? '' : 'disabled'}>x5</button>` : ''}
             </div>
           </div>`;
         }).join('')}</div>`;

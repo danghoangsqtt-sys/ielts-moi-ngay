@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '3.34.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '3.34.1'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -210,23 +210,23 @@ export const WEEKLY_METRICS = {
 };
 
 export const ITEMS = {
-  chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm chăm thú, đôi khi có kim cương.', price: 80, rarity: 'epic' },
-  freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt và miễn phạt kỷ luật.', price: 120, rarity: 'rare' },
-  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 180, rarity: 'epic' },
-  hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 20, rarity: 'common' },
-  heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 35, rarity: 'common' },
+  chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm chăm thú, đôi khi có kim cương.', price: 120, rarity: 'epic' },
+  freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt và miễn phạt kỷ luật.', price: 180, rarity: 'rare' },
+  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 270, rarity: 'epic' },
+  hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 30, rarity: 'common' },
+  heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 53, rarity: 'common' },
 };
 
 export const COSMETICS = [
-  { id: 'pet_owl', kind: 'pet', em: '🦉', name: 'Cú thông thái', price: 300, cur: 'gold' },
-  { id: 'pet_fox', kind: 'pet', em: '🦊', name: 'Cáo lanh lợi', price: 450, cur: 'gold' },
-  { id: 'pet_wolf', kind: 'pet', em: '🐺', name: 'Sói bạc', price: 6, cur: 'gems' },
-  { id: 'pet_eagle', kind: 'pet', em: '🦅', name: 'Đại bàng', price: 10, cur: 'gems' },
-  { id: 'pet_dragon', kind: 'pet', em: '🐉', name: 'Rồng xanh', price: 18, cur: 'gems' },
-  { id: 't_hunter', kind: 'title', name: 'Thợ săn từ vựng', price: 250, cur: 'gold' },
-  { id: 't_iron', kind: 'title', name: 'Ý chí thép', price: 600, cur: 'gold' },
-  { id: 't_slayer', kind: 'title', name: 'Kẻ diệt boss', price: 8, cur: 'gems' },
-  { id: 't_band7', kind: 'title', name: 'Chiến binh Band 7', price: 25, cur: 'gems' },
+  { id: 'pet_owl', kind: 'pet', em: '🦉', name: 'Cú thông thái', price: 450, cur: 'gold' },
+  { id: 'pet_fox', kind: 'pet', em: '🦊', name: 'Cáo lanh lợi', price: 675, cur: 'gold' },
+  { id: 'pet_wolf', kind: 'pet', em: '🐺', name: 'Sói bạc', price: 9, cur: 'gems' },
+  { id: 'pet_eagle', kind: 'pet', em: '🦅', name: 'Đại bàng', price: 15, cur: 'gems' },
+  { id: 'pet_dragon', kind: 'pet', em: '🐉', name: 'Rồng xanh', price: 27, cur: 'gems' },
+  { id: 't_hunter', kind: 'title', name: 'Thợ săn từ vựng', price: 375, cur: 'gold' },
+  { id: 't_iron', kind: 'title', name: 'Ý chí thép', price: 900, cur: 'gold' },
+  { id: 't_slayer', kind: 'title', name: 'Kẻ diệt boss', price: 12, cur: 'gems' },
+  { id: 't_band7', kind: 'title', name: 'Chiến binh Band 7', price: 38, cur: 'gems' },
 ];
 
 // Kỷ luật học tập: 3 chế độ (Nhẹ / Nghiêm vừa / Rất gắt)

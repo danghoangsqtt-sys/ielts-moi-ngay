@@ -4,9 +4,9 @@
 // - Trả lời SAI hoặc TRẢ LỜI LỤI (< 1.2s mà sai) tự động bị phản sát thương trừ HP
 // - Hỗ trợ đầy đủ hệ nguyên tố, hiệu ứng kỹ năng (burn/shield/heal/fastcrit/guard/slow) & Đấu Máy AI
 
-import { PET_SPECIES, STARTER_IDS, PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
-import { petDisplayInfo, petStageOf, todayKey, addPetItem } from './pet-engine.js';
-import { getMeta, setMeta } from './db.js';
+import { PET_SPECIES, STARTER_IDS, PET_ELEMENTS } from './pet-data.js';
+import { petDisplayInfo, petStageOf, todayKey, applyBattleLoot } from './pet-engine.js';
+import { updateMetaGroup } from './db.js';
 import { qKey, normBankQ, normCard } from './game-quiz.js';
 import { norm } from './utils.js';
 
@@ -364,31 +364,19 @@ export function simulateAiAnswer(question, diff = 'vua', rng = Math.random) {
 
 // Ghi nhận thưởng PvP hằng ngày (tối đa 5 trận thưởng/ngày)
 // KHÔNG thưởng vàng: thưởng trực tiếp Đồ ăn + Nước uống + Đồ chơi + Pet EXP!
-export async function claimPvpMatchReward(won, rng = Math.random) {
+export async function claimPvpMatchReward(won, rng = Math.random, pet) {
   const today = todayKey();
-  const st = await getMeta('pvpDaily', { date: '', count: 0 });
-  const count = st.date === today ? (st.count || 0) : 0;
-  if (count >= PVP_REWARD_CAP_PER_DAY) {
-    return { capped: true, items: [], petExp: 0, left: 0 };
-  }
-  await setMeta('pvpDaily', { date: today, count: count + 1 });
-
-  const pick = (arr) => arr[Math.floor(rng() * arr.length)];
-  const itemIds = won
-    ? [pick(['food_burger', 'food_meat']), pick(['water_juice', 'water_milk']), pick(['toy_ball', 'toy_blocks'])]
-    : [pick(['food_rice', 'water_spring'])];
-
-  const items = [];
-  for (const id of itemIds) {
-    await addPetItem(id, 1);
-    const meta = PET_ITEMS[id];
-    if (meta) items.push({ id, em: meta.em, name: meta.name, qty: 1 });
-  }
-
-  return {
-    capped: false,
-    items,
-    petExp: won ? 30 : 12,
-    left: PVP_REWARD_CAP_PER_DAY - (count + 1),
-  };
+  const result = await updateMetaGroup(['pvpDaily', 'petBag', 'spiritPets'], meta => {
+    const count = meta.pvpDaily?.date === today ? meta.pvpDaily.count || 0 : 0;
+    if (count >= PVP_REWARD_CAP_PER_DAY) return null;
+    meta.pvpDaily = { date: today, count: count + 1 };
+    const pick = arr => arr[Math.floor(rng() * arr.length)];
+    const ids = won
+      ? [pick(['food_burger', 'food_meat']), pick(['water_juice', 'water_milk']), pick(['toy_ball', 'toy_blocks'])]
+      : [pick(['food_rice', 'water_spring'])];
+    const petExp = won ? 30 : 12;
+    return { capped: false, petExp, left: PVP_REWARD_CAP_PER_DAY - count - 1,
+      ...applyBattleLoot(meta, pet, petExp, ids) };
+  });
+  return result || { capped: true, items: [], petExp: 0, left: 0 };
 }

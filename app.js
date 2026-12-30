@@ -404,7 +404,7 @@ async function viewToday(el) {
   }));
   bindNext(el, nx);
   bindWallet(el);
-  mountPetHabitatCard($('#petHabitatMount'), {
+  mountPetHabitatCard(el.querySelector('#petHabitatMount'), {
     toast, go,
     earnGold: async (g) => { await earn(g, 0); },
     onOpenPetWorld: () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 3D'),
@@ -417,7 +417,7 @@ async function viewToday(el) {
         speak,
         earnGold: async (g) => { await earn(g, 0); },
         toast,
-        onExit: () => viewToday(el),
+        onExit: () => go('today'),
       });
     },
   });
@@ -447,7 +447,7 @@ async function viewToday(el) {
     openPetPvpArena({
       cards, testBank: bank, playerName: S.profileName || 'Bạn', speak,
       earnGold: async (g) => { await earn(g, 0); }, toast,
-      onExit: () => { history.replaceState(null, '', location.pathname); viewToday(el); },
+      onExit: () => { history.replaceState(null, '', location.pathname); go('today'); },
     });
   }
 }

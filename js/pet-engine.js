@@ -244,12 +244,32 @@ export async function getPetState() {
 }
 
 export async function getPetBag() {
-  let bag = await getMeta('petBag', null);
-  if (!bag || typeof bag !== 'object') {
-    bag = DEFAULT_PET_BAG();
-    await setMeta('petBag', bag);
-  }
-  return bag;
+  const bag = await getMeta('petBag', null);
+  if (bag && typeof bag === 'object') return bag;
+  return updateMeta('petBag', current => current && typeof current === 'object' ? current : DEFAULT_PET_BAG());
+}
+
+export function careCount(bag, cat) {
+  return Object.values(PET_ITEMS).reduce((n, it) => n + (it.cat === cat ? Number(bag[it.id]) || 0 : 0), 0);
+}
+
+// Dùng cho cả Solo và PvP trong giao dịch chứa petBag và spiritPets.
+export function applyBattleLoot(meta, pet, amount, ids) {
+  const bag = meta.petBag ||= DEFAULT_PET_BAG();
+  const state = meta.spiritPets ||= DEFAULT_STATE();
+  const items = ids.map(id => {
+    const { cat, em, name } = PET_ITEMS[id];
+    const before = careCount(bag, cat);
+    bag[id] = (Number(bag[id]) || 0) + 1;
+    return { id, cat, em, name, qty: 1, before, after: careCount(bag, cat) };
+  });
+  applyTimeDecay(state);
+  return { items, petReward: applyCompanionReward(state, amount, pet) };
+}
+
+export function lootText(item) {
+  const label = { food: 'Ăn', water: 'Uống', toy: 'Chơi', bath: 'Tắm' }[item.cat];
+  return item.em + ' +' + item.qty + ' ' + item.name + (label ? ' · ' + label + ' ' + item.before + ' → ' + item.after : '');
 }
 
 export async function addPetItem(itemId, qty = 1) {

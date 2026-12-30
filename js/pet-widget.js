@@ -7,7 +7,7 @@ import {
   PET_ELEMENTS, PET_HABITATS, PET_ITEMS, PET_PROPS, PET_MAX_SLOTS,
 } from './pet-data.js';
 import {
-  getPetState, getPetBag, switchPetSlot, setActiveHabitat,
+  getPetState, getPetBag, careCount, switchPetSlot, setActiveHabitat,
   carePetWithItem, interactPet, petDisplayInfo,
 } from './pet-engine.js';
 import { openRandomEggModal } from './checkin-shop.js';
@@ -188,10 +188,10 @@ export async function mountPetHabitatCard(mountEl, ctx) {
       </button>`;
     }).join('');
 
-    const foodCnt = Object.values(PET_ITEMS).filter((x) => x.cat === 'food').reduce((s, x) => s + (bag[x.id] || 0), 0);
-    const waterCnt = Object.values(PET_ITEMS).filter((x) => x.cat === 'water').reduce((s, x) => s + (bag[x.id] || 0), 0);
-    const bathCnt = Object.values(PET_ITEMS).filter((x) => x.cat === 'bath').reduce((s, x) => s + (bag[x.id] || 0), 0);
-    const toyCnt = Object.values(PET_ITEMS).filter((x) => x.cat === 'toy').reduce((s, x) => s + (bag[x.id] || 0), 0);
+    const foodCnt = careCount(bag, 'food');
+    const waterCnt = careCount(bag, 'water');
+    const bathCnt = careCount(bag, 'bath');
+    const toyCnt = careCount(bag, 'toy');
     const reviveCnt = bag.revive_amulet || 0;
 
     mountEl.innerHTML = `<div class="pet-card ${info.dead ? 'is-dead' : ''}" data-pet-uid="${pet.uid}">

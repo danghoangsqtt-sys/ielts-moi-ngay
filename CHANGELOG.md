@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.34.1 · 2026-12-30
+
+- Lưu thưởng Solo và PvP ngay khi phân thắng thua. Thắng Solo trong 12 lượt thưởng mỗi ngày luôn có đồ ăn, có thể nhận thêm nước. Hiện tổng trước và sau theo từng loại trong túi.
+- Sửa hiệu ứng đòn đánh PvP. Giá hàng bán bằng vàng hoặc kim cương tăng 50%, làm tròn lên. Nền miễn phí và món chỉ tự nấu giữ nguyên.
+
 ## 3.34.0 · 2026-12-30
 
 - Chọn linh thú Hôm nay để luyện cùng trong Phiêu lưu và Thủ thành. Trận đủ điều kiện có dòng EXP riêng cho thú. Thảo nguyên hiển thị cấp và EXP thực nhận, báo khi cần chăm thú.

@@ -1,7 +1,7 @@
 // Lõi Thảo Nguyên Linh Thú HD-2.5D (Phase 27A · v1.78.0) — mô-đun thuần để kiểm thử.
 // Gồm: 3 khu Bụi Cỏ Hoang Dã (Tall Grass), danh mục hạt giống rau củ (cho 27B),
 // bộ sinh đụng độ 20 loài Linh Thú, tính sát thương & phần thưởng (không bắt trực tiếp · D2).
-import { PET_SPECIES, ALL_SPECIES_LIST, PET_ELEMENTS } from './pet-data.js';
+import { PET_SPECIES, ALL_SPECIES_LIST, PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
 import { petDisplayInfo, createPetInstance } from './pet-engine.js';
 import { elemMultiplier, makeFighter, buildPvpDeck, chooseSkill, applySkillHit, tickSkillState } from './pet-pvp-core.js';
 import { wildSpeciesForZone, wildSkillsAt, wildImgFilter } from './pet-wild-species.js';
@@ -189,12 +189,14 @@ export function rollWildReward(zoneId, won, { eggsToday = 0, winsToday = 0, rng 
   const petExp = capped ? Math.round(z.expWin * 0.35) : z.expWin;
   const seedId = z.seeds[Math.floor(rng() * z.seeds.length) % z.seeds.length];
   const seedQty = capped ? 1 : (z.id === 'storm' ? 2 : 1);
-  const foodId = capped ? null : z.foods[Math.floor(rng() * z.foods.length) % z.foods.length];
+  const drop = capped ? null : z.foods[Math.floor(rng() * z.foods.length) % z.foods.length];
+  const waterId = PET_ITEMS[drop]?.cat === 'water' ? drop : null;
+  const foodId = waterId ? z.foods.find(id => PET_ITEMS[id].cat === 'food') : drop;
   const luckyEgg = !capped && eggsToday < MAX_WILD_EGGS_PER_DAY && rng() < z.eggChance;
   return {
     petExp,
     seeds: [{ id: seedId, qty: seedQty }],
-    foodId,
+    foodId, waterId,
     luckyEgg,
     capped,
   };

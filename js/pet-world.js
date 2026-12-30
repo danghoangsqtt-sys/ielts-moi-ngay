@@ -2,10 +2,10 @@
 // Thảo Nguyên 3D: làng phẳng giữa bậc thang vách đất, nhân vật & Linh Thú 3D chạy theo sau (v1.87.0)
 // + 3 khu Bụi Cỏ Hoang Dã (Tall Grass) + Chiến đấu Solo 2.5D qua câu hỏi IELTS (tối ưu 1 tay màn dọc).
 import * as THREE from '../vendor/three/three.module.min.js';
-import { getMeta, setMeta } from './db.js';
+import { getMeta, setMeta, updateMeta, updateMetaGroup } from './db.js';
 import { esc, dstr, toast as defaultToast, haptic } from './utils.js';
 import { PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
-import { getPetState, petDisplayInfo, awardActivePetExp, activeCompanion, petRewardText, addPetItem } from './pet-engine.js';
+import { getPetState, petDisplayInfo, awardActivePetExp, activeCompanion, petRewardText, addPetItem, applyBattleLoot, lootText } from './pet-engine.js';
 import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp-core.js';
 import { emitStudy } from './study-src.js';
 import { deckExtras, markDeck } from './game-quiz.js';
@@ -714,6 +714,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   }
   async function rewardCompanion(amount, pet = activePet) {
     const result = await awardActivePetExp(amount, { pet });
+    return refreshCompanion(result);
+  }
+  async function refreshCompanion(result) {
     const current = activeCompanion(await getPetState());
     const info = current ? petDisplayInfo(current) : null;
     pendingModel ||= current?.uid !== activePet?.uid || info?.st.key !== activeInfo?.st.key;
@@ -1301,38 +1304,45 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       arena.attack(turn.actor, atkElem, turn.skill.effect);
       if (turn.winner) setTimeout(() => arena.faint(turn.winner === 'player' ? 'enemy' : 'player'), 520);
 
-      await new Promise((r) => setTimeout(r, 950));
+      // Chốt thưởng ngay khi có kết quả, kể cả khi thoát trong hoạt ảnh cuối.
+      const animation = new Promise(r => setTimeout(r, 950));
+      if (turn.winner) return finishBattle(turn.winner === 'player', animation);
+      await animation;
       if (!battleEl.isConnected || !inBattle) return;
-      if (turn.winner) return finishBattle(turn.winner === 'player');
       qIdx++;
       locked = false;
       renderBattle();
     };
 
-    const finishBattle = async (won) => {
+    const finishBattle = async (won, animation) => {
       stopSpeech();
       const today = dstr();
-      if (farmMeta.wildDay !== today) {
-        farmMeta.wildDay = today;
-        farmMeta.wildWins = 0;
-        farmMeta.wildEggs = 0;
-      }
-      const rw = rollWildReward(zone.id, won, { eggsToday: farmMeta.wildEggs, winsToday: farmMeta.wildWins });
-      if (won) farmMeta.wildWins++;
-      if (rw.luckyEgg) {
-        farmMeta.wildEggs++;
-        await addPetItem('egg_mystery', 1);
-      }
-      for (const s of rw.seeds) {
-        farmMeta.seeds[s.id] = (farmMeta.seeds[s.id] || 0) + s.qty;
-      }
-      if (rw.foodId) await addPetItem(rw.foodId, 1);
-      const rewardText = await rewardCompanion(rw.petExp, myPet);
+      const rw = await updateMetaGroup(['petFarm', 'petBag', 'spiritPets'], meta => {
+        const farm = meta.petFarm = normalizeFarm(meta.petFarm || farmMeta, today);
+        const reward = rollWildReward(zone.id, won, { eggsToday: farm.wildEggs, winsToday: farm.wildWins });
+        if (won) farm.wildWins++;
+        if (reward.luckyEgg) farm.wildEggs++;
+        for (const seed of reward.seeds) farm.seeds[seed.id] = (farm.seeds[seed.id] || 0) + seed.qty;
+        const ids = [reward.foodId, reward.waterId, reward.luckyEgg && 'egg_mystery'].filter(Boolean);
+        return { ...reward, farm, ...applyBattleLoot(meta, myPet, reward.petExp, ids) };
+      }).catch(err => {
+        console.error('Lưu thưởng Solo', err);
+        if (battleEl.isConnected) {
+          closeBattle();
+          toast('Không lưu được thưởng Solo. Kiểm tra dung lượng lưu trữ của trình duyệt.', 4500);
+        }
+        return null;
+      });
+      if (!rw) return;
+      Object.assign(farmMeta, rw.farm);
+      if (seedCntEl) seedCntEl.textContent = String(totalSeeds());
       if (won) emitStudy('games', 1, 'game');
-      await saveFarmMeta();
+      await animation;
+      if (!battleEl.isConnected || !inBattle) return;
+      const rewardText = await refreshCompanion(rw.petReward);
 
       const seedTxt = rw.seeds.map((s) => `${FARM_SEEDS[s.id]?.em || '🌱'} +${s.qty} ${FARM_SEEDS[s.id]?.name || s.id}`).join(', ');
-      const foodTxt = rw.foodId && PET_ITEMS[rw.foodId] ? `${PET_ITEMS[rw.foodId].em} +1 ${PET_ITEMS[rw.foodId].name}` : '';
+      const foodTxt = rw.items.filter(it => it.cat !== 'egg').map(lootText).join(' · ');
       battleEl.innerHTML = `
       <div class="pwb-res">
         <div class="pwb-res-card">
@@ -1342,7 +1352,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
           <div class="pwb-rw-list">
             <div>⭐ <b>${esc(rewardText)}</b></div>
             ${seedTxt ? `<div>${esc(seedTxt)} <i>(dùng cho Vườn Rau Củ)</i></div>` : ''}
-            ${foodTxt ? `<div>${esc(foodTxt)} <i>(đã cất vào Túi Linh Thú)</i></div>` : ''}
+            ${foodTxt ? `<div>${esc(foodTxt)} <i>(đã lưu vào túi ở Hôm nay)</i></div>` : ''}
+            ${rw.capped ? '<div>Hết lượt nhận đồ ăn hôm nay · chỉ nhận hạt và EXP giảm.</div>' : ''}
             ${rw.luckyEgg ? '<div class="pwb-egg-hit">🥚 HÊN XUI RỚT THÊM 1 TRỨNG LINH THÚ BÍ ẨN!</div>' : ''}
           </div>
           <button type="button" class="btn primary block" id="pwbDoneBtn">🌿 Quay lại Thảo Nguyên</button>
@@ -1794,13 +1805,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const hb = sheetEl.querySelector('#pwDoHeal');
     if (hb && canHeal) {
       hb.onclick = async () => {
-        const st = await getPetState();
-        const p = st.slots[st.activeIdx];
-        if (p && !p.dead) {
-          p.mood = Math.min(100, (p.mood || 50) + 15);
-          p.affection = Math.min(100, (p.affection || 50) + 15);
-          await setMeta('spiritPets', st);
-        }
+        await updateMeta('spiritPets', st => {
+          const p = st?.slots?.[st.activeIdx];
+          if (p && !p.dead) {
+            p.mood = Math.min(100, (p.mood || 50) + 15);
+            p.affection = Math.min(100, (p.affection || 50) + 15);
+          }
+        });
         farmMeta.healDay = today;
         await saveFarmMeta();
         haptic?.(16);

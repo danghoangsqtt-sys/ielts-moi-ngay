@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: `v3.34.0` (`ielts-v217`, cục bộ trên nhánh `codex/ielts-team`) — hoàn tất [Phase 48 · Thế giới game](phases/phase-48-games/SUMMARY.md), [Phase 47 · Nhiệm vụ theo tiến độ](phases/phase-47-quests/SUMMARY.md) và Phase 41A–46 (Band 4–5 → Band 7.0+, Xưởng Tiền tố/Hậu tố, Trung tâm Viết 7.0+ & 12 Dạng bài, Workbook Band 4–5 điện tử 60 trang, Phòng Luyện Nói Live2D/3D + Chẩn đoán Phát âm sai + Khôi phục khuôn mặt biểu cảm 3D Starglade). Còn tồn tùy chọn: Phase `41E`, `25B`, `25C`, `26C`.
+- **Status**: `v3.34.1` (`ielts-v218`, cục bộ trên nhánh `main`) — hoàn tất [Phase 48 · Thế giới game](phases/phase-48-games/SUMMARY.md), [Phase 47 · Nhiệm vụ theo tiến độ](phases/phase-47-quests/SUMMARY.md) và Phase 41A–46 (Band 4–5 → Band 7.0+, Xưởng Tiền tố/Hậu tố, Trung tâm Viết 7.0+ & 12 Dạng bài, Workbook Band 4–5 điện tử 60 trang, Phòng Luyện Nói Live2D/3D + Chẩn đoán Phát âm sai + Khôi phục khuôn mặt biểu cảm 3D Starglade). Còn tồn tùy chọn: Phase `41E`, `25B`, `25C`, `26C`.
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".

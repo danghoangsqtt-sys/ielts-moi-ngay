@@ -1,0 +1,33 @@
+{
+  "id": "battle-loot-3341",
+  "status": "resolved",
+  "date": "2026-12-30",
+  "problem": "Sau trận, Hôm nay vẫn báo 11 món ăn. Cần kiểm tra cả EXP.",
+  "hypotheses": [
+    {
+      "status": "confirmed",
+      "cause": "Solo có thể rơi nước thay đồ ăn. Hôm nay đếm riêng."
+    },
+    {
+      "status": "confirmed",
+      "cause": "Chờ hiệu ứng cuối trước khi ghi. Thoát sớm bỏ qua bước ghi."
+    },
+    {
+      "status": "unknown",
+      "cause": "Không có nhật ký để xác định món trong trận cũ của người dùng."
+    }
+  ],
+  "resolution": {
+    "fix_applied": "Ghi IndexedDB ngay khi có kết quả, lưu túi, thú và lượt cùng giao dịch. Hiển thị số thực nhận. Thắng Solo đủ điều kiện luôn có đồ ăn.",
+    "verification": "Solo và PvP đấu máy, thoát sớm, tải lại, hoàn tác khi ghi lỗi."
+  },
+  "tests_run": [
+    "npm run build:prod OK",
+    "npm run test:all 35/35",
+    "Solo 11 → 12, Lv.2 33/320",
+    "PvP AI 11 → 12, nước 4 → 5, Lv.2 25/320",
+    "Mua 5 cơm nắm 1000 → 885 vàng",
+    "6 giao dịch PvP đồng thời chỉ thưởng 5 lượt",
+    "DataCloneError không ghi túi một phần"
+  ]
+}

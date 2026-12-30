@@ -16,8 +16,8 @@
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
   "current_phase": "phase-48-games",
-  "current_task": "48.1 BUG-19 ENH-21–26",
-  "status": "v3.34.0_local_verified",
+  "current_task": "48.1 · Sửa thưởng chiến đấu và tăng giá cửa hàng",
+  "status": "v3.34.1_local_verified",
   "next_action": "Cần đo FPS và bộ nhớ trên điện thoại thật trước khi phát hành. Chưa đẩy main hoặc triển khai. Tồn đọng tùy chọn 25B, 25C, 26C.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
@@ -37,7 +37,7 @@
     "exam_date"
   ],
   "updated_at": "2026-12-30",
-  "app_version": "3.34.0",
-  "sw_version": "ielts-v217",
-  "main_commit": "09ea72b (origin/main local)"
+  "app_version": "3.34.1",
+  "sw_version": "ielts-v218",
+  "main_commit": "7d63e33 (origin/main local)"
 }

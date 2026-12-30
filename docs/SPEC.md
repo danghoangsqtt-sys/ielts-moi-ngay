@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 30/12/2026 · ứng với app v3.34.0 (service worker `ielts-v217`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 30/12/2026 · ứng với app v3.34.1 (service worker `ielts-v218`, gói hình `ielts-assets-v10`)
 
 ### Tiến độ trong Thế giới game
 Thú đi luyện lấy từ ô đang chọn trong spiritPets. Giữ nguyên bộ sưu tập Phiêu lưu. Mỗi trận Phiêu lưu thắng hoặc bắt được thú và mỗi ván Thủ thành kết thúc đủ điều kiện chỉ tính một lần thưởng luyện cho thú đã tham gia. Thưởng nhiệm vụ tính riêng. Solo giữ bảng thưởng bãi săn. Band gợi ý theo cấp câu hỏi nội bộ, có thông báo nếu phải dùng đề hỗn hợp.
