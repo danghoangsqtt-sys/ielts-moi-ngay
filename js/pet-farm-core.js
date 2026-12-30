@@ -12,6 +12,9 @@ import { FARM_SEEDS } from './pet-world-core.js';
 
 // v1.82.0: Nông Trại Nắng có 12 luống (4 cột × 3 hàng). Dữ liệu cũ 6 luống được giữ nguyên ở 6 ô đầu.
 export const FARM_PLOT_COUNT = 12;
+export const FARM_MAX_PLOTS = 24;
+export const HAY_REGROW_MS = 5 * 60 * 1000;
+export const HAY_CAP = 24;
 export const ORCHARD_SLOTS = 4;
 
 // Vòng đời 1 luống: null = cỏ chưa cuốc → { tilled } → gieo hạt (khô) → tưới (bắt đầu lớn) → chín → thu
@@ -22,6 +25,7 @@ export const PEST_CHANCE = 0.35;
 
 // Nông sản ngoài hạt giống: quả, sản phẩm chăn nuôi, thịt và sâu bắt được
 export const EXTRA_CROPS = Object.freeze({
+  hay: { id: 'hay', em: '🌾', name: 'Cỏ khô' },
   truffle: { id: 'truffle', em: '🌰', name: 'Nấm cục' },
   bug: { id: 'bug', em: '🐛', name: 'Sâu' },
   egg: { id: 'egg', em: '🥚', name: 'Trứng gà' },
@@ -42,7 +46,7 @@ export const cropInfo = (id) => {
 export const FIELD_SEED_IDS = Object.freeze(Object.values(FARM_SEEDS).filter((s) => s.cat !== 'tree').map((s) => s.id));
 export const TREE_SEED_IDS = Object.freeze(Object.values(FARM_SEEDS).filter((s) => s.cat === 'tree').map((s) => s.id));
 // Thứ tự hiển thị kho nông sản
-export const PRODUCE_ORDER = Object.freeze([...FIELD_SEED_IDS, 'apple', 'orange', 'mango', 'truffle', 'egg', 'milk', 'pork', 'chicken', 'beef', 'bug']);
+export const PRODUCE_ORDER = Object.freeze([...FIELD_SEED_IDS, 'apple', 'orange', 'mango', 'truffle', 'egg', 'milk', 'pork', 'chicken', 'beef', 'bug', 'hay']);
 
 // ============================================================
 // CHĂN NUÔI 3 LOÀI
@@ -74,7 +78,7 @@ export const ANIMALS = Object.freeze({
   cow: {
     id: 'cow', listKey: 'cows', name: 'Bò', em: '🐮', adultEm: '🐄', cap: 3, adultFeeds: 4,
     product: 'milk', productVerb: 'Vắt sữa', meat: 'beef', meatQty: 4, eat: 'veg', perMeal: 2, buyCost: 6,
-    names: COW_NAMES, food: 'rau củ (2 món/bữa)',
+    names: COW_NAMES, food: 'cỏ khô hoặc rau củ (2 phần/bữa)',
   },
 });
 export const ANIMAL_IDS = Object.freeze(Object.keys(ANIMALS));
@@ -123,6 +127,8 @@ export function blankFarm(today = '') {
     starterGiven: true,
     seeds: { carrot: 2, tomato: 1, bokchoy: 2 },
     crops: {},
+    fieldRows: 0,
+    deliveryDay: '',
     plots: Array.from({ length: FARM_PLOT_COUNT }, () => null),
     orchard: Array.from({ length: ORCHARD_SLOTS }, () => null),
     wildDay: today,
@@ -133,7 +139,7 @@ export function blankFarm(today = '') {
     healDay: '',
     claimedQuests: [],
     selSeed: 'carrot',
-    ranch: { pigs: [], chickens: [], cows: [], catchDay: today, caught: 0, healthDay: today },
+    ranch: { pigs: [], chickens: [], cows: [], catchDay: today, caught: 0, healthDay: today, hayAt: 0, calfDay: '', leadingCalf: false },
   };
 }
 
@@ -149,6 +155,9 @@ function normalizeRanch(raw, today) {
     catchDay: r.catchDay || today,
     caught: Number(r.caught) || 0,
     healthDay: r.healthDay || today,
+    hayAt: Number(r.hayAt) || 0,
+    calfDay: r.calfDay || '',
+    leadingCalf: !!r.leadingCalf && (r.cows?.length || 0) < ANIMALS.cow.cap,
   };
   if (today && out.catchDay !== today) { out.catchDay = today; out.caught = 0; }
   return out;
@@ -157,12 +166,14 @@ function normalizeRanch(raw, today) {
 export function normalizeFarm(raw, today = '') {
   const base = blankFarm(today);
   if (!raw || typeof raw !== 'object') return base;
+  const fieldRows = Math.max(0, Math.min(3, Math.trunc(Number(raw.fieldRows) || 0)));
   const f = {
     ...base,
     ...raw,
     seeds: { ...(raw.starterGiven ? {} : base.seeds), ...(raw.seeds || {}) },
     crops: { ...(raw.crops || {}) },
-    plots: Array.from({ length: FARM_PLOT_COUNT }, (_, i) => (Array.isArray(raw.plots) ? raw.plots[i] || null : null)),
+    fieldRows,
+    plots: Array.from({ length: FARM_PLOT_COUNT + fieldRows * 4 }, (_, i) => (Array.isArray(raw.plots) ? raw.plots[i] || null : null)),
     orchard: Array.from({ length: ORCHARD_SLOTS }, (_, i) => (Array.isArray(raw.orchard) ? raw.orchard[i] || null : null)),
     starterGiven: true,
     ranch: normalizeRanch(raw.ranch, today),
@@ -246,7 +257,7 @@ export function nextPlotStep(plot, now = Date.now()) {
 
 // ⛏️ Cuốc đất cỏ thành luống
 export function tillPlot(farm, idx) {
-  if (idx < 0 || idx >= FARM_PLOT_COUNT) return { ok: false, reason: 'Ô đất không hợp lệ.' };
+  if (idx < 0 || idx >= farm.plots.length) return { ok: false, reason: 'Ô đất không hợp lệ.' };
   if (farm.plots[idx]) return { ok: false, reason: 'Luống này đã được cuốc.' };
   farm.plots[idx] = { tilled: true };
   return { ok: true };
@@ -293,7 +304,7 @@ export function waterPlot(farm, idx, now = Date.now()) {
 export function plantOnPlot(farm, idx, seedId, { slots = [], now = Date.now() } = {}) {
   const seed = FARM_SEEDS[seedId];
   if (!seed || seed.cat === 'tree') return { ok: false, reason: 'Hạt giống không hợp lệ.' };
-  if (idx < 0 || idx >= FARM_PLOT_COUNT) return { ok: false, reason: 'Ô đất không hợp lệ.' };
+  if (idx < 0 || idx >= farm.plots.length) return { ok: false, reason: 'Ô đất không hợp lệ.' };
   if (farm.plots[idx]?.seedId) return { ok: false, reason: 'Ô đất này đang có cây trồng.' };
   if ((farm.seeds[seedId] || 0) < 1) return { ok: false, reason: 'Bạn không còn hạt giống loại này.' };
   const bonus = farmBonusOfPets(slots);
@@ -452,7 +463,8 @@ export const pigIsAdult = (pig) => animalIsAdult('pig', pig);
 function pickFood(farm, type) {
   const A = ANIMALS[type];
   if (A.eat === 'grain') return ['bug', 'corn'].filter((id) => (farm.crops[id] || 0) > 0);
-  return FIELD_SEED_IDS.filter((id) => (farm.crops[id] || 0) > 0).sort((a, b) => (farm.crops[b] || 0) - (farm.crops[a] || 0));
+  const veg = FIELD_SEED_IDS.filter((id) => (farm.crops[id] || 0) > 0).sort((a, b) => (farm.crops[b] || 0) - (farm.crops[a] || 0));
+  return type === 'cow' && farm.crops.hay > 0 ? ['hay', ...veg] : veg;
 }
 const foodCount = (farm, type) => pickFood(farm, type).reduce((s, id) => s + (farm.crops[id] || 0), 0);
 
@@ -541,6 +553,7 @@ export function butcherAnimal(farm, type, idx) {
 // Đổi nông sản lấy con giống (gà con, bê) ở chuồng
 export function buyAnimal(farm, type, now = Date.now()) {
   const A = ANIMALS[type];
+  if (type === 'cow' && farm.ranch.leadingCalf) return { ok: false, reason: 'Hãy đưa bê về chuồng trước.' };
   if (!A || !A.buyCost) return { ok: false, reason: 'Con giống này không đổi được.' };
   const list = listOf(farm, type);
   if (list.length >= A.cap) return { ok: false, reason: `Chuồng ${A.name.toLowerCase()} đã đủ ${A.cap} con.` };
@@ -601,4 +614,65 @@ export function animalTodo(farm, type, today) {
     ready: list.filter((a) => animalIsAdult(type, a) && !a.sick && (type === 'pig' ? a.lastDig : a.lastProduce) !== today).length,
     sick: list.filter((a) => a.sick).length,
   };
+}
+
+export function cutHay(farm, now = Date.now()) {
+  if (farm.ranch.hayAt > now) return { ok: false, reason: 'Cỏ đang mọc lại.' };
+  const qty = Math.min(6, HAY_CAP - (farm.crops.hay || 0));
+  if (qty <= 0) return { ok: false, reason: 'Kho cỏ đã đầy.' };
+  farm.crops.hay = (farm.crops.hay || 0) + qty;
+  farm.ranch.hayAt = now + HAY_REGROW_MS;
+  return { ok: true, qty };
+}
+
+export function lureCalf(farm, today) {
+  const r = farm.ranch;
+  if (r.leadingCalf || r.calfDay === today || r.cows.length >= ANIMALS.cow.cap) return false;
+  if (!(farm.crops.hay > 0)) return false;
+  farm.crops.hay--;
+  r.leadingCalf = true;
+  r.calfDay = today;
+  return true;
+}
+
+export function settleCalf(farm, today) {
+  const r = farm.ranch;
+  if (!r.leadingCalf || r.cows.length >= ANIMALS.cow.cap) return null;
+  const name = COW_NAMES[(r.cows.length + dayNum(today)) % COW_NAMES.length];
+  const calf = normAnimal({ id: 'calf_' + r.calfDay, name }, today);
+  r.leadingCalf = false;
+  r.cows.push(calf);
+  return calf;
+}
+
+export function waterRow(farm, idx, now = Date.now()) {
+  const start = Math.floor(idx / 4) * 4;
+  const changed = [];
+  for (let i = start; i < start + 4; i++) {
+    if (nextPlotStep(farm.plots[i], now) === 'water' && waterPlot(farm, i, now).ok) changed.push(i);
+  }
+  return changed;
+}
+
+// Đơn hàng chợ làng đổi rau lấy hạt, ba chuyến đầu khai hoang thêm từng hàng.
+export function deliverCrops(farm, today) {
+  if (farm.deliveryDay === today) return { ok: false, reason: 'Hôm nay đã giao hàng.' };
+  const pool = pickFood(farm, 'pig');
+  if (foodCount(farm, 'pig') < 3) return { ok: false, reason: 'Cần 3 rau củ để giao hàng.' };
+  let need = 3;
+  for (const id of pool) {
+    const n = Math.min(need, farm.crops[id]);
+    farm.crops[id] -= n;
+    need -= n;
+    if (!need) break;
+  }
+  farm.deliveryDay = today;
+  const seed = FIELD_SEED_IDS[dayNum(today) % FIELD_SEED_IDS.length];
+  farm.seeds[seed] = (farm.seeds[seed] || 0) + 4;
+  const expanded = farm.plots.length < FARM_MAX_PLOTS;
+  if (expanded) {
+    farm.fieldRows++;
+    farm.plots.push(null, null, null, null);
+  }
+  return { ok: true, seed, expanded };
 }

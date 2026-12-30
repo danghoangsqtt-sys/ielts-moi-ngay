@@ -1,4 +1,4 @@
-/* Thế giới Phiêu lưu 3D: kiểu Notion (nền trắng, viền xám mảnh, chữ đen, không chuyển màu, không phát sáng).
+/* Thế giới Phiêu lưu 3D: HUD xanh chàm, giao diện đọc và câu hỏi nền sáng.
    Toàn bộ kiểu nằm dưới .w3d, không đụng giao diện của app. */
 .w3d{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;inset:0;z-index:8;overflow:hidden;background:#f7f6f3;color:#37352f;font:14px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;
   --tx:#37352f;--mut:#787774;--line:rgba(55,53,47,.12);--bg:#ffffff;--hover:#f1f1ef;--blue:#2383e2;--red:#e03e3e;--green:#448361;--orange:#d9730d;
@@ -8,7 +8,26 @@
 .w3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .w3d-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 60%,rgba(20,28,36,.26) 100%)}
 .w3d-touch{position:absolute;inset:0}
-.w3d-glass{background:var(--card);border-radius:8px;box-shadow:var(--sh)}
+.w3d{--w-hud:rgba(18,32,53,.92);--w-edge:#daba796e;--w-dim:#c3d2e3;--w-gold:#ffdf9c}
+.w3d .w3d-glass,.w3d-hint,.w3d-map .zone,.w3d-tag.npc,.w3d .w3d-menu{background:var(--w-hud);border:1px solid var(--w-edge);color:#fff9e8;box-shadow:0 3px 9px #0c142133}
+.w3d .w3d-glass{border-radius:10px}
+.w3d button:focus-visible{outline:3px solid var(--w-gold);outline-offset:2px}
+.w3d .w3d-bars .nm small,.w3d .w3d-map .zone small,.w3d .w3d-menu small{color:var(--w-dim)}
+.w3d .w3d-tag.npc{border-radius:8px}
+.w3d .w3d-tag.npc b,.w3d-money b{color:var(--w-gold)}
+.w3d .w3d-hint,.w3d .w3d-map .zone{background:var(--w-hud);color:#fff9e8}
+.w3d .w3d-map canvas{border-color:#f0cc84}
+.w3d .w3d-bars .bar{background:#465367}
+.w3d .w3d-bars .xp i{background:#61d6ac}
+.w3d .w3d-bars .hp i{background:#fa8677}
+.w3d .w3d-back{height:35px}
+.w3d .w3d-menu button{min-height:44px;flex:1;justify-content:center}
+.w3d .w3d-menu button:active,.w3d .w3d-back:active{background:#334968}
+.w3d .w3d-sk:not(.pk){background:var(--w-hud);color:#fff;border:1px solid var(--w-edge)}
+.w3d .w3d-sk:not(.pk) small{color:#dce7f2;font-size:10.5px}
+.w3d .w3d-sk:not(.pk).sel{background:#26565e;border-color:var(--w-gold);box-shadow:0 0 0 2px #ecc677}
+.w3d .w3d-sk:not(.pk).sel small{color:var(--w-gold)}
+.w3d .w3d-atk:not(.emo){background:#903a2b;border-color:#f0c888;box-shadow:0 4px 8px #0c14215c,inset 0 0 0 3px #632a21}
 .w3d-load{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;color:var(--mut);transition:opacity .4s}
 .w3d-load.done{opacity:0;pointer-events:none}
 .w3d-spin{width:28px;height:28px;border-radius:50%;border:2.5px solid #e9e9e7;border-top-color:var(--tx);animation:w3dspin .8s linear infinite}
@@ -58,7 +77,7 @@
 .w3d-joy.on{opacity:1}
 .w3d-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--sh);transform:translate(-50%,-50%)}
 
-/* Nút kỹ năng (trắng, viền mảnh) + nút đánh (đen kiểu Notion) */
+/* Nút kỹ năng và đòn đánh */
 .w3d-skills{position:absolute;right:10px;bottom:calc(70px + var(--sb));width:186px;height:186px}
 .w3d-atk{position:absolute;right:2px;bottom:2px;width:92px;height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1;color:#fff;background:radial-gradient(circle at 35% 28%,#ffb067 0%,#f0592b 45%,#b3171c 100%);box-shadow:0 6px 16px rgba(120,20,10,.4),inset 0 -6px 12px rgba(80,0,0,.35),inset 0 5px 10px rgba(255,230,180,.55);transition:transform .08s,opacity .2s,filter .2s;-webkit-tap-highlight-color:transparent}
 .w3d-atk::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,170,90,.75);animation:w3dAtkPulse 1.6s ease-out infinite;pointer-events:none}
@@ -83,7 +102,7 @@
 /* v1.37: 4 nút xếp đều trên cung tròn bán kính 100px quanh nút ĐÁNH, cách nhau ~10px (trước đây Viết và Nói đè lên nhau) */
 .w3d-sk.s1{right:117px;bottom:4px}.w3d-sk.s2{right:106px;bottom:65px}.w3d-sk.s3{right:62px;bottom:108px}.w3d-sk.s4{right:1px;bottom:116px}
 
-/* Menu dưới giống thanh tab của app */
+/* Thanh hành trang */
 .w3d-menu{position:absolute;left:0;right:0;bottom:0;padding:5px 6px calc(5px + var(--sb));display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e9e9e7}
 .w3d-menu button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:19px;gap:2px;min-width:64px;line-height:1.1;border-radius:6px;padding:3px 0}
 .w3d-menu button:active{background:var(--hover)}
@@ -176,7 +195,7 @@
 .w3d-slot:disabled{opacity:.55}
 .w3d-big{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;font-size:32px;flex:none}
 .w3d-item.gear .g small{white-space:normal}
-.w3d-tag.npc{background:rgba(255,255,255,.92);color:var(--tx);font-size:10.5px}
+.w3d-tag.npc{background:#202f48eb;color:#fff3cd;font-size:11px}
 .w3d-opts.one{grid-template-columns:1fr}
 .w3d-opts.one button{min-height:44px;text-align:left;padding:8px 12px}
 .w3d-tag.mob.elite b{color:#d9730d}.w3d-tag.mob.boss b{color:#e03e3e}

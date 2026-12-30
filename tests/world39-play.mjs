@@ -88,14 +88,18 @@ try {
     const list = await c.eval(`${D}.sb.nodes.filter((n) => n.kind === '${kind}' && !n.cutAt && !n.gone && n.z < -14 && n.z > -110).map((n) => ({ x: n.x, z: n.z }))`);
     let n = null, lbl = '';
     for (const cand of list.slice(0, 12)) {
-      await c.eval(`(() => { const P = ${D}.P; P.x = ${cand.x} + 1.1; P.z = ${cand.z}; P.vx = P.vz = 0; })()`); await wait(450);
+      await c.eval(`(() => { const P = ${D}.P; P.x = ${cand.x} + 1.1; P.z = ${cand.z}; P.vx = P.vz = 0; })()`);
+      await until(`document.querySelector('#wAtkTx')?.textContent === '${kind === 'tree' ? 'CHẶT' : 'ĐẬP'}'`, 1600, 100);
       lbl = await c.eval(`document.querySelector('#wAtkTx').textContent`);
       if (lbl === (kind === 'tree' ? 'CHẶT' : 'ĐẬP')) { n = { ...cand, mat: kind === 'tree' ? 'wood' : 'stone' }; break; }
     }
     if (!n) { check(false, `Tìm thấy ${kind} để khai thác`, lbl); continue; }
     const before = (await mats())[n.mat] || 0;
-    for (let i = 0; i < 3; i++) { await click('#wAtk'); await wait(450); }
-    await wait(700);
+    for (let i = 0; i < 3; i++) {
+      await until(`!${D}.sb.nodes.some(n => n.busy)`, 4000, 80);
+      await click('#wAtk');
+    }
+    await until(`${D}.rpg().adv.mats.${n.mat} === ${before + 2}`, 4000);
     const after = (await mats())[n.mat] || 0;
     check(after === before + 2, `${kind === 'tree' ? '🪓 Chặt cây' : '⛏️ Đập đá'}: nút hiện "${lbl}", +2 nguyên liệu`, `${before} → ${after}`);
     if (kind === 'tree') await shot('chat-cay');
@@ -175,8 +179,8 @@ try {
   check((await c.eval(`document.querySelector('#wAtkTx').textContent`)) === 'CHƠI', 'Đứng cạnh Bàn đố vui: nút đổi thành CHƠI');
   await click('#wAtk'); await wait(400);
   for (const [k, sel] of [['sokoban', '.w3d-soko'], ['jenga', '.w3d-jenga'], ['crossword', '.w3d-cross'], ['fishing', '.w3d-pond'], ['lego', '.w3d-lego.tray']]) {
-    await click(`[data-toy="${k}"]`); await wait(500);
-    check(await c.eval(`!!document.querySelector('${sel}')`), `Mở trò ${k}`);
+    await click(`[data-toy="${k}"]`);
+    check(await until(`!!document.querySelector('${sel}')`, 5000), `Mở trò ${k}`);
     await shot(`do-vui-${k}`);
     if (k === 'sokoban') { const before = await c.eval(`document.querySelector('.w3d-soko').innerHTML`); for (const d of ['0,-1', '1,0', '0,1', '-1,0']) { await click(`[data-mv="${d}"]`); await wait(80); } check((await c.eval(`document.querySelector('.w3d-soko')?.innerHTML`)) !== before, 'Đẩy đá: bấm mũi tên thì nhân vật di chuyển'); }
     if (k === 'jenga') {

@@ -247,6 +247,64 @@ const SG_PROP = {
   treeA: ['Ash0', 5], treeB: ['Fir0', 6], tAs: ['Ash2', 4.6], tAm: ['Ash3', 5.2], tAl: ['Ash0', 6.2], tBs: ['Larch2', 4.6], tBm: ['Larch0', 5.4], tBl: ['Fir3', 6.8],
 };
 
+// Một lớp màu cho cả sân, thay các hộp đường chồng lên nhau ở khúc cua.
+// Vẽ theo tọa độ thế giới để đường, bóng chân tháp và vị trí chạm luôn khớp.
+function courtTexture(def) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = (navigator.deviceMemory || 4) <= 2 ? 512 : 1024;
+  const g = canvas.getContext('2d');
+  const scale = canvas.width / 24;
+  g.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+  const rgb = n => '#' + n.toString(16).padStart(6, '0');
+  let seed = 91276 + def.id.length;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function wash(x, z, r, color) {
+    const fade = g.createRadialGradient(x, z, 0, x, z, r);
+    fade.addColorStop(0, color);
+    fade.addColorStop(1, color.slice(0, 7) + '00');
+    g.fillStyle = fade;
+    g.fillRect(x - r, z - r, 2 * r, 2 * r);
+  }
+  g.fillStyle = rgb(def.ground);
+  g.fillRect(-12, -12, 24, 24);
+  g.fillStyle = rgb(def.arena);
+  g.beginPath(); g.roundRect(-9.4, -8, 18.8, 16, 2.6); g.fill();
+  for (let i = 0; i < 95; i++) {
+    wash(rnd() * 22 - 11, rnd() * 20 - 10, 0.45 + rnd() * 2.9, i % 2 ? '#25322b3a' : '#fff6b82e');
+  }
+  const road = new Path2D();
+  road.moveTo(...def.waypoints[0]);
+  for (const p of def.waypoints.slice(1)) road.lineTo(...p);
+  g.lineJoin = g.lineCap = 'round';
+  for (const [w, color] of [[2.15, '#39271c24'], [1.93, rgb(def.curb)], [1.68, rgb(def.path)]]) {
+    g.strokeStyle = color; g.lineWidth = w; g.stroke(road);
+  }
+  // Dấu chân và mũi tên nhỏ chỉ hướng quái tiến vào.
+  for (let i = 1; i < def.waypoints.length; i++) {
+    const [x, z] = def.waypoints[i - 1], [xx, zz] = def.waypoints[i];
+    const len = Math.hypot(xx - x, zz - z);
+    g.save(); g.translate(x, z); g.rotate(Math.atan2(zz - z, xx - x));
+    g.fillStyle = rgb(def.stone);
+    for (let d = 0.5; d < len; d += 0.5 + rnd()) {
+      g.beginPath(); g.ellipse(d, (rnd() - 0.5) * 1.1, 0.12 + rnd() * 0.19, 0.12, rnd() - 0.5, 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = '#33271f66'; g.lineWidth = 0.08;
+    for (let d = len / 2; d < len / 2 + 0.45; d += 0.28) {
+      g.beginPath(); g.moveTo(d - 0.2, -0.23); g.lineTo(d, 0); g.lineTo(d - 0.2, 0.23); g.stroke();
+    }
+    g.restore();
+  }
+  for (let i = 0; i < 4600; i++) {
+    g.fillStyle = i % 2 ? '#17271227' : '#fff8e434';
+    g.fillRect(rnd() * 23 - 11.5, rnd() * 22 - 11, 0.025 + rnd() * 0.12, 0.045);
+  }
+  for (const { x, z } of def.slots) wash(x, z, 1.45, '#161c11e0');
+  for (const [x, z] of [def.portalPos, def.citadelPos]) wash(x, z, 2.15, '#241912c8');
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 export function buildTdMap(scene, mapId = 'meadow') {
   const def = getTdMapDef(mapId);
   const root = new THREE.Group();
@@ -288,46 +346,11 @@ export function buildTdMap(scene, mapId = 'meadow') {
   meadow.receiveShadow = true;
   root.add(meadow);
 
-  const arenaGrass = new THREE.Mesh(
-    new THREE.BoxGeometry(18.6, 0.24, 15.6),
-    new THREE.MeshLambertMaterial({ color: def.arena }),
-  );
-  arenaGrass.position.y = -0.12;
-  arenaGrass.receiveShadow = true;
-  root.add(arenaGrass);
-
-  // 2. Đường lát đá + viền + phiến đá rải
-  const pathMat = new THREE.MeshLambertMaterial({ color: def.path });
-  const curbMat = new THREE.MeshLambertMaterial({ color: def.curb });
-  const stoneMat = new THREE.MeshLambertMaterial({ color: def.stone });
-  for (const s of segs) {
-    const mid = new THREE.Vector3().addVectors(s.a, s.b).multiplyScalar(0.5);
-    const horiz = Math.abs(s.b.x - s.a.x) > Math.abs(s.b.z - s.a.z);
-    const w = horiz ? s.len + 1.55 : 1.55;
-    const d = horiz ? 1.55 : s.len + 1.55;
-
-    const curb = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.04, d + 0.22), curbMat);
-    curb.position.set(mid.x, 0.02, mid.z);
-    curb.receiveShadow = true;
-    root.add(curb);
-
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.07, d), pathMat);
-    slab.position.set(mid.x, 0.04, mid.z);
-    slab.receiveShadow = true;
-    root.add(slab);
-
-    const steps = Math.max(2, Math.floor(s.len / 1.35));
-    for (let k = 1; k < steps; k++) {
-      const t = k / steps;
-      const px = THREE.MathUtils.lerp(s.a.x, s.b.x, t) + ((k % 2 ? 1 : -1) * 0.24);
-      const pz = THREE.MathUtils.lerp(s.a.z, s.b.z, t) + ((k % 2 ? -1 : 1) * 0.18);
-      const tile = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.03, 0.42), stoneMat);
-      tile.position.set(px, 0.08, pz);
-      tile.rotation.y = (k * 0.35) % 0.6;
-      tile.receiveShadow = true;
-      root.add(tile);
-    }
-  }
+  const turf = courtTexture(def);
+  const court = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshLambertMaterial({ map: turf }));
+  court.rotation.x = -Math.PI / 2;
+  court.receiveShadow = true;
+  root.add(court);
 
   // 3. Tinh thể bay trên Cổng Thành & màng phát sáng Cổng Quái
   const [cx, cz, cry] = def.citadelPos;
@@ -431,11 +454,11 @@ export function buildTdMap(scene, mapId = 'meadow') {
         const t = d / sg.len;
         const x0 = sg.a.x + (sg.b.x - sg.a.x) * t, z0 = sg.a.z + (sg.b.z - sg.a.z) * t;
         const nx = -(sg.b.z - sg.a.z) / sg.len, nz = (sg.b.x - sg.a.x) / sg.len;
-        const side = acc % 2 ? 1 : -1;
+        const side = acc % 4 === 1 ? 1 : -1;
         const x = x0 + nx * 1.05 * side, z = z0 + nz * 1.05 * side;
         if (def.slots.some((sl) => Math.hypot(sl.x - x, sl.z - z) < 1.2)) continue;
         if (acc % 2 === 0) continue; // thưa đèn
-        items.push({ name: sg.start < 5 ? 'EmberLamp' : 'TideLamp', x, y: 0, z, h: 1.7, ry: Math.atan2(nx, nz) });
+        items.push({ name: sg.start < 5 ? 'EmberLamp' : 'TideLamp', x, y: 0, z, h: 1.25, ry: Math.atan2(nx, nz) });
       }
     }
     const nat = items.filter((it) => SG_N[it.name]), city = items.filter((it) => SG_C?.[it.name]);
@@ -499,6 +522,7 @@ export function buildTdMap(scene, mapId = 'meadow') {
     totalLen,
     samplePath,
     ready: decoratePromise,
+    dispose() { turf.dispose(); court.geometry.dispose(); court.material.dispose(); },
     showRange(x, z, radius) {
       rangeRing.position.set(x, 0.22, z);
       rangeRing.scale.setScalar(Math.max(1, radius));

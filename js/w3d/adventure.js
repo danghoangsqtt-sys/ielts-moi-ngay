@@ -81,7 +81,10 @@ export function makeAdventure(ctx) {
   // hoa trong vườn cho có không khí "bí mật"
   const petal = ['#ff9ec4', '#ffe066', '#c9a3ff', '#ffffff'];
   for (let i = 0; i < 14; i++) { const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 0), lam(petal[i % 4])); f.position.set(GARDEN.x0 + 0.4 + ((i * 7) % 11) / 11 * (GARDEN.x1 - GARDEN.x0 - 0.8), 0.28, GARDEN.z0 + 0.3 + ((i * 5) % 9) / 9 * (GARDEN.z1 - GARDEN.z0 - 0.6)); scene.add(f); }
-  const stream = col.boxes.find((b) => b.minX === -40 && b.minZ < -42);
+  // Tìm đúng đoạn nước chắn lối cầu ván, kể cả khi chiều rộng bản đồ thay đổi.
+  const crossingZ = (CROSS.z0 + CROSS.z1) / 2;
+  const stream = col.boxes.find(b => b.minX < CROSS.x && b.maxX > CROSS.x
+    && b.minZ >= CROSS.z0 && b.maxZ <= CROSS.z1 && b.minZ < crossingZ && b.maxZ > crossingZ);
   const streamSplit = [{ ...stream, maxX: CROSS.x - 1.0 }, { ...stream, minX: CROSS.x + 1.0 }];
   const bridge = new THREE.Group(); bridge.visible = false; scene.add(bridge);
   const plank = lam('#a8784a'), ropeM = lam('#d8c08a');

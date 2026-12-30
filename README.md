@@ -19,7 +19,12 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (3.33.0) · Nhiệm vụ theo tiến độ
+## Bản hiện tại (3.34.0) · Thế giới game
+- Chọn linh thú Hôm nay để luyện cùng trong Phiêu lưu và Thủ thành. Trận đủ điều kiện có dòng EXP riêng cho thú. Thảo nguyên hiển thị cấp và EXP thực nhận, báo khi cần chăm thú.
+- Bản đồ cho xem trước đối thủ và Band ở ba bãi săn. Kỹ năng Solo có hồi chiêu, trạng thái và hiệu ứng theo hệ.
+- Chạm luống để cuốc, gieo và tưới. Giao 3 rau củ mỗi ngày để nhận hạt và mở thêm 4 luống trong ba lần đầu. Đến Đồi cỏ, cắt cỏ, dụ bê tại Bãi bê rồi về Chuồng bò để nuôi và lấy sữa.
+- Chỉnh cảnh vật và giao diện ba game, sửa va chạm khi qua cầu ván.
+
 - **Nhiệm vụ ngày và tuần** luân phiên theo lịch sử và kỹ năng trọng tâm. Thẻ Nghe, Đọc và Nói ghi rõ bài được gợi ý. Part 2 cần 60 giây, Part 1 và 3 cần 30 giây. Kế hoạch tuần nhập riêng vẫn được ưu tiên.
 - **😊 Nhân vật 3D Starglade có đầy đủ mắt, lông mày, miệng & biểu cảm (v3.32.1 · `ielts-v215`):** Khôi phục shader khuôn mặt 2 lớp chuẩn `starglade-astra` (`js/sg/pilot-face.js`, `js/sg/pilots.js`), tự động chớp mắt, biểu cảm chiến đấu và nhép miệng 4 mức đồng bộ giọng đọc TTS trong Phòng Luyện Nói 3D.
 - **🌸 Phòng Luyện Nói Live2D + 3D & Chẩn đoán Phát âm sai (v3.31.0–3.32.0 · Phase 46):** Tích hợp 3 gia sư Live2D (`Haru`, `Hiyori`, `Shizuku` lip-sync thật, vendor SDK cục bộ) + 4 nhân vật 3D fallback offline, micro kép ghi âm + chuyển chữ song song, bộ soi 6 nhóm lỗi phát âm người Việt nối Khẩu hình 3D.

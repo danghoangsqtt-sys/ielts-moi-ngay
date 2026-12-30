@@ -225,14 +225,22 @@ export function applyTimeDecay(state, now = Date.now()) {
   return changed;
 }
 
+export function activeCompanion(st) {
+  return st.slots[st.activeIdx] || st.slots.find(Boolean) || null;
+}
+
 export async function getPetState() {
-  let st = await getMeta('spiritPets', null);
-  if (!st || !Array.isArray(st.slots)) {
-    st = DEFAULT_STATE();
-    await setMeta('spiritPets', st);
-  }
-  if (applyTimeDecay(st)) await setMeta('spiritPets', st);
-  return st;
+  const st = await getMeta('spiritPets', null);
+  if (Array.isArray(st?.slots) && st.slots.every(p => !p || p.uid)
+      && st.lastTickAt && Date.now() - st.lastTickAt < 0.05 * HOUR) return st;
+  // Đọc lại trong giao dịch ghi để không ghi đè EXP vừa nhận từ tab khác.
+  return updateMeta('spiritPets', raw => {
+    const current = Array.isArray(raw?.slots) ? raw : DEFAULT_STATE();
+    current.lastTickAt ||= Date.now();
+    for (const pet of current.slots) if (pet && !pet.uid) pet.uid = createPetInstance(pet.speciesId).uid;
+    applyTimeDecay(current);
+    return current;
+  });
 }
 
 export async function getPetBag() {
@@ -326,7 +334,7 @@ function applyPetExp(pet, amount) {
   const neglected = pet.hunger <= 15 || pet.thirst <= 15 || pet.clean <= 15;
   if (neglected) return { leveledUp: false, evolved: false, paused: true, oldLv, newLv: oldLv };
   const happyBoost = pet.hunger >= 70 && pet.thirst >= 70 && pet.clean >= 70 && aff >= 70;
-  const gain = Math.round(amount * (happyBoost ? 1.2 : 1));
+  let gain = Math.round(amount * (happyBoost ? 1.2 : 1));
   pet.exp += gain;
   while (pet.lv < PET_MAX_LEVEL) {
     const need = petExpNeed(pet.lv);
@@ -334,7 +342,7 @@ function applyPetExp(pet, amount) {
     pet.exp -= need;
     pet.lv += 1;
   }
-  if (pet.lv >= PET_MAX_LEVEL) pet.exp = 0;
+  if (pet.lv >= PET_MAX_LEVEL) { gain = Math.max(0, gain - pet.exp); pet.exp = 0; }
   const newStage = petStageOf(pet.lv).key;
   return {
     gain,
@@ -441,17 +449,44 @@ export async function interactPet(action = 'pet', slotIdx = null) {
 }
 
 // Cộng Pet EXP thụ động khi người học hoàn thành thẻ SRS / bài học / game
-export async function awardActivePetExp(amount = 8) {
-  if (amount <= 0) return null;
+// Chốt đúng thú đã tham gia. Đổi ô trong lúc đánh không chuyển thưởng sang thú mới.
+export function applyCompanionReward(st, amount, target) {
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+  const pet = target === undefined ? activeCompanion(st)
+    : st.slots.find(p => p && target?.uid && p.uid === target.uid);
+  if (!pet) return null;
+  const before = { lv: pet.lv, exp: pet.exp };
+  const info = petDisplayInfo(pet);
+  const care = [pet.hunger <= 15 && 'cho ăn', pet.thirst <= 15 && 'cho uống', pet.clean <= 15 && 'tắm'].filter(Boolean);
+  const reason = pet.dead ? 'cần hồi phục' : pet.lv >= PET_MAX_LEVEL ? 'đã đạt cấp tối đa'
+    : care.length ? 'cần ' + care.join(', ') : '';
+  const result = reason ? { gain: 0, paused: true, reason, oldLv: pet.lv, newLv: pet.lv } : applyPetExp(pet, amount);
+  return { ...result, name: info.name, before, pet: { ...pet }, need: petExpNeed(pet.lv) };
+}
+
+export async function awardActivePetExp(amount = 8, { pet } = {}) {
+  if (!Number.isFinite(amount) || amount <= 0) return null;
   let out = null;
-  await updateMeta('spiritPets', (raw) => {
-    const st = raw && Array.isArray(raw.slots) ? raw : DEFAULT_STATE();
-    const pet = st.slots[st.activeIdx] || st.slots.find(Boolean);
-    if (!pet) return st;
-    out = applyPetExp(pet, amount);
+  await updateMeta('spiritPets', raw => {
+    const st = Array.isArray(raw?.slots) ? raw : DEFAULT_STATE();
+    applyTimeDecay(st);
+    out = applyCompanionReward(st, amount, pet);
     return st;
-  }, DEFAULT_STATE());
+  });
   return out;
+}
+
+export function petRewardText(result) {
+  if (!result) return 'Chưa có thú đồng hành · chọn thú ở Hôm nay';
+  const { name, gain, before, pet, need, reason } = result;
+  if (reason) return name + ' · 0 EXP · ' + reason;
+  const progress = pet.lv === PET_MAX_LEVEL ? 'Lv.' + pet.lv + ' tối đa' : 'Lv.' + pet.lv + ' (' + pet.exp + '/' + need + ')';
+  return name + ' +' + gain + ' EXP · Lv.' + before.lv + ' (' + before.exp + ') → ' + progress;
+}
+
+export function trainingExp(correct, multiplier = 1) {
+  if (!Number.isInteger(correct) || correct < 1 || !(multiplier > 0)) return 0;
+  return Math.round(Math.min(36, 6 + 3 * correct) * Math.min(1, multiplier));
 }
 
 // Mở trứng bí ẩn NGẪU NHIÊN 100% (preferUnique=true cho Trứng Hoàng Kim, false cho Trứng thường)

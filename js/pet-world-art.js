@@ -29,13 +29,57 @@ export const ORCHARD_SPOTS = Object.freeze([
 ]);
 export const COOP = Object.freeze({ x: -21, z: 0.3, hw: 2.4, hd: 1.8 });
 export const PASTURE = Object.freeze({ x: -30, z: 11.2, hw: 4.4, hd: 2.3 });
+export const NORTH_FIELD = Object.freeze({ x: 31, z: -13 });
+export const HAY_FIELD = Object.freeze({ x: -19.5, z: -10.8 });
+export const CALF_FIELD = Object.freeze({ x: -19.5, z: -15.6 });
 export function farmPlotPos(i) {
   const c = i % FARM_FIELD.cols;
-  const r = Math.floor(i / FARM_FIELD.cols);
+  const size = FARM_FIELD.cols * FARM_FIELD.rows;
+  const r = Math.floor((i % size) / FARM_FIELD.cols);
+  const field = i < size ? FARM_FIELD : NORTH_FIELD;
   return {
-    x: FARM_FIELD.x + (c - (FARM_FIELD.cols - 1) / 2) * FARM_FIELD.gap,
-    z: FARM_FIELD.z + (r - (FARM_FIELD.rows - 1) / 2) * FARM_FIELD.gap,
+    x: field.x + (c - (FARM_FIELD.cols - 1) / 2) * FARM_FIELD.gap,
+    z: field.z + (r - (FARM_FIELD.rows - 1) / 2) * FARM_FIELD.gap,
   };
+}
+
+// Chuồng thoáng hướng Nam, mái ngói hai dốc, máng gỗ và cỏ khô ở rìa Tây.
+export function buildDairy(scene) {
+  const hut = new THREE.Group();
+  hut.position.set(PASTURE.x - 2.3, 0, PASTURE.z - 1.1);
+  const wood = new THREE.MeshLambertMaterial({ color: 0x824329 });
+  const trim = new THREE.MeshLambertMaterial({ color: 0xfde6ad });
+  const tile = new THREE.MeshLambertMaterial({ color: 0xbd4129 });
+  const hay = new THREE.MeshLambertMaterial({ color: 0xe4b54f });
+  const box = (x, y, z, w, h, d, mat, tilt = 0) => {
+    const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    o.position.set(x, y, z);
+    o.rotation.z = tilt;
+    o.castShadow = true;
+    hut.add(o);
+  };
+  for (const side of [-1, 1]) {
+    for (const z of [-0.87, 0.87]) box(side * 1.5, 1.05, z, 0.15, 2.1, 0.15, trim);
+    box(side * 0.86, 2.34, 0, 2, 0.18, 2.45, tile, -side * 0.43);
+    box(side * 0.78, 2.28, 1.21, 1.75, 0.12, 0.12, trim, -side * 0.43);
+  }
+  box(0, 1.85, 0.93, 3.15, 0.18, 0.18, trim);
+  box(0, 0.9, -0.92, 3, 1.8, 0.15, wood);
+  box(-0.55, 0.3, 1.42, 1.9, 0.56, 0.7, wood);
+  box(-0.55, 0.59, 1.42, 1.72, 0.13, 0.56, hay);
+  scene.add(hut);
+  const blades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.17, 1, 4), new THREE.MeshLambertMaterial({ color: 0xa8cb46 }), 70);
+  const p = new THREE.Object3D();
+  for (let i = 0; i < blades.count; i++) {
+    p.scale.y = 0.48 + 0.33 * Math.sin(i * 7.3);
+    p.position.set((i % 10 - 4.5) * 0.34, p.scale.y / 2, (Math.floor(i / 10) - 3) * 0.32);
+    p.rotation.z = Math.sin(i * 12.46) * 0.35;
+    p.updateMatrix();
+    blades.setMatrixAt(i, p.matrix);
+  }
+  blades.position.set(HAY_FIELD.x, 0, HAY_FIELD.z);
+  scene.add(blades);
+  return blades;
 }
 // v1.88.0: toán địa hình (vùng phẳng, bậc thang) tách ra pet-world-terrain.js — thuần JS, kiểm thử được trên Node
 export { meadowHeight, terraceLevel, TERRACE_H } from './pet-world-terrain.js';
@@ -503,11 +547,11 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     // --- ĐỒI NÚI & ĐÁ LOW-POLY BAO QUANH THUNG LŨNG (PHONG CÁCH NINTENDO 3D / UNITY) ---
     for (const [hx, hz, key, ry, sc] of [
       [-18.5, -22.5, 'mtnA', 0.2, 3.6], [0, -24.5, 'mtnB', 0.0, 4.1], [18.5, -22.5, 'mtnC', -0.3, 3.6],
-      [-21.5, -10.0, 'hillsA', 1.4, 3.4], [-47, 2.0, 'hillsB', 1.6, 4.2],
+      [-40.5, -10.0, 'hillsA', 1.4, 3.4], [-47, 2.0, 'hillsB', 1.6, 4.2],
       [21.5, -10.0, 'hillsC', -1.4, 3.4], [47, 2.0, 'hillsA', -1.6, 4.2],
       [-38, -24, 'mtnC', 0.4, 3.8], [38, -24, 'mtnA', -0.2, 3.8],
       [-12.0, -21.8, 'hillsB', 0.1, 2.9], [12.0, -21.8, 'hillsC', -0.1, 2.9],
-      [-16.8, -9.4, 'rockA', 0.5, 2.8], [16.8, -9.8, 'rockB', -0.4, 2.8],
+      [-16.4, -5.5, 'rockA', 0.5, 1.5], [16.8, -9.8, 'rockB', -0.4, 2.8],
       [-6.6, -18.5, 'rockC', 0.9, 2.6], [6.8, -18.5, 'rockD', -0.8, 2.6],
       [-15.2, 7.6, 'rockE', 0.2, 2.3],
     ]) {
@@ -544,7 +588,7 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       [9.4, -18.2, 'treeB', 3.1], [-3.8, -10.8, 'tAs', 2.4], [4.2, -11.2, 'tBs', 2.4],
       [-15.4, -18.6, 'stump', 2.6],
       // Hàng cây ven đường sang 2 vùng mới
-      [-22.0, -6.6, 'tAs', 2.6], [-36.5, -5.6, 'treeB', 3.0], [-38.0, 9.6, 'tBm', 2.8],
+      [-24.5, -5.7, 'tAs', 2.3], [-36.5, -5.6, 'treeB', 3.0], [-38.0, 9.6, 'tBm', 2.8],
       [38.6, -9.6, 'treeA', 3.0],
     ];
     // v3.6.0: cây Starglade (Ash, Fir, Larch, Rowan) thay cây KayKit; thiếu gói thì dùng lại KayKit

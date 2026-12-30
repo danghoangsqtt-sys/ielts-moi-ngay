@@ -1,10 +1,10 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Nhiệm vụ theo tiến độ · v3.33.0
-- **Current Phase**: Phase 47 (`v3.33.0` · `ielts-v216` · cục bộ)
-- **Current Task**: Hoàn tất ENH-20 và BUG-18. Xem [kiểm chứng](phases/phase-47-quests/SUMMARY.md).
-- **Last Activity**: 2026-12-30 · 31/31 bộ logic, 11/11 kiểm tra khói.
+- **Milestone**: Thế giới game · v3.34.0
+- **Current Phase**: Phase 48 (`v3.34.0` · `ielts-v217` · cục bộ)
+- **Current Task**: Hoàn tất BUG-19 và ENH-21–26. Xem [kiểm chứng](phases/phase-48-games/SUMMARY.md).
+- **Last Activity**: 2026-12-30 · 34/34 bộ logic, thử game trên Chromium.
 - **Main**: origin/main cục bộ ở 09ea72b (v3.32.1).
 
 ## Progress Overview
@@ -58,12 +58,13 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.33.0 (service worker ielts-v216; APP_VERSION trong js/balance.js; package.json 3.33.0)
+3.34.0 (service worker ielts-v217, APP_VERSION trong js/balance.js, package.json 3.34.0)
 ```
 
 ### Version History
 | Version | Date | Milestone | Notes |
 |---------|------|-----------|-------|
+| 3.34.0 | 2026-12-30 | Phase 48 | BUG-19, ENH-21–26 |
 | 3.33.0 | 2026-12-30 | Phase 47 | ENH-20, BUG-18 |
 | 1.0–1.3 | 12/2026 | Phase 0 | Xem docs/PLAN.md mục "Đã xong" |
 | 2.2.0–3.0.0 | 2026-12-15 | Phase 28A–29H | Matching từ gốc, 📖 Đọc từ gốc 8 chặng |

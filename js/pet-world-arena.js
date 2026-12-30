@@ -70,7 +70,7 @@ function loadEnemyTex(src, filter, done) {
   img.src = src;
 }
 
-export function createArena(scene) {
+export function createArena(scene, quality = 'high') {
   const GLOW = glowTex();
   const RING = ringTex(true);
   const BASE = ringTex(false);
@@ -80,7 +80,8 @@ export function createArena(scene) {
   scene.add(root);
   const V = new THREE.Vector3();
   // v3.11.0: lớp hiệu ứng Starglade cho chiêu Linh Thú (phù văn, gai băng, sét gấp khúc, nổ lửa, cột sáng)
-  const sg = makeVfx(scene, { max: 600 });
+  const reduced = quality === 'low' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const sg = makeVfx(scene, { max: reduced ? 180 : 600, quality: reduced ? 'low' : quality });
   sg.resize(innerHeight);
   const SG_EL = { fire: 'fire', water: 'water', wood: 'grass', thunder: 'thunder', light: 'light' };
 
@@ -182,7 +183,7 @@ export function createArena(scene) {
     if (side === 'me') st.anim?.play('Hit', { once: true, then: 'Idle' });
     else st.foeModel?.play('Hit');
     st.hit[side] = 0.38;
-    st.shake = side === 'me' ? 0.3 : 0.18;
+    st.shake = reduced ? 0 : side === 'me' ? 0.3 : 0.18;
   }
 
   return {
@@ -228,7 +229,7 @@ export function createArena(scene) {
       return { P: st.P.clone(), H: st.H.clone(), E: st.E.clone() };
     },
     // 1 lượt đánh: lao tới, bắn đạn phép theo hệ, trúng thì nổ & rung
-    attack(actor, elem) {
+    attack(actor, elem, effect) {
       if (!st.active) return;
       const from = actor === 'player' ? 'me' : 'foe';
       const to = from === 'me' ? 'foe' : 'me';
@@ -237,18 +238,43 @@ export function createArena(scene) {
       if (from === 'me') st.anim?.play('Attack', { once: true, then: 'Idle' });
       else st.foeModel?.play('Attack');
       const A = chest(from, new THREE.Vector3());
-      sg.ring({ x: at(from).x, y: 0, z: at(from).z }, { elem: SG_EL[elem] || 'light', radius: 1.1, life: 0.45 });
       const B = chest(to, new THREE.Vector3());
+      const e = SG_EL[elem] || 'light';
+      const origin = { x: A.x, y: 0, z: A.z };
+      const target = { x: B.x, y: 0, z: B.z };
+      const heavy = ['crit', 'stun', 'light'].includes(effect);
+      const direct = ['pierce', 'fastcrit'].includes(effect);
+      const protect = ['guard', 'shield'].includes(effect);
+      sg.ring(origin, { elem: e, radius: heavy ? 1.65 : 1.1, life: 0.45, rune: !!effect });
+      if (effect === 'heal') sg.rise(origin, { elem: 'grass', count: 18, radius: 0.65, life: 0.85 });
+      if (protect) sg.pillar(origin, { elem: e, radius: 1, height: 2.5, life: 0.65 });
+      if (heavy) sg.sigil(target, { elem: e, radius: 1.5, life: 0.72 });
       const h = heads[hi++ % heads.length];
-      h.material.color.set(color); h.material.opacity = 1; h.scale.setScalar(0.75);
-      let tr = 0;
-      setTimeout(() => {
-        if (!st.active) return;
-        anim(h, 0.3, (k, dt) => {
-          h.position.lerpVectors(A, B, k); h.position.y += Math.sin(k * Math.PI) * 1.0;
-          if ((tr += dt) > 0.025) { tr = 0; particle(h.position, V.set(0, 0.3, 0), color, { life: 0.28, size: 0.4, grav: 0, drag: 0 }); sg.spark(h.position, { elem: SG_EL[elem] || 'light', size: 0.35 }); }
-        }, () => impact(to, elem));
-      }, 110);
+      h.material.color.set(color); h.material.opacity = 1;
+      // Gắn cả pha tụ lực vào vòng lặp để end() hủy được ngay khi rút lui.
+      anim(h, 0.11, k => {
+        h.position.copy(A); h.scale.setScalar(0.14 + 0.65 * k);
+      }, () => {
+        let tr = 0;
+        if (direct) sg.beam(A, B, { elem: e, width: 0.15, life: 0.25 });
+        if (heavy) A.set(B.x + 0.35, B.y + 4, B.z);
+        anim(h, direct ? 0.15 : 0.3, (k, dt) => {
+          h.position.lerpVectors(A, B, k);
+          const arc = Math.sin(k * Math.PI);
+          if (!direct && !heavy) h.position.y += arc * (effect === 'burn' ? 1.9 : effect === 'slow' ? -0.35 : 0.85);
+          if (effect === 'slow') h.position.x += arc * Math.sin(k * Math.PI * 4) * 0.7;
+          if ((tr += dt) > (reduced ? 0.07 : 0.025)) {
+            tr = 0;
+            particle(h.position, V.set(0, 0.3, 0), color, { life: 0.28, size: 0.4, grav: 0, drag: 0 });
+            sg.spark(h.position, { elem: e, size: 0.35 });
+          }
+        }, () => {
+          if (effect === 'burn') sg.rise(target, { elem: 'fire', count: 20, radius: 0.8, life: 0.7 });
+          if (effect === 'slow') sg.spikes(target, { elem: 'grass', radius: 1.2, height: 2, count: 7, life: 0.65 });
+          if (heavy) sg.beam(A, B, { elem: e, width: 0.24, life: 0.28, zig: 0.45 });
+          impact(to, elem);
+        });
+      });
     },
     // Bên thua ngã xuống (đối thủ mờ dần, Linh Thú mình nghiêng)
     faint(side) { st.faint[side === 'player' ? 'me' : 'foe'] = 0.001; },
@@ -256,6 +282,7 @@ export function createArena(scene) {
       st.active = false;
       root.visible = false;
       for (const q of parts) { q.t = q.life; q.s.visible = false; }
+      for (const fx of live) fx.o.visible = false;
       live.length = 0;
       sg.clear(); st.anim = null;
       if (st.foeModel) { foe.remove(st.foeModel.obj); st.foeModel = null; }

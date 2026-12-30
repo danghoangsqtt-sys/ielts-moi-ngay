@@ -164,6 +164,7 @@ export async function mountTd3d(el, ctx) {
 
   const wrap = document.createElement('div');
   wrap.className = 'td-wrap';
+  wrap.dataset.biome = mapDef.id;
   wrap.innerHTML = `
     <div class="td-stage" id="td-stage">
       <div class="td-hud">
@@ -848,8 +849,8 @@ export async function mountTd3d(el, ctx) {
     panelEl.innerHTML = `
       <div class="td-qhead">
         <span class="td-qbadge">${esc(q.badge)}</span>
-        <div style="display:flex;gap:5px">
-          ${q.speakText ? '<button class="td-btn-sm" id="td-say">🔊</button>' : ''}
+        <div class="td-tools">
+          ${q.speakText ? '<button class="td-btn-sm" id="td-say" aria-label="Nghe lại từ">🔊</button>' : ''}
           <button class="td-btn-sm" id="td-quick-slot">🏗️ Xây</button>
           <button class="td-btn-sm" id="td-open-up">⬆️ Nâng</button>
           <button class="td-btn-sm" id="td-open-traps">💣 Bẫy</button>
@@ -1078,10 +1079,13 @@ export async function mountTd3d(el, ctx) {
     const w = stageEl.clientWidth || 390;
     const h = stageEl.clientHeight || 360;
     camera.aspect = w / Math.max(1, h);
+    // Giữ cả cổng và các ô ngoài rìa trên màn dọc, tránh kéo camera quá xa ở màn rộng.
+    camera.fov = Math.max(40, THREE.MathUtils.radToDeg(2 * Math.atan(0.46 / camera.aspect)));
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     vfx.resize(h);
   };
+  onResize();
   window.addEventListener('resize', onResize);
 
   speedBtn.onclick = () => { st.speed = st.speed === 1 ? 2 : 1; updateHud(); };
@@ -1438,6 +1442,7 @@ export async function mountTd3d(el, ctx) {
   }
 
   activeCleanup = () => {
+    map.dispose();
     vfx.dispose();
     legion.dispose();
     cancelAnimationFrame(rafId);

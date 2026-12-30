@@ -3,7 +3,7 @@
 // câu hỏi IELTS chung đếm ngược theo dạng câu, Đấu Máy AI offline + Phòng 4 số & QR WebRTC P2P!
 
 import { PET_ELEMENTS, PET_HABITATS } from './pet-data.js';
-import { getPetState, petDisplayInfo, awardActivePetExp } from './pet-engine.js';
+import { getPetState, petDisplayInfo, awardActivePetExp, petRewardText } from './pet-engine.js';
 import {
   PVP_TYPE_LABEL, makeFighter, makeAiFighter, resolveBattleTurn,
   buildPvpDeck, simulateAiAnswer, claimPvpMatchReward,
@@ -411,7 +411,8 @@ export async function openPetPvpArena(ctx) {
       f2El.classList.toggle('win-hop', !won);
 
       const rw = await claimPvpMatchReward(won);
-      if (!rw.capped && rw.petExp) await awardActivePetExp(rw.petExp);
+      const petReward = rw.capped ? null : await awardActivePetExp(rw.petExp, { pet });
+      if (petReward?.pet) Object.assign(pet, petReward.pet);
       const lootHtml = rw.items?.length
         ? rw.items.map((it) => `<span class="pvp-loot-pill">${it.em} ${esc(it.name)} x${it.qty}</span>`).join('')
         : '';
@@ -424,7 +425,7 @@ export async function openPetPvpArena(ctx) {
           ${rw.capped
             ? 'Đã nhận đủ 5 trận thưởng hôm nay (vẫn có thể đấu giao hữu thoải mái!)'
             : `<div style="font-weight:700;margin-bottom:5px">🎁 Phần thưởng chăm Linh Thú (còn ${rw.left} lượt hôm nay):</div>
-               <div class="pvp-loot-row">${lootHtml}<span class="pvp-loot-pill exp">⭐ +${rw.petExp} Pet EXP</span></div>`}
+               <div class="pvp-loot-row">${lootHtml}<span class="pvp-loot-pill exp">⭐ ${esc(petRewardText(petReward))}</span></div>`}
         </div>
         ${missed.length ? `<div class="pvp-missed"><div class="small" style="font-weight:700;margin-bottom:4px">📝 Câu sai để ôn lại:</div>${missed.slice(0, 4).map((m) => `<div class="small">• ${esc(m.q)} → <b>${esc(m.opts[m.ans])}</b></div>`).join('')}</div>` : ''}
         <div class="row" style="gap:8px;justify-content:center;margin-top:12px">

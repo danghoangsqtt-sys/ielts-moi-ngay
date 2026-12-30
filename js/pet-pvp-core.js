@@ -111,6 +111,54 @@ export function elemMultiplier(atkElem, defElem) {
   return 1.0;
 }
 
+// Solo và PvP dùng chung hồi chiêu, trạng thái và các hệ số kỹ năng.
+export function chooseSkill(attacker, idx = 0) {
+  // Nếu skill đang hồi chiêu -> fallback về Skill 0 (cơ bản)
+  let useIdx = idx;
+  if (!attacker.skills?.[useIdx] || (attacker.cooldowns?.[useIdx] || 0) > 0) useIdx = 0;
+  const sk = attacker.skills?.[useIdx] || attacker.skills?.[0] || EGG_BASIC_SKILL;
+  if (attacker.cooldowns && SKILL_COOLDOWNS[useIdx] > 0) {
+    attacker.cooldowns[useIdx] = SKILL_COOLDOWNS[useIdx] + 1; // +1 vì cuối lượt sẽ giảm 1
+  }
+  return sk;
+}
+
+export function applySkillHit(attacker, defender, sk, dmg, elapsedMs) {
+  let crit = false;
+  if (sk.effect === 'fastcrit' && elapsedMs <= 4000) { dmg *= 1.45; crit = true; }
+  else if (sk.effect === 'crit' && elapsedMs <= 5000) { dmg *= 1.3; crit = true; }
+  if (defender.shieldOn && sk.effect !== 'pierce') {
+    dmg *= 0.65;
+    defender.shieldOn = false;
+  }
+  const finalDmg = Math.max(4, Math.round(dmg));
+  defender.hp = Math.max(0, defender.hp - finalDmg);
+
+  let extra = '';
+  if (sk.effect === 'burn') { defender.burnTurns = 2; extra = ' · 🔥 Thiêu đốt!'; }
+  if (sk.effect === 'shield') { attacker.shieldOn = true; extra = ' · 🛡️ Khiên sóng!'; }
+  if (sk.effect === 'guard') { attacker.guardOn = true; extra = ' · 🛡️ Hào quang bảo hộ!'; }
+  if (sk.effect === 'heal') {
+    const h = Math.min(attacker.maxHp - attacker.hp, Math.round(attacker.maxHp * 0.15));
+    attacker.hp = Math.min(attacker.maxHp, attacker.hp + h);
+    extra = ` · 💚 Hồi +${h} HP!`;
+  }
+  if (sk.effect === 'slow') { defender.slowPenaltySec = 2; extra = ' · 🌿 Trói chân (-2s)!'; }
+
+  return { dmg: finalDmg, crit, extra };
+}
+
+export function tickSkillState(f) {
+  if (f.cooldowns) f.cooldowns = f.cooldowns.map((cd) => Math.max(0, cd - 1));
+  if (f.hp > 0 && f.burnTurns > 0) {
+    const bDmg = Math.max(3, Math.round(f.maxHp * 0.06));
+    f.hp = Math.max(0, f.hp - bDmg);
+    f.burnTurns -= 1;
+    return bDmg;
+  }
+  return 0;
+}
+
 // Tính kết quả 1 lượt đấu khi cả 2 người chơi đã trả lời (hoặc hết giờ)
 // ans = { answered: bool, correct: bool, elapsedMs: number, skillIdx: number, timeout: bool }
 export function resolveBattleTurn(p1, p2, a1, a2) {
@@ -130,35 +178,9 @@ export function resolveBattleTurn(p1, p2, a1, a2) {
 
   const applyAttack = (attacker, defender, ans, atkSide, defSide, scale = 1.0) => {
     if (attacker.hp <= 0 || defender.hp <= 0) return;
-    // Nếu skill đang hồi chiêu -> fallback về Skill 0 (cơ bản)
-    let useIdx = ans.skillIdx || 0;
-    if (!attacker.skills[useIdx] || (attacker.cooldowns?.[useIdx] || 0) > 0) useIdx = 0;
-    const sk = attacker.skills[useIdx] || attacker.skills[0] || EGG_BASIC_SKILL;
-    if (attacker.cooldowns && SKILL_COOLDOWNS[useIdx] > 0) {
-      attacker.cooldowns[useIdx] = SKILL_COOLDOWNS[useIdx] + 1; // +1 vì cuối lượt sẽ giảm 1
-    }
+    const sk = chooseSkill(attacker, ans.skillIdx);
     let dmg = attacker.atk * (sk.power || 1.0) * elemMultiplier(attacker.elem, defender.elem) * scale;
-    let crit = false;
-    if (sk.effect === 'fastcrit' && ans.elapsedMs <= 4000) { dmg *= 1.45; crit = true; }
-    else if (sk.effect === 'crit' && ans.elapsedMs <= 5000) { dmg *= 1.3; crit = true; }
-    if (defender.shieldOn && sk.effect !== 'pierce') {
-      dmg *= 0.65;
-      defender.shieldOn = false;
-    }
-    const finalDmg = Math.max(4, Math.round(dmg));
-    defender.hp = Math.max(0, defender.hp - finalDmg);
-
-    let extra = '';
-    if (sk.effect === 'burn') { defender.burnTurns = 2; extra = ' · 🔥 Thiêu đốt!'; }
-    if (sk.effect === 'shield') { attacker.shieldOn = true; extra = ' · 🛡️ Khiên sóng!'; }
-    if (sk.effect === 'guard') { attacker.guardOn = true; extra = ' · 🛡️ Hào quang bảo hộ!'; }
-    if (sk.effect === 'heal') {
-      const h = Math.round(attacker.maxHp * 0.15);
-      attacker.hp = Math.min(attacker.maxHp, attacker.hp + h);
-      extra = ` · 💚 Hồi +${h} HP!`;
-    }
-    if (sk.effect === 'slow') { defender.slowPenaltySec = 2; extra = ' · 🌿 Trói chân (-2s)!'; }
-
+    const { dmg: finalDmg, crit, extra } = applySkillHit(attacker, defender, sk, dmg, ans.elapsedMs);
     logs.push(`${sk.em} ${attacker.name} tung ${sk.name}${crit ? ' (CHÍ MẠNG!)' : ''} → -${finalDmg} HP${extra}`);
     events.push({ type: 'attack', from: atkSide, to: defSide, dmg: finalDmg, crit, skill: sk, elem: attacker.elem });
   };
@@ -189,11 +211,8 @@ export function resolveBattleTurn(p1, p2, a1, a2) {
 
   // 2) Sát thương Thiêu đốt (burn) & giảm hồi chiêu kỹ năng cuối lượt
   for (const [f, side] of [[p1, 'p1'], [p2, 'p2']]) {
-    if (f.cooldowns) f.cooldowns = f.cooldowns.map((cd) => Math.max(0, cd - 1));
-    if (f.hp > 0 && f.burnTurns > 0) {
-      const bDmg = Math.max(3, Math.round(f.maxHp * 0.06));
-      f.hp = Math.max(0, f.hp - bDmg);
-      f.burnTurns -= 1;
+    const bDmg = tickSkillState(f);
+    if (bDmg) {
       logs.push(`🔥 ${f.name} chịu thiêu đốt -${bDmg} HP!`);
       events.push({ type: 'burn', side, dmg: bDmg });
     }
@@ -224,7 +243,7 @@ export const FALLBACK_PVP_QUESTIONS = [
 // v1.94.0: sửa lỗi bỏ sót thẻ ({front, back}) và ngân hàng đề ({options, answer}) khiến chỉ còn 14 câu dự phòng lặp lại.
 // avoid: Set khoá câu vừa hỏi (qKey) → ưu tiên câu mới; extras: từ bổ sung theo trình độ (không ghi SRS).
 export const pvpKey = (q) => qKey(q.key || q.q);
-export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count = 10, seed = Date.now(), avoid = null, extras = [] } = {}) {
+export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count = 10, seed = Date.now(), avoid = null, extras = [], allowFallback = true } = {}) {
   const pool = [];
   const rng = mulberry32(seed);
   const want = (t) => topic === 'all' || topic === t;
@@ -271,7 +290,7 @@ export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count
     };
     for (const sec of ['vocab', 'grammar']) {
       if (!want(sec)) continue;
-      for (const it of fromBank(sec, topic === sec ? 10 : 5, seed + (sec === 'vocab' ? 23 : 47))) {
+      for (const it of fromBank(sec, topic === sec ? 10 : allowFallback ? 5 : Math.ceil(count / 2), seed + (sec === 'vocab' ? 23 : 47))) {
         pool.push({ type: sec, q: it.q, ...shuffleOpts(it.opts, it.ans) });
       }
     }
@@ -304,7 +323,7 @@ export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count
   }
 
   // 3) Câu dự phòng tích hợp sẵn: chỉ thêm khi kho chưa đủ (người mới, chưa tải được đề)
-  if (pool.length < count) {
+  if (allowFallback && pool.length < count) {
     for (const fb of FALLBACK_PVP_QUESTIONS) {
       if (!want(fb.type)) continue;
       pool.push({ ...fb, ...shuffleOpts(fb.opts, fb.ans) });

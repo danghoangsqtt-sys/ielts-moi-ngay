@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.34.0 · 2026-12-30
+
+- Chọn linh thú Hôm nay để luyện cùng trong Phiêu lưu và Thủ thành. Trận đủ điều kiện có dòng EXP riêng cho thú. Thảo nguyên hiển thị cấp và EXP thực nhận, báo khi cần chăm thú.
+- Bản đồ cho xem trước đối thủ và Band ở ba bãi săn. Kỹ năng Solo có hồi chiêu, trạng thái và hiệu ứng theo hệ.
+- Chạm luống để cuốc, gieo và tưới. Giao 3 rau củ mỗi ngày để nhận hạt và mở thêm 4 luống trong ba lần đầu. Đến Đồi cỏ, cắt cỏ, dụ bê tại Bãi bê rồi về Chuồng bò để nuôi và lấy sữa.
+- Chỉnh cảnh vật và giao diện ba game, sửa va chạm khi qua cầu ván.
+
 ## 3.33.0 · 2026-12-30
 
 - Luân phiên 7 mục tiêu ngày, 6 mục tiêu tuần và 3 thử thách. Ưu tiên kỹ năng trọng tâm, giữ kế hoạch tuần đã nhập và ghi nhận thưởng một lần theo kỳ.

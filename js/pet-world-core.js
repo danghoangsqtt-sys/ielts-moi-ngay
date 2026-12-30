@@ -3,7 +3,7 @@
 // bộ sinh đụng độ 20 loài Linh Thú, tính sát thương & phần thưởng (không bắt trực tiếp · D2).
 import { PET_SPECIES, ALL_SPECIES_LIST, PET_ELEMENTS } from './pet-data.js';
 import { petDisplayInfo, createPetInstance } from './pet-engine.js';
-import { elemMultiplier, makeFighter } from './pet-pvp-core.js';
+import { elemMultiplier, makeFighter, buildPvpDeck, chooseSkill, applySkillHit, tickSkillState } from './pet-pvp-core.js';
 import { wildSpeciesForZone, wildSkillsAt, wildImgFilter } from './pet-wild-species.js';
 
 export const MAX_WILD_EGGS_PER_DAY = 1;
@@ -115,52 +115,67 @@ export function rollWildEncounter(zoneId, playerLv = 3, rng = Math.random) {
   };
 }
 
-// Tính 1 lượt đánh Solo (trả lời đúng → Linh Thú nhà ra đòn; sai/lụi → địch phản đòn)
-export function resolveWildTurn({ player, enemy, skillIdx = 0, correct = false, elapsedMs = 4000, limitMs = 12000 }) {
-  const skills = player.skills || [];
-  const sk = skills[skillIdx] || skills[0] || { name: 'Húc Nhẹ', power: 20, elem: player.elem };
-  const eSkills = enemy.skills || [];
-  const eSk = eSkills[Math.floor(Math.random() * eSkills.length)] || { name: 'Tập Kích', power: 20, elem: enemy.elem };
-
-  if (correct) {
-    const mult = elemMultiplier(sk.elem || player.elem, enemy.elem);
-    const fast = elapsedMs > 900 && elapsedMs <= limitMs * 0.48;
-    const skMul = (sk.power || 1) > 4 ? (sk.power / 20) : (sk.power || 1.05);
-    const raw = (player.atk * 1.25 * skMul + 14) * mult * (fast ? 1.18 : 1);
-    const dmg = Math.max(18, Math.round(raw));
-    const enemyHp = Math.max(0, enemy.hp - dmg);
-    return {
-      winner: enemyHp <= 0 ? 'player' : null,
-      actor: 'player',
-      skill: sk,
-      dmg,
-      mult,
-      fast,
-      blind: false,
-      playerHp: player.hp,
-      enemyHp,
-      log: `${player.name} tung ${sk.name}! -${dmg} HP${mult > 1 ? ' (Khắc hệ!)' : ''}${fast ? ' ⚡Nhanh!' : ''}`,
-    };
+// Mức đề nội bộ (1–5), không phải chứng nhận Band. Chỉ dùng đề có lv
+// phù hợp nếu có. Kho nhỏ thì giữ độ khó, báo rõ trước khi lặp.
+const ZONE_LEVELS = { meadow: [2, 3], forest: [4], storm: [5] };
+export function buildWildDeck(zoneId, options = {}) {
+  const levels = ZONE_LEVELS[zoneId] || ZONE_LEVELS.meadow;
+  const testBank = {};
+  for (const section of ['vocab', 'grammar', 'reading', 'listening']) {
+    testBank[section] = (options.testBank?.[section] || []).filter(q => levels.includes(q.lv));
   }
+  const count = options.count || 14;
+  const deck = buildPvpDeck({ testBank, count, seed: options.seed, avoid: options.avoid, allowFallback: false });
+  if (!deck.length) {
+    return { deck: buildPvpDeck({ ...options, count }), note: 'Thiếu đề đúng Band · đang luyện hỗn hợp' };
+  }
+  return { deck, note: deck.length < count ? 'Kho nhỏ · có thể lặp câu' : '' };
+}
 
-  const blind = elapsedMs > 0 && elapsedMs < 1100;
-  const mult = elemMultiplier(eSk.elem || enemy.elem, player.elem);
-  const raw = (enemy.atk * 0.65 + (eSk.power || 18) * 0.55) * mult * (blind ? 1.35 : 1);
-  const dmg = Math.max(12, Math.round(raw));
-  const playerHp = Math.max(0, player.hp - dmg);
+const EFFECT_LABELS = {
+  burn: 'Đốt 2 lượt', shield: 'Khiên −35%', guard: 'Đỡ −50%', heal: 'Hồi 15%',
+  slow: 'Làm chậm', crit: 'Chí mạng ≤5s', fastcrit: 'Chí mạng ≤4s', pierce: 'Xuyên khiên',
+  light: 'Ánh sáng', stun: 'Sấm sét',
+};
+export function skillHint(skill) {
+  return EFFECT_LABELS[skill.effect] || '×' + skill.power;
+}
+export function wildStatus(fighter) {
+  return [
+    fighter.burnTurns && '🔥 ' + fighter.burnTurns, fighter.shieldOn && '🛡️ 1',
+    fighter.guardOn && '🔰 1', fighter.slowPenaltySec && '🌿 1',
+  ].filter(Boolean).join(' ');
+}
+
+// Solo chỉ có một bên ra đòn. Khiên và bảo hộ áp dụng vào lần trúng đòn
+// tiếp theo. Trói người chơi rút ngắn thời gian, trói quái giảm phản đòn.
+export function resolveWildTurn({ player, enemy, skillIdx = 0, correct = false, elapsedMs = 4000, limitMs = 12000, rng = Math.random }) {
+  const attacker = correct ? player : enemy;
+  const defender = correct ? enemy : player;
+  const ready = (enemy.skills || []).map((_, i) => i).filter(i => !enemy.cooldowns?.[i]);
+  const skill = chooseSkill(attacker, correct ? skillIdx : ready[Math.floor(rng() * ready.length)]);
+  const mult = elemMultiplier(skill.elem || attacker.elem, defender.elem);
+  const fast = correct && elapsedMs > 900 && elapsedMs <= limitMs * 0.48;
+  const blind = !correct && elapsedMs > 0 && elapsedMs < 1100;
+  const power = skill.power || 1;
+  const base = correct
+    ? Math.max(18, (player.atk * 1.25 * (power > 4 ? power / 20 : power) + 14) * mult * (fast ? 1.18 : 1))
+    : Math.max(12, (enemy.atk * 0.65 + power * 0.55) * mult * (blind ? 1.35 : 1));
+  const reduced = base * (defender.guardOn ? 0.5 : 1) * (!correct && enemy.slowPenaltySec ? 0.65 : 1);
+  defender.guardOn = false;
+  player.slowPenaltySec = 0;
+  if (!correct) enemy.slowPenaltySec = 0;
+  const { dmg, crit, extra } = applySkillHit(attacker, defender, skill, reduced, elapsedMs);
+  const burnP = tickSkillState(player), burnE = tickSkillState(enemy);
+  const log = [
+    blind && '⚠ Bấm quá nhanh', skill.name, crit ? 'Chí mạng' : fast && 'Nhanh',
+    mult > 1 && 'Khắc hệ', '-' + dmg + ' HP' + (correct && skill.effect === 'slow' ? ' · Phản đòn yếu đi' : extra),
+    burnP && '🔥 Bạn -' + burnP, burnE && '🔥 Quái -' + burnE,
+  ].filter(Boolean).join(' · ');
   return {
-    winner: playerHp <= 0 ? 'enemy' : null,
-    actor: 'enemy',
-    skill: eSk,
-    dmg,
-    mult,
-    fast: false,
-    blind,
-    playerHp,
-    enemyHp: enemy.hp,
-    log: blind
-      ? `⚠️ Bấm lụi quá nhanh! ${enemy.name} phản đòn ${eSk.name}: -${dmg} HP!`
-      : `${enemy.name} tung ${eSk.name}! -${dmg} HP`,
+    winner: player.hp <= 0 ? 'enemy' : enemy.hp <= 0 ? 'player' : null,
+    actor: correct ? 'player' : 'enemy', skill, dmg, crit, mult, fast, blind,
+    playerHp: player.hp, enemyHp: enemy.hp, log,
   };
 }
 

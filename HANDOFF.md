@@ -1,5 +1,11 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 30/12/2026 · Phase 48 · Thế giới game · v3.34.0 · ielts-v217
+
+- BUG-19 và ENH-21–26 trên codex/ielts-team. Chưa push hoặc triển khai.
+- Sửa tiến độ linh thú, Solo, camera, nông trại, chuồng bò và bố cục ba game. [Hồ sơ kiểm thử và giới hạn](.viepilot/phases/phase-48-games/SUMMARY.md).
+- Cần đo hiệu năng trên điện thoại thật và kiểm tra bản phát hành với API TTS, pulse.
+
 ## 30/12/2026 · Phase 47 · Nhiệm vụ theo tiến độ · v3.33.0 · ielts-v216
 
 - ENH-20 và BUG-18 đã xong cục bộ. app.js, js/quest-plan.js, js/today-ui.js, styles.css, phiên bản, cache và tests đã cập nhật. Không xóa dữ liệu học.

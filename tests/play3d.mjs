@@ -66,6 +66,13 @@ try {
   await sleep(1500);
   await c.eval(`[...document.querySelectorAll('nav button')].find((b) => b.textContent.includes('Trò chơi')).click()`);
   await until(`!!document.querySelector('#openW3d')`);
+  // Hồ sơ Chrome tạm của bài thử có một trứng sát ngưỡng lên cấp.
+  await c.eval(`(async () => {
+    const { adoptPet } = await import('./js/pet-engine.js');
+    await adoptPet('quang_khuyen', { isStarter: true });
+    const { updateMeta } = await import('./js/db.js');
+    await updateMeta('spiritPets', s => { s.slots[0].exp = 179; });
+  })()`);
   await click('#openW3d');
   const loaded = await until(`!!(${R}?.__dbg) && !document.querySelector('.w3d-load')`, 60000, 500);
   check(!!loaded, 'Mở được Thế giới 3D');
@@ -103,6 +110,12 @@ try {
   }
   won ||= !!(await until(`(${D}.battle()?.done === 'win') || [...document.querySelectorAll('.w3d-sheet .t')].some((e) => e.textContent.includes('Hạ gục'))`, 6000));
   check(won, 'Thắng trận bằng cách trả lời đúng', `${turns} câu`);
+  const trained = await c.eval(`(async () => {
+    const { getPetState } = await import('./js/pet-engine.js');
+    const p = (await getPetState()).slots[0];
+    return { lv: p.lv, exp: p.exp, msg: ${D}.battle()?.msg || '' };
+  })()`);
+  check(trained?.lv === 2 && trained.msg.includes('🐾') && trained.msg.includes('Lv.2'), 'Thú Hôm nay lên cấp và có thông báo EXP riêng', JSON.stringify(trained));
   await shot('thang-tran');
   await click('#bOk'); await sleep(500);
 
@@ -123,7 +136,7 @@ try {
   const stones0 = await c.eval(`(async () => (await import('./js/rpg-store.js')).getRpg().then((r) => r.gear?.stones || 0))()`);
   await c.eval(`${D}.adv.debug.dbg.kind = 'dials'`);
   await c.eval(`(() => { const e = ${D}.adv.debug.ents.find((x) => x.id === 'm1'); ${R}.__tp(e.x + 1.6, e.z + 0.6); })()`);
-  await sleep(700);
+  await until(`document.querySelector('#wAtkTx').textContent === 'MỞ'`, 6000);
   const lab = await c.eval(`document.querySelector('#wAtkTx').textContent`);
   check(lab === 'MỞ', 'Nút hành động đổi thành MỞ khi đứng cạnh hòm', lab);
   await click('#wAtk');
@@ -156,7 +169,7 @@ try {
   check(!!cs, 'Bấm GHÉP ở biển bờ suối thì hiện bảng chế tạo');
   for (const m of ['wood', 'rope', 'wood', 'wood', 'rope']) { await c.eval(`document.querySelector('.w3d-mats [data-m="${m}"]').click()`); await sleep(120); }
   await shot('che-tao-cau');
-  await click('#cfGo'); await sleep(1800);
+  await click('#cfGo'); await until(`${D}.adv.bridgeOn()`, 6000);
   await c.eval(`${R}.__tp(-15.4, -37.6)`); await sleep(300);
   await c.eval(`${D}.goTo(${isle})`); await sleep(700);
   await shot('qua-cau');
@@ -197,14 +210,14 @@ try {
   const btn = await until(`!!document.querySelector('.w3d-dodge')`, 3000);
   await shot('phi-tieu');
   const hpA = await c.eval(`${D}.hp()[0]`);
-  await click('.w3d-dodge'); await sleep(1200);
+  await click('.w3d-dodge'); await until(`${D}.adv.debug.T.st === 'none'`, 7000);
   const hpB = await c.eval(`${D}.hp()[0]`);
   check(!!btn && hpB >= hpA - 0.5, 'Bấm NÉ kịp thì không mất máu', `${Math.round(hpA)} → ${Math.round(hpB)}`);
   await c.eval(`${R}.__tp(-4, -32)`); await sleep(300);
   await c.eval(`${D}.adv.debug.forceDarts()`);
   await until(`!!document.querySelector('.w3d-dodge')`, 3000);
   const hpC = await c.eval(`${D}.hp()[0]`);
-  await sleep(2600);
+  await until(`${D}.adv.debug.T.st === 'none'`, 12000);
   const hpD = await c.eval(`${D}.hp()[0]`);
   check(hpD < hpC, 'Không né thì trúng phi tiêu', `${Math.round(hpC)} → ${Math.round(hpD)}`);
 

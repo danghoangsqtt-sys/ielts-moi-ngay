@@ -18,7 +18,7 @@ import { diagnosePronunciation, analyzeFreeSpeech } from './js/speak-diag.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf, aiContractText, fixRequestText, extractJsonObject } from './js/weekplan.js';
 import { seedRankFromPlacement, applyMockStats, tierForBand } from './js/rank-sync.js';
-import { awardActivePetExp, getCheckinState, addPetItem, rollRareEggDrop } from './js/pet-engine.js';
+import { activeCompanion, getPetState, petDisplayInfo, switchPetSlot, petRewardText, trainingExp, awardActivePetExp, getCheckinState, addPetItem, rollRareEggDrop } from './js/pet-engine.js';
 import { openCheckinModal, renderRpgBag, renderRpgShop } from './js/checkin-shop.js';
 import { mountPetHabitatCard } from './js/pet-widget.js';
 import { openPetPvpArena } from './js/pet-pvp-ui.js';
@@ -691,6 +691,25 @@ const LINK_GAMES = [
   ['write', '✍️', 'Viết câu nối chủ đề', 'Dùng 3 từ từ các bài khác nhau trong 1–3 câu', 3],
   ['sort', '🗂️', 'Xếp từ theo chủ đề', 'Mỗi từ thuộc bài nào? Gắn từ vào chủ đề', 2],
 ];
+// Chỉ cộng một lần khi kết thúc trận, độc lập phần EXP học chia theo kỹ năng.
+async function trainCompanion(pet, correct, multiplier) {
+  if (PENDING_TEST) return 'EXP linh thú tạm khóa · hoàn thành kiểm tra trí nhớ';
+  const amount = trainingExp(correct, multiplier);
+  if (!amount) return correct ? 'Hết lượt thưởng linh thú' : 'Cần trả lời đúng để luyện linh thú';
+  return petRewardText(await awardActivePetExp(amount, { pet }));
+}
+
+function companionPicker(st) {
+  const current = activeCompanion(st);
+  if (!current) return '<p class="muted small">Nhận trứng ở Hôm nay để luyện linh thú trong cả ba game.</p>';
+  return `<label class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0 12px">
+    <b>Thú luyện cùng bạn</b>
+    <select data-companion aria-label="Linh thú luyện cùng bạn" style="max-width:100%;min-width:0;flex:1 1 190px">
+      ${st.slots.map((p, i) => p ? `<option value="${i}" ${p === current ? 'selected' : ''}>${esc(petDisplayInfo(p).name)} · Lv.${p.lv} · ${p.exp}/${petDisplayInfo(p).need} EXP</option>` : '').join('')}
+    </select>
+  </label>`;
+}
+
 async function viewGames(el) {
   if (state.sub === 'band45' || state.sub === 'sprint') {
     return go('library', 'band45', 'Ôn Tập Trung Band 4–5');
@@ -763,6 +782,10 @@ async function viewGames(el) {
         getHero: () => hero(),
         getWallet: () => wallet(),
         spendGold: (n) => spend('gold', n),
+        getCompanion: async () => activeCompanion(await getPetState()),
+        trainCompanion,
+        companionMenu: async () => companionPicker(await getPetState()),
+        chooseCompanion: switchPetSlot,
         rewardBattle: async ({ sk, exp, gold, logKind }) => {
           if (logKind) { await tally('games'); await bump(logKind); }
           if (gold > 0) await earn(gold);
@@ -791,6 +814,7 @@ async function viewGames(el) {
       TD3D ||= await import('./js/td3d.js');
       const source = await getMeta('tdSource', '__weak');
       const mapId = await getMeta('tdMap', 'meadow');
+      const trainee = activeCompanion(await getPetState());
       return await TD3D.mountTd3d(el, {
         source,
         mapId,
@@ -802,13 +826,14 @@ async function viewGames(el) {
           const L = (await getMeta('log', {}))[dstr()] || {};
           const played = (L.games || 0) + (L.linked || 0);
           const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+          const petLine = await trainCompanion(trainee, correct, ratio * dim);
           await tally('games'); await bump('games');
           const gold = Math.round((won ? 24 : 12) * ratio * dim);
           const totalExp = Math.round((won ? 18 : 9) * ratio * dim);
           if (gold > 0) await earn(gold);
           const mainSk = Object.entries(bySk || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'voc';
           if (totalExp > 0) await award(mainSk, totalExp, 'Thủ Thành 3D');
-          return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${totalExp} EXP`;
+          return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${totalExp} EXP học · 🐾 ${petLine}`;
         },
         goBack: () => go('games'),
         fail: (msg) => { toast(msg, 3500); go('games'); },
@@ -859,12 +884,13 @@ async function viewGames(el) {
     ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
-  el.innerHTML = `<div class="games-arena">
+  const companions = await getPetState();
+  el.innerHTML = `${companionPicker(companions)}<div class="games-arena">
       <div class="arena-card is-petw">
         <div class="arena-top">
           <div class="arena-ic">🐾</div>
           <div class="grow" style="min-width:0">
-            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag green">MỚI · 2.5D Dọc</span><span class="tag">🌿 3 khu bụi cỏ</span></div>
+            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag green">3D · Nông trại</span><span class="tag">🌿 3 khu bụi cỏ</span></div>
             <b class="arena-title">Thảo Nguyên Linh Thú 3D</b>
           </div>
         </div>
@@ -875,7 +901,7 @@ async function viewGames(el) {
         <div class="arena-top">
           <div class="arena-ic">🏯</div>
           <div class="grow" style="min-width:0">
-            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag yellow">RPG 3D</span><span class="tag">🐾 Linh thú ${petN}/10</span></div>
+            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag yellow">RPG 3D</span><span class="tag">🐾 Thú thu phục ${petN}/10</span></div>
             <b class="arena-title">Thế giới Phiêu lưu 3D</b>
           </div>
         </div>
@@ -916,12 +942,13 @@ async function viewGames(el) {
     <p class="muted small" style="margin-top:0">Trộn từ của nhiều bài và nhiều chủ đề để não tạo liên kết giữa các từ, nhớ lâu hơn học từng từ riêng lẻ.</p>
     <div class="game-grid is-link">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}`;
-  $('#openPetWorld').onclick = () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 3D');
-  $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
-  $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
-  $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };
-  $('#tdsrc').onchange = async (e) => { await setMeta('tdSource', e.target.value); };
-  $('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
+  el.querySelector('[data-companion]')?.addEventListener('change', e => switchPetSlot(Number(e.target.value)));
+  el.querySelector('#openPetWorld').onclick = () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 3D');
+  el.querySelector('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
+  el.querySelector('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
+  el.querySelector('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };
+  el.querySelector('#tdsrc').onchange = async (e) => { await setMeta('tdSource', e.target.value); };
+  el.querySelector('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
 }
 function startGame(kind, pool, title) { game = GAMES[kind](pool); game.kind = kind; state.tab = 'games'; state.sub = kind; state.subTitle = title; render(); window.scrollTo(0, 0); }

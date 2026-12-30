@@ -988,7 +988,8 @@ async function mountInner(el, host) {
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
     m.view.act('taunt', { once: true });
-    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0, style: styleNow(),
+    const trainee = await host.getCompanion?.();
+    battle = { m, trainee, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0, style: styleNow(),
       // v3.17.0: Chơi giải trí dùng bộ chiêu Q/W/E/R của Lữ khách Starglade
       kit: S.relax ? kitOf(rpg.pilot || 'sola') : null, cdAt: {} };
     battle.q = buildQ(battle.mode);
@@ -1558,6 +1559,7 @@ async function mountInner(el, host) {
         if (ap.wins % 2 === 0) { const o = evoStageOf(ap.lv || 1); ap.lv = (ap.lv || 1) + 1; if (evoStageOf(ap.lv) > o) evolved = RPG_MOBS[r.activePet].evoNames[evoStageOf(ap.lv) - 1]; }
       }
     });
+    const petLine = await host.trainCompanion?.(b.trainee, nOk, dim);
     // Chia EXP theo kỹ năng đã trả lời đúng trong trận
     const parts = Object.entries(b.correct).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
     const tot = parts.reduce((a, [, n]) => a + n, 0);
@@ -1579,6 +1581,7 @@ async function mountInner(el, host) {
     sfx.win(); shake(0.3); heroAct('Cheer', 1, true);
     b.done = caught ? 'caught' : 'win'; stopSpeech();
     b.msg = exp || gold ? `+${exp} EXP${gained.length ? ` (${gained.join(' · ')})` : ''} · +${gold} 🪙` : 'Hôm nay đã săn nhiều trận, trận này không thêm thưởng. Thẻ vẫn được tính ôn.';
+    if (petLine) b.msg += '<br>🐾 ' + esc(petLine);
     if (drop.stones) b.msg += ` · +${drop.stones} 💠 Đá cường hoá`;
     if (gotItem) b.msg += ` · 🎁 <b style="color:${RARITY[gotItem.rar].color}">${esc(itemName(gotItem))} (${RARITY[gotItem.rar].name})</b>`;
     if (bagFull) b.msg += ' · Túi đầy, món rơi được đổi thành 2 💠';
@@ -1984,9 +1987,11 @@ async function mountInner(el, host) {
       openBag(bagTab);
       return;
     } else if (kind === 'pets') {
+      const companion = await host.companionMenu?.() || '';
       const pets = Object.values(rpg.pets || {});
-      const list = pets.length ? pets.map((p) => `<button class="w3d-item ${rpg.activePet === p.id ? 'on' : ''}" data-pet="${p.id}"><img src="${mobPreviewURL(p.id, evoStageOf(p.lv || 1))}" alt="" width="44" height="44"><span class="g"><b>${esc(RPG_MOBS[p.id]?.evoNames?.[evoStageOf(p.lv || 1) - 1] || p.id)}</b><small>Cấp ${p.lv} · ${rpg.activePet === p.id ? 'đang đi theo' : 'chạm để cho đi theo'}</small></span></button>`).join('') : '<p class="w3d-p">Chưa có Linh thú. Đánh quái yếu máu rồi ném 🔮 Linh Cầu để thu phục.</p>';
-      openSheet(`<div class="w3d-list">${list}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      const list = pets.length ? pets.map((p) => `<button class="w3d-item ${rpg.activePet === p.id ? 'on' : ''}" data-pet="${p.id}"><img src="${mobPreviewURL(p.id, evoStageOf(p.lv || 1))}" alt="" width="44" height="44"><span class="g"><b>${esc(RPG_MOBS[p.id]?.evoNames?.[evoStageOf(p.lv || 1) - 1] || p.id)}</b><small>Cấp ${p.lv} · ${rpg.activePet === p.id ? 'đang đi theo' : 'chạm để cho đi theo'}</small></span></button>`).join('') : '<p class="w3d-p">Chưa thu phục quái. Đánh quái yếu máu rồi ném 🔮 Linh Cầu để thu phục.</p>';
+      openSheet(`${companion}<p class="w3d-p">Thú Hôm nay nhận EXP khi thắng có câu đúng. Thú thu phục bên dưới hỗ trợ chiến đấu và lên cấp riêng.</p><div class="w3d-list">${list}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      sheet.querySelector('[data-companion]')?.addEventListener('change', e => host.chooseCompanion?.(Number(e.target.value)));
       sheet.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = b.dataset.pet; }); makePet(); openMenu('pets'); }));
     } else if (kind === 'pilot') {
       // v3.18.0: chọn Lữ khách, mở khoá theo cấp bậc IELTS

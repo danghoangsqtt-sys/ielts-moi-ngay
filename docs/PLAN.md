@@ -12,6 +12,7 @@ Cập nhật 30/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 
 ## Đã xong
 
+- [x] Phase 48 · v3.34.0 · BUG-19 và ENH-21–26. [Tiến độ linh thú, chiến đấu và nông trại](../.viepilot/phases/phase-48-games/SUMMARY.md).
 - [x] Phase 47 · v3.33.0 · ENH-20 và BUG-18. Đổi nhiệm vụ theo kỳ, giữ kế hoạch riêng, kiểm tra nút Làm và ngưỡng Nói. Xem [kết quả](../.viepilot/phases/phase-47-quests/SUMMARY.md).
 - [x] v3.23.0 📘 **Boost CAM 12** (`js/boost-cam12.js`, `data/boost-cam12/`): 4 Test × 12 bài đọc đồng hành tự soạn, 445 từ vựng học thuật (chạm dịch Việt + đồng nghĩa Boost + dự phòng từ điển offline/online, thêm vào kho ôn SRS), khung **Dán bài đọc cá nhân** lưu 100% cục bộ (`IndexedDB`), bài tập từ vựng (10 câu), luyện Reading (72 câu TFNG/MCQ/Fill + Chế độ thi) và 48 mẫu câu học thuật. **Writing Task 1 DOCX ×2** (`wb1-consumer-2010` Bar chart + hiệu đính £190k UK Perfume, `wb1-health-2002` Table hỗ trợ trong `js/chart.js`), kèm mẫu câu, từ vựng trọng tâm và Ngày 15–16 ở Luyện viết hằng ngày (`ielts-v196`).
 - [x] v3.22.2 Sửa lỗi `boot()` trong `app.js`: chỉ ghi cờ `seeded`/`sampleV2` khi tải `sample-lesson.json` thành công (`r.ok` + `importLesson`), giữ nguyên dữ liệu người học khi thử lại lúc có mạng; thêm kiểm thử hồi quy `tests/boot-sample-play.mjs` (`ielts-v195`).

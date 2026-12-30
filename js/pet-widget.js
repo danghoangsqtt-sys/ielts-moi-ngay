@@ -219,6 +219,10 @@ export async function mountPetHabitatCard(mountEl, ctx) {
           : info.happyBoost ? '<div class="pet-alert-pill happy">✨ +20% EXP</div>' : ''}
       </div>
       <div class="pet-hud">
+        <div class="muted small" style="margin-bottom:5px" data-pet-progress>
+          <b>${pet.lv >= 100 ? 'Cấp tối đa' : pet.exp + ' / ' + info.need + ' EXP'}</b>
+          ${pet.hunger <= 15 || pet.thirst <= 15 || pet.clean <= 15 ? ' · Tạm dừng EXP đến khi được chăm sóc' : ''}
+        </div>
         <div class="pet-bars pet-bars-5">
           <div class="pet-bar" title="Kinh nghiệm: ${pet.exp}/${info.need}"><span>⭐</span><div class="pet-track"><i style="width:${info.expPct}%;background:#8b5cf6"></i></div></div>
           <div class="pet-bar ${pet.hunger < 25 ? 'low' : ''}" title="Độ no: ${Math.round(pet.hunger)}%"><span>🍖</span><div class="pet-track"><i style="width:${Math.round(pet.hunger)}%;background:#f97316"></i></div></div>

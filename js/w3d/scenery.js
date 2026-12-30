@@ -307,12 +307,54 @@ export async function buildWorld(scene, quality = 'high', seed = 20261208) {
   ground.matrixAutoUpdate = false; ground.userData.noCast = true;
   scene.add(ground);
 
-  // ---------- Sân đá giữa làng ----------
-  const tiles = new Inst(new THREE.BoxGeometry(0.95, 0.08, 0.95), new THREE.MeshLambertMaterial({ color: '#ffffff' }), 420);
-  for (let ix = -9; ix <= 9; ix++) for (let iz = -9; iz <= 9; iz++) {
-    const g = 0.6 + R() * 0.12 + ((ix + iz) & 1) * 0.03;
-    tiles.add(ix, 0.03 + R() * 0.015, iz, 1, 1, 1, new THREE.Color(g, g * 0.94, g * 0.84).getStyle());
-  }
+  // Sân làng: đá xếp so le, bóng chân công trình và la bàn chỉ về cổng Bắc.
+  // Vẽ một lần lên mặt sân, không thêm vật cản hoặc vòng cập nhật mỗi khung.
+  const paving = canvasTex(hi ? 1024 : 512, (ctx, size) => {
+    const k = size / 19;
+    ctx.setTransform(k, 0, 0, k, size / 2, size / 2);
+    ctx.fillStyle = '#958673';
+    ctx.fillRect(-9.5, -9.5, 19, 19);
+    for (let row = 0; row < 19; row++) for (let col = 0; col < 19; col++) {
+      const x = col - 9.5 + (row % 2 ? 0.5 : 0), z = row - 9.5;
+      const l = Math.round(63 + R() * 10);
+      const hue = 30 + Math.round(R() * 12);
+      const left = col === 0 ? -9.5 : x;
+      const w = x + 1 - left - 0.025;
+      ctx.fillStyle = Math.abs(x + 0.5) < 1.35 || Math.abs(z + 0.5) < 1.35
+        ? 'hsl(' + hue + ' 38% ' + (l + 9) + '%)' : 'hsl(' + hue + ' 22% ' + l + '%)';
+      ctx.beginPath(); ctx.roundRect(left, z, w, 0.978, 0.075); ctx.fill();
+      ctx.fillStyle = '#fff5d443';
+      ctx.fillRect(left + 0.09, z + 0.025, w - 0.18, 0.04);
+    }
+    for (const [x, z, radius] of [[-6.6, -4.2, 4.1], [6.9, -4.8, 4], [-6.8, 6.4, 3], [6.2, 4, 3.4], [4.4, -1.5, 2.5], [2.6, 2.8, 2.1]]) {
+      const shadow = ctx.createRadialGradient(x, z, 0, x, z, radius);
+      shadow.addColorStop(0, '#231d16cc'); shadow.addColorStop(1, '#231d1600');
+      ctx.fillStyle = shadow;
+      ctx.fillRect(x - radius, z - radius, radius * 2, radius * 2);
+    }
+    ctx.lineWidth = 0.06; ctx.strokeStyle = '#97692f';
+    ctx.strokeRect(-9.1, -9.1, 18.2, 18.2);
+    for (const r of [1.9, 1.72, 1.58]) {
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+      if (r === 1.72) { ctx.fillStyle = '#416668'; ctx.fill(); ctx.strokeStyle = '#e4c482'; }
+      ctx.stroke();
+    }
+    for (let i = 0; i < 8; i++) {
+      const length = i === 0 ? 1.86 : i % 2 ? 0.96 : 1.45;
+      for (const side of [-1, 1]) {
+        ctx.fillStyle = side < 0 ? '#ffe4a7' : '#bd8a4b';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(side * 0.22, -0.46); ctx.lineTo(0, -length); ctx.fill();
+      }
+      ctx.rotate(Math.PI / 4);
+    }
+  });
+  const square = new THREE.Mesh(new THREE.PlaneGeometry(19, 19), new THREE.MeshLambertMaterial({ map: paving }));
+  square.rotation.x = -Math.PI / 2;
+  square.position.y = 0.07;
+  square.userData.noCast = true;
+  square.receiveShadow = true;
+  scene.add(square);
+  const tiles = new Inst(new THREE.BoxGeometry(0.95, 0.08, 0.95), new THREE.MeshLambertMaterial({ color: '#ffffff' }), 4);
   for (let iz = -13; iz <= -10; iz++) tiles.add(0, 0.03, iz, 1.6, 1, 1, '#cfc6b2');
   scene.add(tiles.done()); tiles.mesh && (tiles.mesh.userData.noCast = true);
 

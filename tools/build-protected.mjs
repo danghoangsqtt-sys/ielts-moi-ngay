@@ -13,7 +13,7 @@ const BANNER = '/*! © 2026 Le Ba Dang Hoang - DHsystem | DHSYS-LBDH-2026-IMND-7
 
 const STATIC_FILES = ['manifest.webmanifest', 'robots.txt', 'LICENSE-PROPRIETARY.txt'];
 const STATIC_DIRS = ['icons', 'img', 'assets', 'data', 'vendor'];
-const CSS_FILES = ['styles.css', 'world3d.css'];
+const CSS_FILES = ['styles.css', 'world3d.css', 'game-combat.css', 'game-farm.css'];
 const SENSITIVE_MODULES = new Set(['js/anti-cheat.js', 'js/guard-ui.js', 'js/donate-guard.js']);
 const OBFUSCATE_STRINGS = [
   'DHSYS-LBDH-2026-IMND-7F3A9C#v173',
