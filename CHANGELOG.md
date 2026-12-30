@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.33.0 · 2026-12-30
+
+- Luân phiên 7 mục tiêu ngày, 6 mục tiêu tuần và 3 thử thách. Ưu tiên kỹ năng trọng tâm, giữ kế hoạch tuần đã nhập và ghi nhận thưởng một lần theo kỳ.
+- Thẻ Đọc, Nghe, Nói mở đúng bài gợi ý, có nhãn ôn lại khi hết bài mới. Thẻ Ngữ pháp hiện chủ đề trong ngày. Thời lượng Nói theo Part khớp với điều kiện tính lượt.
+
 ## 3.32.1 · 2026-12-27
 
 - 😊 **Khôi phục đầy đủ Mắt, Lông mày, Miệng & Biểu cảm cho toàn bộ Nhân vật 3D Starglade (`js/sg/pilot-face.js`, `js/sg/pilots.js`, `js/speak-avatar3d.js`):**

@@ -1004,7 +1004,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .gq-shield small{font-size:.64rem;font-weight:800;color:#92400e;margin-top:2px}
 .gq-shield.done{background:linear-gradient(180deg,#dcfce7,#bbf7d0);border-color:#4ade80}
 .gq-shield.done small{color:#15803d}
-.gq-title{font-weight:700;font-size:.86rem;line-height:1.25;color:var(--text)}
+.gq-title{overflow-wrap:anywhere;font-weight:700;font-size:.86rem;line-height:1.25;color:var(--text)}
 .gq-item.done .gq-title{color:var(--muted)}
 .gq-pbar{position:relative;height:13px;border-radius:999px;background:#f1eee4;border:1px solid #e4dcc8;overflow:hidden;margin:4px 0 2px}
 .gq-pbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .3s}

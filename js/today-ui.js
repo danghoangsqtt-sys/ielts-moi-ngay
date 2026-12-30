@@ -232,12 +232,11 @@ function gameQuestCardHTML(item) {
 export function gameQuestBoardHTML({ tab = 'day', dailyItems, weeklyItems, monthlyItems, chalItems, showAll = false }) {
   const map = { day: dailyItems, week: weeklyItems, month: monthlyItems };
   const rawList = map[tab] || dailyItems;
-  // Ưu tiên đưa nhiệm vụ chưa hoàn thành lên đầu để làm ngay
-  const list = [...rawList].sort((a, b) => Number(a.done) - Number(b.done));
-  const doneN = rawList.filter((x) => x.done).length;
-  const totalN = Math.max(1, rawList.length);
-  const ptsPerQuest = Math.round(100 / totalN);
-  const scorePts = doneN === rawList.length ? 100 : Math.min(99, doneN * ptsPerQuest);
+  // Chia đủ 100 điểm cho cả bộ 7 hoặc 6 mục trước khi sắp xếp theo tiến độ.
+  const list = rawList.map((it, i) => ({
+    ...it, pts: Math.round((i + 1) * 100 / rawList.length) - Math.round(i * 100 / rawList.length),
+  })).sort((a, b) => Number(a.done) - Number(b.done));
+  const scorePts = list.reduce((sum, it) => sum + (it.done ? it.pts : 0), 0);
 
   const isWideDesktop = typeof window !== 'undefined' && window.innerWidth >= 1240;
   const limit = (showAll || isWideDesktop) ? list.length : 5;
@@ -284,7 +283,7 @@ export function gameQuestBoardHTML({ tab = 'day', dailyItems, weeklyItems, month
     </div>
 
     <div class="gq-list">
-      ${visibleList.map((it) => gameQuestCardHTML({ ...it, pts: ptsPerQuest })).join('')}
+      ${visibleList.map(gameQuestCardHTML).join('')}
     </div>
 
     ${!isWideDesktop && rawList.length > 5 ? `

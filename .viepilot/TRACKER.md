@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Phòng Luyện Nói Live2D/3D & Khuôn mặt Biểu cảm 3D · v3.32.1
-- **Current Phase**: Phase 46 (`v3.32.1` · `ielts-v215` · cục bộ)
-- **Current Task**: Khôi phục shader khuôn mặt 2 lớp chuẩn `starglade-astra` (`js/sg/pilot-face.js`, `js/sg/pilots.js`, `js/speak-avatar3d.js`) cho toàn bộ nhân vật 3D (mắt, tròng mắt, lông mày, miệng, chớp mắt, biểu cảm chiến đấu & nhép miệng đồng bộ TTS) + đồng bộ tài liệu ViePilot. Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-27 · Khôi phục khuôn mặt 3D Starglade (`v3.32.1` · `ielts-v215`)
-- **Main**: `v3.32.0` (`ielts-v214`, `codex/ielts-team` đồng bộ Live2D SDK cục bộ).
+- **Milestone**: Nhiệm vụ theo tiến độ · v3.33.0
+- **Current Phase**: Phase 47 (`v3.33.0` · `ielts-v216` · cục bộ)
+- **Current Task**: Hoàn tất ENH-20 và BUG-18. Xem [kiểm chứng](phases/phase-47-quests/SUMMARY.md).
+- **Last Activity**: 2026-12-30 · 31/31 bộ logic, 11/11 kiểm tra khói.
+- **Main**: origin/main cục bộ ở 09ea72b (v3.32.1).
 
 ## Progress Overview
 ```
@@ -58,12 +58,13 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.32.1 (service worker ielts-v215; APP_VERSION trong js/balance.js; package.json 3.32.1)
+3.33.0 (service worker ielts-v216; APP_VERSION trong js/balance.js; package.json 3.33.0)
 ```
 
 ### Version History
 | Version | Date | Milestone | Notes |
 |---------|------|-----------|-------|
+| 3.33.0 | 2026-12-30 | Phase 47 | ENH-20, BUG-18 |
 | 1.0–1.3 | 12/2026 | Phase 0 | Xem docs/PLAN.md mục "Đã xong" |
 | 2.2.0–3.0.0 | 2026-12-15 | Phase 28A–29H | Matching từ gốc, 📖 Đọc từ gốc 8 chặng |
 | 3.1.0–3.1.1 | 2026-12-15 | Phase 30A | 🎧 Nghe từ gốc chặng 1; đã lên main 49488a3 |

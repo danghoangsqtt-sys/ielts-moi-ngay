@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 17/12/2026 · ứng với app v3.22.1 (service worker `ielts-v194`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 30/12/2026 · ứng với app v3.33.0 (service worker `ielts-v216`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -65,7 +65,8 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 - Thưởng theo kết quả: game cho vàng/EXP theo tỉ lệ đúng (0 đúng = không thưởng, không tính nhiệm vụ); 8 lượt game đầu mỗi ngày đủ thưởng, 8 lượt sau một nửa, sau đó không thưởng. Thẻ ghi nhớ chỉ có thưởng khi đã ôn lại thẻ "Chưa nhớ".
 - Đọc/Nghe: 4 EXP mỗi câu đúng, mỗi bài được thưởng một lần mỗi ngày. Nói: cần ≥ 30 giây và, khi máy nhận được giọng nói, ≥ 25 từ.
 - Mọi thay đổi số đếm trong `meta` (EXP, vàng, vật phẩm, nhật ký) đi qua `updateMeta` (đọc và ghi trong một transaction).
-- Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
+- Mỗi ngày giữ ôn 20 lượt và chọn 6 mục trong kho đủ điều kiện. Mỗi tuần giữ học 5 ngày và chọn 5 mục khác, trừ khi có kế hoạch nhập đang hiệu lực. Xét tối đa 6 kỳ gần nhất cùng kỹ năng trọng tâm. Tránh lặp 3 thử thách kỳ trước nếu đủ lựa chọn. Thành tích gồm 7 loại.
+- IndexedDB lưu bộ đã chọn tại questDay, questWeek và chal. Nâng cấp giữa kỳ có thưởng thì giữ bộ mặc định cũ tới kỳ sau. Nhật ký vẫn cộng hoạt động từ các nguồn học hợp lệ. Bài trên thẻ là gợi ý, ưu tiên bài chưa nộp và tránh 7 lần gợi ý gần nhất khi có thể. Nói Part 2 cần 60 giây, Part 1 và 3 cần 30 giây.
 - Xong hết nhiệm vụ ngày: +35 EXP, +1 rương, +100 vàng. Nhiệm vụ tuần 50–75 EXP, thành tích 20 EXP × bậc, ải Band lần đầu 60 EXP × số ải, thi thử 80 EXP × tỉ lệ đúng (v1.6 giảm khoảng một nửa so với trước).
 - Bình EXP: +50% trong 30 phút, giá 200 vàng.
 - Vàng thưởng nhân theo bậc: × (1 + 0,1 × bậc). Thử thách thăng bậc đỗ: 200 × bậc mới vàng (nhân hệ số bậc mới), bậc mới kim cương, 1 rương, không EXP.

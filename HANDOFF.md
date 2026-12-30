@@ -1,5 +1,11 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 30/12/2026 · Phase 47 · Nhiệm vụ theo tiến độ · v3.33.0 · ielts-v216
+
+- ENH-20 và BUG-18 đã xong cục bộ. app.js, js/quest-plan.js, js/today-ui.js, styles.css, phiên bản, cache và tests đã cập nhật. Không xóa dữ liệu học.
+- Build đạt, 31/31 bộ logic, 11/11 kiểm tra khói. [Chi tiết kiểm tra 28 ngày](.viepilot/phases/phase-47-quests/SUMMARY.md).
+- Đã thử micro mô phỏng. Cần kiểm tra trên điện thoại thật khi phát hành. Chưa đẩy main hoặc triển khai.
+
 ## 27/12/2026 · Khôi phục Mắt · Lông mày · Miệng & Biểu cảm 3D Starglade (`v3.32.1` · `ielts-v215` · cục bộ)
 
 - **Mục tiêu:** Sửa lỗi toàn bộ nhân vật 3D Starglade (`assets/sg/pilots/*.glb`) bị mất mắt, lông mày và miệng (do `GLTFExporter` bỏ qua custom shader `onBeforeCompile` + atlas `uFeatures` của `starglade-astra`), đồng thời đồng bộ lệch tài liệu/trạng thái ViePilot từ `/vp-audit`.

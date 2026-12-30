@@ -1,6 +1,6 @@
 # PLAN phát triển · IELTS Mỗi Ngày
 
-Cập nhật 17/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
+Cập nhật 30/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 
 ## Quy trình mỗi lần thay đổi
 1. Đọc SPEC, chọn đúng một mục trong PLAN, ghi rõ tiêu chí hoàn thành.
@@ -11,6 +11,8 @@ Cập nhật 17/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+
+- [x] Phase 47 · v3.33.0 · ENH-20 và BUG-18. Đổi nhiệm vụ theo kỳ, giữ kế hoạch riêng, kiểm tra nút Làm và ngưỡng Nói. Xem [kết quả](../.viepilot/phases/phase-47-quests/SUMMARY.md).
 - [x] v3.23.0 📘 **Boost CAM 12** (`js/boost-cam12.js`, `data/boost-cam12/`): 4 Test × 12 bài đọc đồng hành tự soạn, 445 từ vựng học thuật (chạm dịch Việt + đồng nghĩa Boost + dự phòng từ điển offline/online, thêm vào kho ôn SRS), khung **Dán bài đọc cá nhân** lưu 100% cục bộ (`IndexedDB`), bài tập từ vựng (10 câu), luyện Reading (72 câu TFNG/MCQ/Fill + Chế độ thi) và 48 mẫu câu học thuật. **Writing Task 1 DOCX ×2** (`wb1-consumer-2010` Bar chart + hiệu đính £190k UK Perfume, `wb1-health-2002` Table hỗ trợ trong `js/chart.js`), kèm mẫu câu, từ vựng trọng tâm và Ngày 15–16 ở Luyện viết hằng ngày (`ielts-v196`).
 - [x] v3.22.2 Sửa lỗi `boot()` trong `app.js`: chỉ ghi cờ `seeded`/`sampleV2` khi tải `sample-lesson.json` thành công (`r.ok` + `importLesson`), giữ nguyên dữ liệu người học khi thử lại lúc có mạng; thêm kiểm thử hồi quy `tests/boot-sample-play.mjs` (`ielts-v195`).
 - [x] v3.22.1 🔬 Kiểm toán toàn diện (`/vp-audit`): chuẩn hoá học thuật Writing (tách TA/TR, sửa số liệu Task 1 `wb1-water`/`wb1-internet`/`t1_energy`, bổ sung hiện tại hoàn thành bị động cho bản đồ Past→Now, bộ phân tích kiểm tra riêng Task 1 Overview/ý kiến cá nhân), mở rộng Speaking Part 2 đạt ~180–200 từ, sửa lỗi vỡ thanh điều hướng trên tablet/desktop dọc (`1024×1366`, `1280×1600`), tối ưu tra mạng Sổ tay & dọn `dictCache`, đồng bộ hồ sơ ViePilot/Docs (`ielts-v194`).

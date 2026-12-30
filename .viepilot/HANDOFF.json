@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "phase-46-speaking-studio-3d-3.32.1",
-  "current_task": "starglade_3d_pilot_faces_v3.32.1_ielts_v215",
-  "status": "v3.32.1_local_verified",
-  "next_action": "Da khoi phuc mat/long may/mieng & bieu cam 3D cho nhan vat Starglade (v3.32.1 / ielts-v215). Cho nguoi hoc xac nhan commit & day main. Buoc tiep theo tuy chon: Phase 25B, 25C, 26C.",
+  "current_phase": "phase-47-quests",
+  "current_task": "47.1 ENH-20 BUG-18",
+  "status": "v3.33.0_local_verified",
+  "next_action": "Đã kiểm thử cục bộ. Chưa đẩy main hoặc triển khai. Tồn đọng tùy chọn 25B, 25C, 26C.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-27",
-  "app_version": "3.32.1",
-  "sw_version": "ielts-v215",
-  "main_commit": "v3.32.0 (ielts-v214)"
+  "updated_at": "2026-12-30",
+  "app_version": "3.33.0",
+  "sw_version": "ielts-v216",
+  "main_commit": "09ea72b (origin/main local)"
 }

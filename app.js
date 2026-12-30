@@ -8,7 +8,7 @@ import {
   tierTitle, tierImg, HERO_NAMES, HERO_PROFILES, profileOf,
   NEURAL_VOICES, DEFAULT_VOICE_BY_ACCENT,
 } from './js/balance.js';
-import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
+import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf, onMetaWrite } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
 import { initXmas, syncXmas, mountXmasBanner, mountXmasScene } from './js/xmas.js';
@@ -32,7 +32,8 @@ import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
-import { createDailyGrammarGame } from './js/grammar-daily.js';
+import { claimQuest, nextRoster, rotate, speakingMinimum, pickLesson, lessonQuest } from './js/quest-plan.js';
+import { createDailyGrammarGame, dailyThemeForDate } from './js/grammar-daily.js';
 import { viewAffixLab } from './js/affix-lab.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
@@ -214,7 +215,7 @@ async function nextStep() {
   const pg = await pathNext(RANK.tier || 0).catch(() => null);
   if (pg) return { em: '📐', t: `Ngữ pháp: ${pg.title}`, d: `Lộ trình học · bước ${pg.n}/${pg.total} · khoảng 10 phút`, act: () => { state.from = 'path'; go('library', 'gram:' + pg.id, pg.title); } };
   const focus = await focusSkills(); const ctx = { texts, cards };
-  const q = dailyQuests(ctx).filter((x) => x.id !== 'rev' && (x.v(L) || 0) < x.need).sort((a, b) => focus.includes(b.sk) - focus.includes(a.sk))[0];
+  const q = (await dailyQuests(ctx, focus)).filter((x) => x.id !== 'rev' && (x.v(L) || 0) < x.need).sort((a, b) => focus.includes(b.sk) - focus.includes(a.sk))[0];
   if (q) return { em: q.em, t: q.t, d: `Nhiệm vụ hằng ngày · ${rewardText(questReward(q, focus))}`, act: q.go };
   const weak = words.filter((c) => c.hard || (c.weak || 0) > 0 || (c.seen && rungOf(c) <= 1));
   if (!L.games && words.length >= 4) return { em: '✅', t: 'Trắc nghiệm nhanh 10 câu', d: weak.length >= 4 ? `Tập trung vào ${weak.length} từ khó và từ vừa học` : 'Ôn lại từ bằng trò chơi', act: () => startGame('quiz', weak.length >= 4 ? weak : words, 'Trắc nghiệm') };
@@ -266,10 +267,9 @@ async function viewToday(el) {
   const n = due.length + fresh.length;
   const SUBV = { hero: viewHero, quests: viewQuests, bag: viewBag, shop: viewShop, road: viewRoad, test: viewTest };
   if (SUBV[state.sub]) return SUBV[state.sub](el);
-  const focus = await focusSkills(); const qctx = { texts, cards }; const daily = dailyQuests(qctx); const chal = await todayChallenges(qctx);
+  const focus = await focusSkills(); const qctx = { texts, cards }; const daily = await dailyQuests(qctx, focus); const chal = await todayChallenges(qctx);
   const qd = await getMeta('questsDone', { date: '', ids: [] }); const qids = qd.date === dstr() ? qd.ids : [];
   const isDone = (q) => qids.includes(q.id) || (q.v(L) || 0) >= q.need;
-  const doneN = daily.filter(isDone).length; const tasks = daily;
   const pl = await getMeta('placement', null);
   // 7 ngày gần nhất
   const active = (k) => log[k] && Object.values(log[k]).some((v) => v > 0);
@@ -377,7 +377,7 @@ async function viewToday(el) {
     b.onclick = () => { state.todayQTab = b.dataset.gqtab; viewToday(el); };
   });
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); go(b.dataset.go); });
-  el.querySelectorAll('[data-qk]').forEach((r) => r.onclick = () => { const [t, id] = r.dataset.qk.split(':'); (t === 'd' ? QUESTS : CHALLENGES).find((q) => q.id === id)?.go(); });
+  bindQuestCards(el, daily, chal);
   const SUBT = { quests: 'Nhiệm vụ', road: 'Lộ trình', bag: 'Túi đồ', shop: 'Cửa hàng' };
   el.querySelectorAll('[data-sub]').forEach((b) => b.onclick = () => go('today', b.dataset.sub, SUBT[b.dataset.sub]));
   el.querySelector('[data-hero]').onclick = () => go('today', 'hero', 'Nhân vật');
@@ -2013,7 +2013,7 @@ const QUESTS = [
   { id: 'rev', k: 'reviews', em: '🗂️', t: 'Ôn 20 lượt từ vựng', h: 'Ôn tập · Band 4–5 · Kho bài đều tính', sk: 'voc', d: 'vua', need: 20, v: (L) => L.reviews, go: () => go('review') },
   { id: 'game', k: 'games', em: '🎲', t: 'Chơi 1 game từ vựng', h: 'Trò chơi · Boss Band 4–5', sk: 'voc', d: 'de', need: 1, v: (L) => L.games, go: () => go('games'), req: hasWords(4) },
   { id: 'gram', k: 'grammar', em: '📐', t: 'Đúng 5 câu ngữ pháp', h: 'Xoay vòng 6 chủ đề · Tiền tố/Hậu tố · Từ loại · Band 4–5', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp hằng ngày') },
-  { id: 'link', k: 'linked', em: '🔗', t: 'Làm 1 bài tập liên kết', h: 'Điền từ · Band 4–5 · Bài tập Kho bài', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: hasWords(3) },
+  { id: 'link', k: 'linked', em: '🔗', t: 'Làm 1 bài tập liên kết', h: 'Điền từ · Band 4–5 · Bài tập Kho bài', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: ({ cards }) => cards.filter(c => c.type !== 'grammar' && findTerm(c.example, c.front)).length >= 3 },
   { id: 'lis', k: 'listening', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
   { id: 'rea', k: 'reading', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
   { id: 'pro', k: 'pron', em: '🗣️', t: 'Luyện phát âm 5 từ', h: 'Luyện tập · Thẻ từ Kho bài', sk: 'pro', d: 'de', need: 5, v: (L) => L.pron, go: () => goPractice('pron') },
@@ -2045,6 +2045,18 @@ const WEEKLY = [
   { id: 'w_lr', em: '🎧', t: 'Nghe hoặc đọc 5 bài', need: 5, v: (log) => weekSum(log, (x) => (x.listening || 0) + (x.reading || 0)), r: { sk: { lis: 1, rea: 1 }, exp: 60, gold: 150, gems: 1 } },
   { id: 'w_out', em: '🗣️', t: 'Nói 5 lượt và viết 300 từ', need: 2, v: (log) => (weekSum(log, (x) => x.speak) >= 5 ? 1 : 0) + (weekSum(log, (x) => x.words) >= 300 ? 1 : 0), r: { sk: { spe: 1, wri: 1 }, exp: 75, gold: 200, gems: 2 } },
 ];
+const weeklyExtra = [
+  ['grammar', 'gra', '📐', 'Đúng 35 câu ngữ pháp', 35],
+  ['ipa', 'pro', '🔤', 'Đúng 30 câu IPA', 30],
+  ['pron', 'pro', '🗣️', 'Luyện phát âm 25 từ', 25],
+  ['listening', 'lis', '🎧', 'Nghe 4 bài', 4],
+  ['reading', 'rea', '📖', 'Đọc 4 bài', 4],
+  ['words', 'wri', '✍️', 'Viết 350 từ', 350],
+  ['speak', 'spe', '💬', 'Luyện nói 6 lượt', 6],
+  ['games', 'voc', '🎲', 'Chơi 5 game từ vựng', 5],
+].map(([metric, sk, em, t, need]) => ({
+  id: 'w_' + metric, sk, em, t, need, v: log => weekSum(log, x => x[metric]), r: { sk, exp: 55, gold: 150, gems: 1 },
+}));
 const ACH = [
   { id: 'streak', em: '🔥', t: 'Chuỗi ngày học', tiers: [3, 7, 14, 30, 60, 100, 200], v: (c) => c.streak },
   { id: 'mem', em: '🧠', t: 'Thẻ đã nhớ chắc', tiers: [10, 50, 100, 250, 500, 1000], v: (c) => c.learned },
@@ -2056,22 +2068,83 @@ const ACH = [
 ];
 const achReward = (i) => ({ sk: 'all', exp: 20 * (i + 1), gold: 0, gems: i + 1 });
 async function questCtx() { return { texts: await all('texts'), cards: await all('cards') }; }
+const byIds = (pool, ids) => ids.map(id => pool.find(q => q.id === id)).filter(Boolean);
 async function todayChallenges(ctx) {
+  const date = dstr();
   const saved = await getMeta('chal', null);
-  if (saved && saved.date === dstr()) return saved.ids.map((id) => CHALLENGES.find((q) => q.id === id)).filter(Boolean);
-  ctx = ctx || (await questCtx());
-  const pick = seededShuffle(CHALLENGES.filter((q) => !q.req || q.req(ctx)), dstr()).slice(0, 3);
-  await setMeta('chal', { date: dstr(), ids: pick.map((q) => q.id) });
-  return pick;
+  if (saved?.date === date) return byIds(CHALLENGES, saved.ids);
+  const pool = CHALLENGES.filter(q => !q.req || q.req(ctx));
+  const pick = await updateMeta('chal', prev => prev?.date === date ? prev : {
+    date, ids: rotate(pool, 3, date, prev ? [prev.ids] : []),
+  });
+  return byIds(CHALLENGES, pick.ids);
 }
-const dailyQuests = (ctx) => QUESTS.filter((q) => !q.req || q.req(ctx));
+
+function bindQuestCards(el, daily, chal) {
+  const date = dstr();
+  el.querySelectorAll('[data-qk]').forEach(row => {
+    row.onclick = () => {
+      if (date !== dstr()) return render();
+      const [type, id] = row.dataset.qk.split(':');
+      (type === 'd' ? daily : chal).find(q => q.id === id)?.go();
+    };
+  });
+}
+
+const lessonKinds = { rea: 'reading', lis: 'listening', spk: 'speaking' };
+const questPack = id => id === 'spk' ? loadSpeakPack() : textPack(lessonKinds[id]);
+
+async function dailyQuests(ctx, focus) {
+  const date = dstr();
+  let plan = await getMeta('questDay', null);
+  if (plan?.period !== date) {
+    const done = await getMeta('questsDone', null);
+    // Nâng cấp giữa kỳ: giữ đủ mục tiêu cũ nếu đã nhận thưởng.
+    const legacy = done?.date === date && (done.bonus || done.ids?.length > 0);
+    const pool = QUESTS.filter(q => !q.req || q.req(ctx) || (legacy && done.ids.includes(q.id)));
+    const roster = nextRoster(date, pool, 'rev', 7, plan, focus, legacy);
+    const lessons = {}, history = { ...plan?.history };
+    const progress = new Map(ctx.texts.filter(t => t.best != null).map(t => [t.id, t.lastDone || 0]));
+    await Promise.all(roster.ids.filter(id => lessonKinds[id]).map(async id => {
+      const items = await questPack(id);
+      const seen = id === 'spk'
+        ? new Map(Object.entries(await getMeta('spkpack', {}) || {}).map(([key, v]) => [key, parseDay(v?.date) || 0]))
+        : progress;
+      const recent = history[id] || [];
+      const lesson = pickLesson(items, seen, recent);
+      if (lesson) {
+        lessons[id] = lesson;
+        history[id] = [lesson.id, ...recent].slice(0, 7);
+      }
+    }));
+    plan = await updateMeta('questDay', current => current?.period === date ? current : { ...roster, lessons, history });
+  }
+  return Promise.all(byIds(QUESTS, plan.ids).map(async q => {
+    if (q.id === 'gram') return { ...q, t: q.t + ' · ' + dailyThemeForDate(date).label };
+    const lesson = plan.lessons[q.id];
+    if (!lesson) return q;
+    const item = (await questPack(q.id)).find(x => x.id === lesson.id);
+    if (!item) return q;
+    return lessonQuest(q, item, lesson.review, q.id === 'spk' ? goSpeakPack : t => goPack(lessonKinds[q.id], t));
+  }));
+}
 async function activeWeekPlan() {
   const wp = await getMeta('weekPlan', null);
   return isPlanActive(wp) ? wp : null;
 }
 async function activeWeekly() {
   const wp = await activeWeekPlan();
-  return wp?.quests?.length ? buildPlanQuests(wp, weekSum, studied) : WEEKLY;
+  if (wp?.quests?.length) return buildPlanQuests(wp, weekSum, studied);
+  const week = mondayOf();
+  const pool = [...WEEKLY, ...weeklyExtra];
+  let plan = await getMeta('questWeek', null);
+  if (plan?.period !== week) {
+    const done = await getMeta('weeklyDone', null);
+    const legacy = done?.week === week && done.ids.some(id => WEEKLY.some(q => q.id === id));
+    const focus = await focusSkills();
+    plan = await updateMeta('questWeek', prev => nextRoster(week, legacy ? WEEKLY : pool, 'w_days', 6, prev, focus, legacy));
+  }
+  return byIds(pool, plan.ids);
 }
 async function importWeekPlan(raw) {
   const res = validateWeekPlan(raw);
@@ -2096,29 +2169,39 @@ async function checkQuests() {
   if (checkQuests.run) { checkQuests.again = true; return; }
   checkQuests.run = true;
   try {
-    const log = await getMeta('log', {}); const L = log[dstr()] || {}; const focus = await focusSkills(); const ctx = await questCtx();
-    const qd = await getMeta('questsDone', { date: '', ids: [] }); if (qd.date !== dstr()) { qd.date = dstr(); qd.ids = []; qd.bonus = false; }
-    const daily = dailyQuests(ctx); const chal = await todayChallenges(ctx);
-    for (const q of [...daily, ...chal]) if (!qd.ids.includes(q.id) && (q.v(L) || 0) >= q.need) {
-      qd.ids.push(q.id); await setMeta('questsDone', qd); await tally('quests');
-      await updateMeta('discipline', (d) => { d.questsByDay = d.questsByDay || {}; d.questsByDay[dstr()] = qd.ids.length; }, blankDisc());
+    const date = dstr(), wk = mondayOf(date);
+    const log = await getMeta('log', {}); const L = log[date] || {}; const focus = await focusSkills(); const ctx = await questCtx();
+    const daily = await dailyQuests(ctx, focus); const chal = await todayChallenges(ctx);
+    if (date !== dstr()) { checkQuests.again = true; return; }
+    const qd = await getMeta('questsDone', null);
+    const ids = new Set(qd?.date === date ? qd.ids : []);
+    for (const q of [...daily, ...chal]) if (!ids.has(q.id) && (q.v(L) || 0) >= q.need) {
+      const claim = await claimQuest(updateMeta, 'questsDone', 'date', date, q.id);
+      ids.add(q.id);
+      if (!claim) continue;
+      await tally('quests');
+      await updateMeta('discipline', d => {
+        d.questsByDay ||= {};
+        d.questsByDay[date] = Math.max(d.questsByDay[date] || 0, claim.ids.length);
+      }, blankDisc());
       await grant(questReward(q, focus), `🎯 ${q.t}`);
     }
-    if (daily.every((q) => qd.ids.includes(q.id)) && !qd.bonus) {
-      qd.bonus = true; await setMeta('questsDone', qd); await logAdd('allq');
+    if (daily.every(q => ids.has(q.id)) && !(qd?.date === date && qd.bonus)
+        && date === dstr() && await claimQuest(updateMeta, 'questsDone', 'date', date, 'bonus')) {
+      await logAdd('allq');
       await grant({ sk: 'all', exp: 35, gold: 100, chest: 1 }, '🏆 Xong tất cả nhiệm vụ ngày', { em: '🏆', title: 'HOÀN THÀNH NGÀY' });
     }
-    await setMeta('questsDone', qd);
-    const wd = await getMeta('weeklyDone', { week: '', ids: [] }); const wk = dstr(weekStart()); if (wd.week !== wk) { wd.week = wk; wd.ids = []; }
+    const wd = await getMeta('weeklyDone', null);
+    const wids = wd?.week === wk ? wd.ids : [];
     const log2 = await getMeta('log', {});
     const weeklyList = await activeWeekly();
-    for (const q of weeklyList) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) {
-      wd.ids.push(q.id); await setMeta('weeklyDone', wd);
+    if (date !== dstr()) { checkQuests.again = true; return; }
+    for (const q of weeklyList) if (!wids.includes(q.id) && q.v(log2) >= q.need) {
+      if (!await claimQuest(updateMeta, 'weeklyDone', 'week', wk, q.id)) continue;
       await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' });
       const drop = await rollRareEggDrop('weekly');
       if (drop.dropped) toast('🎊 HÊN XUI CỰC ĐỈNH! Nhiệm vụ tuần vừa rớt 1x 🥚 Trứng Linh Thú Bí Ẩn vào Túi đồ!', 5000);
     }
-    await setMeta('weeklyDone', wd);
     const md = await getMeta('monthlyDone', { month: '', ids: [] }); const mk = monthKey(); if (md.month !== mk) { md.month = mk; md.ids = []; }
     for (const q of MONTHLY_QUESTS) if (!md.ids.includes(q.id) && q.v(log2) >= q.need) {
       md.ids.push(q.id); await setMeta('monthlyDone', md);
@@ -2136,13 +2219,14 @@ async function achCtx(log, cards) {
 }
 async function goPractice(kind) { await setMeta('practiceKind', kind); go('practice'); }
 // Nhiệm vụ Nghe/Đọc mở thẳng bài kế tiếp trong gói; Nói mở chủ đề Gói mẫu chưa ✓ (ENH-11)
-async function goPack(kind) {
-  const t = await packNext(kind, await all('texts')).catch(() => null);
+async function goPack(kind, assigned) {
+  const t = assigned || await packNext(kind, await all('texts')).catch(() => null);
   await setMeta('practiceKind', kind); t ? go('practice', t.id, t.title) : go('practice');
 }
-async function goSpeakPack() {
-  const done = (await getMeta('spkpack', {})) || {}; const it = (await loadSpeakPack()).find((x) => !done[x.id]);
-  state.spOpen = false; resetSpeakPath(); state.spkPart = it ? 'pack' : state.spkPart; state.spkPackId = it?.id || null; spk2 = null; goPractice('speak');
+async function goSpeakPack(assigned) {
+  const done = assigned ? {} : await getMeta('spkpack', {});
+  const it = assigned || (await loadSpeakPack()).find(x => !done[x.id]);
+  state.spOpen = false; resetSpeakPath(); state.spkPart = it ? 'pack' : 'part1'; state.spkPackId = it?.id || null; spk2 = null; goPractice('speak');
 }
 async function startGameAll(kind, title) { startGame(kind, (await all('cards')).filter((c) => kind === 'gquiz' ? c.type === 'grammar' : c.type !== 'grammar'), title); }
 
@@ -2160,18 +2244,18 @@ async function viewQuests(el) {
   const log = await getMeta('log', {}); const L = log[dstr()] || {}; const focus = await focusSkills(); const ctx = await questCtx();
   const qd = await getMeta('questsDone', { date: '', ids: [] }); const ids = qd.date === dstr() ? qd.ids : [];
   const wd = await getMeta('weeklyDone', { week: '', ids: [] }); const wids = wd.week === dstr(weekStart()) ? wd.ids : [];
-  const daily = dailyQuests(ctx); const chal = await todayChallenges(ctx);
+  const daily = await dailyQuests(ctx, focus); const chal = await todayChallenges(ctx);
   const segs = [['day', 'Hằng ngày'], ['chal', 'Thử thách'], ['week', 'Tuần'], ['ach', 'Thành tích']];
   let body = '';
-  if (tab === 'day') body = `<p class="muted small">Tự hoàn thành khi bạn làm xong việc. Làm mới lúc 0 giờ mỗi ngày. Xong hết nhận thêm 🎁 rương và 100 🪙.</p>` + daily.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'd:' + q.id)).join('');
-  if (tab === 'chal') body = `<p class="muted small">3 thử thách khó mỗi ngày, thưởng gấp 2–4 lần nhiệm vụ thường.</p>` + chal.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'c:' + q.id)).join('');
+  if (tab === 'day') body = `<p class="muted small">Tự hoàn thành khi bạn làm xong việc. Làm mới lúc 0 giờ mỗi ngày. Xong hết nhận thêm 🎁 rương và 100 🪙.</p>` + daily.map((q) => questRow(q, q.v(L), ids.includes(q.id) || q.v(L) >= q.need, questReward(q, focus), 'd:' + q.id)).join('');
+  if (tab === 'chal') body = `<p class="muted small">3 thử thách khó mỗi ngày, thưởng gấp 2–4 lần nhiệm vụ thường.</p>` + chal.map((q) => questRow(q, q.v(L), ids.includes(q.id) || q.v(L) >= q.need, questReward(q, focus), 'c:' + q.id)).join('');
   if (tab === 'week') {
     const wp = await activeWeekPlan();
     const weeklyList = await activeWeekly();
     const wpNote = wp?.quests?.length
       ? `<div class="callout blue" style="margin-bottom:10px"><div class="ci">📅</div><div class="grow small"><b>Kế hoạch tuần từ Claude</b> (${wp.week} → ${wp.weekEnd}).${wp.note ? ` ${esc(wp.note)}` : ''} Hết Chủ nhật sẽ tự quay về bộ nhiệm vụ mặc định.</div></div>`
       : '<p class="muted small">Tính từ thứ Hai đến Chủ nhật. Tự hoàn thành khi bạn học thật.</p>';
-    body = wpNote + weeklyList.map((q) => questRow(q, q.v(log), wids.includes(q.id), q.r, '')).join('');
+    body = wpNote + weeklyList.map((q) => questRow(q, q.v(log), wids.includes(q.id) || q.v(log) >= q.need, q.r, '')).join('');
   }
   if (tab === 'ach') {
     const ac = await achCtx(log, ctx.cards); const got = await getMeta('achGot', {});
@@ -2182,7 +2266,7 @@ async function viewQuests(el) {
   }
   el.innerHTML = `<div class="seg">${segs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-seg="${k}">${n}</button>`).join('')}</div>${body}`;
   el.querySelectorAll('[data-seg]').forEach((b) => b.onclick = () => { state.qtab = b.dataset.seg; viewQuests(el); });
-  el.querySelectorAll('[data-qk]').forEach((r) => r.onclick = () => { const [t, id] = r.dataset.qk.split(':'); (t === 'd' ? QUESTS : CHALLENGES).find((q) => q.id === id)?.go(); });
+  bindQuestCards(el, daily, chal);
 }
 
 /* ================= Túi đồ & cửa hàng ================= */
@@ -2974,7 +3058,7 @@ async function viewSpeak(el) {
   }
   const it = spk2.item;
   const isP2 = it.part === 'Part 2';
-  const minSec = isP2 ? 60 : 30;
+  const minSec = speakingMinimum(it.part);
   const goalSec = isP2 ? 120 : 45;
   const used = spk2.words.filter((c) => findTerm(spk2.text, c.front));
   const savedList = ((await getMeta('speakings', [])) || []).slice(-6).reverse();
@@ -4285,5 +4369,15 @@ async function boot() {
   else if (dictParam) setTimeout(() => openDictMod(dictQ || ''), 150);
   if (!dictParam) setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap') && !wpParam && !pomoParam) rankIntro(); }, 600);
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && !state.sub) render(); });
+// Trang Hôm nay đang mở qua 0 giờ cũng phải chuyển kỳ. Không ngắt buổi học.
+function scheduleQuestRefresh() {
+  const next = new Date();
+  next.setHours(24, 0, 0, 100);
+  setTimeout(() => {
+    if (!document.hidden && !session && state.tab === 'today' && (!state.sub || state.sub === 'quests')) render();
+    scheduleQuestRefresh();
+  }, Math.max(100, next.getTime() - Date.now()));
+}
+scheduleQuestRefresh();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && (!state.sub || state.sub === 'quests')) render(); });
 boot();
